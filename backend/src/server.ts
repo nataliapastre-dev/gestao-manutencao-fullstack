@@ -1,13 +1,10 @@
+
 import Fastify, { type FastifyError } from 'fastify'
 
 import cors from '@fastify/cors'
-
 import swagger from '@fastify/swagger'
-
 import swaggerUI from '@fastify/swagger-ui'
 
-// Com module/moduleResolution NodeNext, use .js nos imports relativos.
-// O TypeScript resolve esses caminhos para os arquivos .ts.
 import { colaboradoresRoutes } from './routes/colaboradores.js'
 import { equipesRoutes } from './routes/equipes.js'
 import { ciclosRoutes } from './routes/ciclos.js'
@@ -17,32 +14,24 @@ import { feedbackRoutes } from './routes/feedback.js'
 import { reunioesRoutes } from './routes/reunioes.js'
 import { permissoesRoutes } from './routes/permissoes.js'
 
-// ==========================================
-// CONFIGURAÇÃO DO SERVIDOR
-// ==========================================
-
 const app = Fastify({
   logger: {
     level: 'info',
   },
 })
 
-// ==========================================
-// ORIGENS PERMITIDAS PELO CORS
-// ==========================================
-
 const origensPermitidas = [
   'http://localhost:5173',
   'http://127.0.0.1:5173',
   'http://localhost:5174',
   'http://127.0.0.1:5174',
+  'http://localhost:5175',
+  'http://127.0.0.1:5175',
   'http://localhost:5176',
   'http://127.0.0.1:5176',
+  'http://192.168.15.9:5176',
+  'https://nataliapastre-dev.github.io',
 ]
-
-// ==========================================
-// TRATAMENTO GLOBAL DE ERROS
-// ==========================================
 
 app.setErrorHandler((error: FastifyError, request, reply) => {
   request.log.error(
@@ -83,10 +72,6 @@ app.setErrorHandler((error: FastifyError, request, reply) => {
   })
 })
 
-// ==========================================
-// TRATAMENTO DE ROTAS NÃO ENCONTRADAS
-// ==========================================
-
 app.setNotFoundHandler((request, reply) => {
   request.log.warn(
     {
@@ -104,25 +89,20 @@ app.setNotFoundHandler((request, reply) => {
   })
 })
 
-// ==========================================
-// INICIALIZAÇÃO DO SERVIDOR
-// ==========================================
-
 async function iniciarServidor() {
   try {
-    // ========================================
-    // CONFIGURAÇÃO DO CORS
-    // ========================================
-
     await app.register(cors, {
-      origin: origensPermitidas,
+      origin: (origin, callback) => {
+        if (!origin || origensPermitidas.includes(origin)) {
+          callback(null, true)
+          return
+        }
+
+        callback(new Error('Origem não permitida pelo CORS'), false)
+      },
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
       allowedHeaders: ['Content-Type', 'Authorization'],
     })
-
-    // ========================================
-    // CONFIGURAÇÃO OPENAPI / SWAGGER
-    // ========================================
 
     await app.register(swagger, {
       mode: 'dynamic',
@@ -135,50 +115,17 @@ async function iniciarServidor() {
           version: '1.0.0',
         },
         tags: [
-          {
-            name: 'Colaboradores',
-            description: 'Operações de gerenciamento de colaboradores.',
-          },
-          {
-            name: 'Equipes',
-            description: 'Operações de gerenciamento de equipes.',
-          },
-          {
-            name: 'Ciclos',
-            description: 'Gerenciamento dos ciclos de avaliação.',
-          },
-          {
-            name: 'Modelos de Avaliação',
-            description:
-              'Criação e gerenciamento de modelos, critérios e opções de resposta.',
-          },
-          {
-            name: 'Avaliações',
-            description:
-              'Criação, consulta, respostas e histórico das avaliações individuais.',
-          },
-          {
-            name: 'Feedback',
-            description:
-              'Registro, consulta, edição e histórico de feedbacks dos colaboradores.',
-          },
-          {
-            name: 'Reuniões 1:1',
-            description:
-              'Agendamento, consulta, edição e acompanhamento das reuniões individuais e planos de ação.',
-          },
-          {
-            name: 'Permissões',
-            description:
-              'Consulta, atualização e restauração das permissões de acesso por perfil.',
-          },
+          { name: 'Colaboradores', description: 'Operações de gerenciamento de colaboradores.' },
+          { name: 'Equipes', description: 'Operações de gerenciamento de equipes.' },
+          { name: 'Ciclos', description: 'Gerenciamento dos ciclos de avaliação.' },
+          { name: 'Modelos de Avaliação', description: 'Criação e gerenciamento de modelos, critérios e opções de resposta.' },
+          { name: 'Avaliações', description: 'Criação, consulta, respostas e histórico das avaliações individuais.' },
+          { name: 'Feedback', description: 'Registro, consulta, edição e histórico de feedbacks dos colaboradores.' },
+          { name: 'Reuniões 1:1', description: 'Agendamento, consulta, edição e acompanhamento das reuniões individuais e planos de ação.' },
+          { name: 'Permissões', description: 'Consulta, atualização e restauração das permissões de acesso por perfil.' },
         ],
       },
     })
-
-    // ========================================
-    // REGISTRO DAS ROTAS
-    // ========================================
 
     await app.register(colaboradoresRoutes)
     await app.register(equipesRoutes)
@@ -188,10 +135,6 @@ async function iniciarServidor() {
     await app.register(feedbackRoutes)
     await app.register(reunioesRoutes)
     await app.register(permissoesRoutes)
-
-    // ========================================
-    // ROTA INICIAL DA API
-    // ========================================
 
     app.get('/', async () => ({
       status: 'ok',
@@ -219,10 +162,6 @@ async function iniciarServidor() {
       },
     }))
 
-    // ========================================
-    // INTERFACE VISUAL DO SWAGGER
-    // ========================================
-
     await app.register(swaggerUI, {
       routePrefix: '/docs',
       uiConfig: {
@@ -231,18 +170,16 @@ async function iniciarServidor() {
       },
     })
 
-    // ========================================
-    // INICIALIZAÇÃO DO SERVIDOR
-    // ========================================
+    const PORT = Number(process.env.PORT) || 3333
 
     await app.listen({
-      port: 3333,
+      port: PORT,
       host: '0.0.0.0',
     })
 
-    app.log.info('Servidor rodando em http://localhost:3333')
-    app.log.info('Documentação Swagger em http://localhost:3333/docs/')
-    app.log.info('Especificação OpenAPI em http://localhost:3333/docs/json')
+    app.log.info(`Servidor rodando na porta ${PORT}`)
+    app.log.info('Documentação Swagger em /docs/')
+    app.log.info('Especificação OpenAPI em /docs/json')
   } catch (error: unknown) {
     app.log.error({ err: error }, 'Falha ao iniciar o servidor')
 
@@ -254,9 +191,4 @@ async function iniciarServidor() {
   }
 }
 
-// ==========================================
-// EXECUÇÃO
-// ==========================================
-
-// Esta chamada é indispensável para iniciar a API.
 iniciarServidor()

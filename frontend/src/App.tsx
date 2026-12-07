@@ -14,15 +14,9 @@ import Feedback from './pages/Feedback/Feedback'
 import Reunioes from './pages/Reunioes/Reunioes'
 import Indicadores from './pages/Indicadores/Indicadores'
 import Relatorios from './pages/Relatorios/Relatorios'
-
-// Configurações
 import Configuracoes from './components/Configuracoes/Configuracoes'
 
 import './App.css'
-
-/* ========================================
-   TIPOS DE PÁGINAS
-======================================== */
 
 export type Pagina =
   | 'inicio'
@@ -36,10 +30,6 @@ export type Pagina =
   | 'indicadores'
   | 'relatorios'
   | 'configuracoes'
-
-/* ========================================
-   RENDERIZAÇÃO DAS PÁGINAS
-======================================== */
 
 interface RenderizarPaginaProps {
   pagina: Pagina
@@ -89,19 +79,14 @@ function renderizarPagina({
   }
 }
 
-/* ========================================
-   APLICAÇÃO PRINCIPAL
-======================================== */
-
 function App() {
   const [paginaAtual, setPaginaAtual] = useState<Pagina>('inicio')
+  const [sidebarAberta, setSidebarAberta] = useState(false)
 
-  /* ======================================
-     NAVEGAÇÃO ENTRE PÁGINAS
-  ====================================== */
-
+  // Navegação entre páginas
   const navegar = useCallback((pagina: Pagina) => {
     setPaginaAtual(pagina)
+    setSidebarAberta(false)
 
     window.scrollTo({
       top: 0,
@@ -110,19 +95,39 @@ function App() {
     })
   }, [])
 
-  /* ======================================
-     LAYOUT PRINCIPAL
-  ====================================== */
+  // Abrir ou fechar menu lateral
+  const alternarSidebar = useCallback(() => {
+    setSidebarAberta((aberta) => !aberta)
+  }, [])
+
+  // Fechar menu lateral
+  const fecharSidebar = useCallback(() => {
+    setSidebarAberta(false)
+  }, [])
 
   return (
     <div className="app">
+
       <Sidebar
         paginaAtual={paginaAtual}
         onNavigate={navegar}
+        isOpen={sidebarAberta}
+        onClose={fecharSidebar}
       />
 
+      {/* Fundo escuro ao abrir o menu no celular */}
+      {sidebarAberta && (
+        <button
+          type="button"
+          className="sidebar-overlay"
+          aria-label="Fechar menu de navegação"
+          onClick={fecharSidebar}
+        />
+      )}
+
       <div className="app-content">
-        <Header />
+
+        <Header onMenuClick={alternarSidebar} />
 
         <main className="main-content">
           <div
@@ -135,6 +140,7 @@ function App() {
             })}
           </div>
         </main>
+
       </div>
     </div>
   )
