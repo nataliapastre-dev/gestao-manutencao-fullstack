@@ -1,0 +1,801 @@
+/* ========================================
+
+   SIDEBAR — GESTÃO DA MANUTENÇÃO
+
+   Estilo visual alinhado ao menu atualizado
+
+======================================== */
+
+ 
+
+:root {
+
+  --sidebar-bg: #17191d;
+
+  --sidebar-bg-soft: #202329;
+
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+
+  --sidebar-text: #e8e9ec;
+
+  --sidebar-muted: #a3a7b0;
+
+  --sidebar-muted-soft: #777d88;
+
+  --sidebar-accent: #f28c28;
+
+  --sidebar-accent-soft: rgba(242, 140, 40, 0.14);
+
+  --sidebar-hover: rgba(255, 255, 255, 0.06);
+
+  --sidebar-active: rgba(242, 140, 40, 0.13);
+
+}
+
+ 
+
+/* Estrutura principal */
+
+ 
+
+.sidebar {
+
+  position: fixed;
+
+  inset: 0 auto 0 0;
+
+  z-index: 100;
+
+  display: flex;
+
+  flex-direction: column;
+
+  width: 270px;
+
+  min-width: 270px;
+
+  height: 100vh;
+
+  overflow: hidden;
+
+  color: var(--sidebar-text);
+
+  background: var(--sidebar-bg);
+
+  border-right: 1px solid var(--sidebar-border);
+
+  box-shadow: 8px 0 24px rgba(15, 18, 24, 0.08);
+
+}
+
+ 
+
+/* Marca e logotipos */
+
+ 
+
+.sidebar-brand {
+
+  flex: 0 0 auto;
+
+  padding: 24px 20px 22px;
+
+  border-bottom: 1px solid var(--sidebar-border);
+
+}
+
+ 
+
+.brand-row {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 13px;
+
+  min-height: 66px;
+
+}
+
+ 
+
+.brand-logo-lets,
+
+.brand-logo-manutencao {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  min-width: 0;
+
+  height: 58px;
+
+  overflow: hidden;
+
+  border-radius: 9px;
+
+}
+
+ 
+
+.brand-logo-lets {
+
+  width: 104px;
+
+  padding: 5px 8px;
+
+  background: #fff;
+
+}
+
+ 
+
+.brand-logo-manutencao {
+
+  width: 88px;
+
+  padding: 5px;
+
+  background: #fff;
+
+}
+
+ 
+
+.brand-lets,
+
+.brand-manutencao {
+
+  display: block;
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: contain;
+
+}
+
+ 
+
+.brand-separator {
+
+  width: 1px;
+
+  height: 42px;
+
+  flex: 0 0 1px;
+
+  background: rgba(255, 255, 255, 0.2);
+
+}
+
+ 
+
+.sidebar-brand-text {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+
+  margin-top: 17px;
+
+  text-align: center;
+
+}
+
+ 
+
+.sidebar-brand-text strong {
+
+  color: #fff;
+
+  font-size: 15px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.01em;
+
+}
+
+ 
+
+.sidebar-brand-text span {
+
+  color: var(--sidebar-muted);
+
+  font-size: 10px;
+
+  line-height: 1.45;
+
+}
+
+ 
+
+/* Área rolável dos menus */
+
+ 
+
+.sidebar-menu {
+
+  display: flex;
+
+  flex: 1 1 auto;
+
+  flex-direction: column;
+
+  gap: 5px;
+
+  min-height: 0;
+
+  padding: 19px 13px 20px;
+
+  overflow-x: hidden;
+
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+
+  scrollbar-color: #454a54 transparent;
+
+}
+
+ 
+
+.sidebar-menu::-webkit-scrollbar {
+
+  width: 5px;
+
+}
+
+ 
+
+.sidebar-menu::-webkit-scrollbar-track {
+
+  background: transparent;
+
+}
+
+ 
+
+.sidebar-menu::-webkit-scrollbar-thumb {
+
+  background: #454a54;
+
+  border-radius: 10px;
+
+}
+
+ 
+
+/* Títulos das seções */
+
+ 
+
+.sidebar-section-title {
+
+  display: block;
+
+  margin: 15px 10px 7px;
+
+  color: var(--sidebar-muted-soft);
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.12em;
+
+  line-height: 1.3;
+
+  text-transform: uppercase;
+
+}
+
+ 
+
+.sidebar-section-title:first-child {
+
+  margin-top: 0;
+
+}
+
+ 
+
+/* Itens do menu */
+
+ 
+
+.menu-item {
+
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  width: 100%;
+
+  min-height: 43px;
+
+  padding: 10px 12px;
+
+  color: var(--sidebar-muted);
+
+  text-align: left;
+
+  background: transparent;
+
+  border: 1px solid transparent;
+
+  border-radius: 9px;
+
+  cursor: pointer;
+
+  transition:
+
+    color 160ms ease,
+
+    background-color 160ms ease,
+
+    border-color 160ms ease,
+
+    transform 160ms ease;
+
+}
+
+ 
+
+.menu-item:hover:not(:disabled) {
+
+  color: #fff;
+
+  background: var(--sidebar-hover);
+
+}
+
+ 
+
+.menu-item:active:not(:disabled) {
+
+  transform: translateY(1px);
+
+}
+
+ 
+
+.menu-item:focus-visible {
+
+  outline: 2px solid var(--sidebar-accent);
+
+  outline-offset: 2px;
+
+}
+
+ 
+
+.menu-item.active {
+
+  color: #fff;
+
+  background: var(--sidebar-active);
+
+  border-color: rgba(242, 140, 40, 0.22);
+
+}
+
+ 
+
+.menu-item.active .menu-icon {
+
+  color: var(--sidebar-accent);
+
+}
+
+ 
+
+.menu-icon {
+
+  display: inline-flex;
+
+  flex: 0 0 21px;
+
+  align-items: center;
+
+  justify-content: center;
+
+  color: currentColor;
+
+}
+
+ 
+
+.menu-icon svg {
+
+  display: block;
+
+  width: 19px;
+
+  height: 19px;
+
+}
+
+ 
+
+.menu-label {
+
+  flex: 1 1 auto;
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  font-size: 12px;
+
+  font-weight: 500;
+
+  line-height: 1.35;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+
+}
+
+ 
+
+.menu-active-indicator {
+
+  display: inline-flex;
+
+  flex: 0 0 auto;
+
+  align-items: center;
+
+  color: var(--sidebar-accent);
+
+}
+
+ 
+
+.menu-active-indicator svg {
+
+  width: 16px;
+
+  height: 16px;
+
+}
+
+ 
+
+/* Itens ainda não disponíveis */
+
+ 
+
+.menu-item.disabled,
+
+.menu-item:disabled {
+
+  color: var(--sidebar-muted-soft);
+
+  cursor: not-allowed;
+
+  opacity: 0.68;
+
+}
+
+ 
+
+.menu-item.disabled:hover,
+
+.menu-item:disabled:hover {
+
+  background: transparent;
+
+}
+
+ 
+
+.menu-coming-soon {
+
+  flex: 0 0 auto;
+
+  padding: 3px 6px;
+
+  color: #aeb3bc;
+
+  font-size: 8px;
+
+  font-weight: 600;
+
+  line-height: 1.2;
+
+  background: rgba(255, 255, 255, 0.07);
+
+  border-radius: 5px;
+
+}
+
+ 
+
+/* Rodapé */
+
+ 
+
+.sidebar-footer {
+
+  flex: 0 0 auto;
+
+  padding: 12px 13px 17px;
+
+  background: var(--sidebar-bg);
+
+  border-top: 1px solid var(--sidebar-border);
+
+}
+
+ 
+
+.sidebar-footer > .menu-item {
+
+  margin-bottom: 13px;
+
+}
+
+ 
+
+.sidebar-footer-brand {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 11px 10px 0;
+
+}
+
+ 
+
+.footer-brand-line {
+
+  width: 3px;
+
+  height: 29px;
+
+  flex: 0 0 3px;
+
+  background: var(--sidebar-accent);
+
+  border-radius: 5px;
+
+}
+
+ 
+
+.sidebar-footer-brand p {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 3px;
+
+  margin: 0;
+
+}
+
+ 
+
+.sidebar-footer-brand strong {
+
+  color: #fff;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+}
+
+ 
+
+.sidebar-footer-brand span:not(.footer-brand-line) {
+
+  color: var(--sidebar-muted);
+
+  font-size: 9px;
+
+}
+
+ 
+
+/* Ajuste da área principal quando a sidebar é fixa.
+
+   Se o App.css já define a margem, mantenha a regra existente lá. */
+
+ 
+
+@media (max-width: 900px) {
+
+  .sidebar {
+
+    width: 238px;
+
+    min-width: 238px;
+
+  }
+
+ 
+
+  .sidebar-brand {
+
+    padding-right: 15px;
+
+    padding-left: 15px;
+
+  }
+
+ 
+
+  .brand-row {
+
+    gap: 9px;
+
+  }
+
+ 
+
+  .brand-logo-lets {
+
+    width: 94px;
+
+  }
+
+ 
+
+  .brand-logo-manutencao {
+
+    width: 78px;
+
+  }
+
+}
+
+ 
+
+@media (max-width: 640px) {
+
+  .sidebar {
+
+    width: 76px;
+
+    min-width: 76px;
+
+  }
+
+ 
+
+  .sidebar-brand {
+
+    padding: 13px 7px;
+
+  }
+
+ 
+
+  .brand-row {
+
+    flex-direction: column;
+
+    gap: 6px;
+
+  }
+
+ 
+
+  .brand-logo-lets {
+
+    width: 52px;
+
+    height: 34px;
+
+    padding: 3px;
+
+  }
+
+ 
+
+  .brand-logo-manutencao {
+
+    width: 52px;
+
+    height: 34px;
+
+    padding: 3px;
+
+  }
+
+ 
+
+  .brand-separator,
+
+  .sidebar-brand-text,
+
+  .sidebar-section-title,
+
+  .menu-label,
+
+  .menu-active-indicator,
+
+  .menu-coming-soon,
+
+  .sidebar-footer-brand {
+
+    display: none;
+
+  }
+
+ 
+
+  .sidebar-menu {
+
+    align-items: center;
+
+    padding: 14px 7px;
+
+  }
+
+ 
+
+  .menu-item {
+
+    justify-content: center;
+
+    width: 48px;
+
+    min-height: 46px;
+
+    padding: 10px 6px;
+
+  }
+
+ 
+
+  .menu-icon {
+
+    flex-basis: auto;
+
+  }
+
+ 
+
+  .sidebar-footer {
+
+    padding: 10px 7px;
+
+  }
+
+ 
+
+  .sidebar-footer > .menu-item {
+
+    justify-content: center;
+
+    width: 48px;
+
+    margin: 0 auto;
+
+  }
+
+}

@@ -1,0 +1,493 @@
+generator client {
+
+  provider = "prisma-client"
+
+  output   = "../src/generated/prisma"
+
+}
+
+ 
+
+datasource db {
+
+  provider = "sqlite"
+
+}
+
+ 
+
+model Colaborador {
+
+  id             Int      @id @default(autoincrement())
+
+  nome           String
+
+  cargo          String
+
+  nivel          String?
+
+  email          String?  @unique
+
+  setor          String
+
+  centroCusto    String?
+
+  unidade        String?
+
+  status         String   @default("Ativo")
+
+  gestorId       Int?
+
+  gestor         Colaborador? @relation("Hierarquia", fields: [gestorId], references: [id])
+
+  subordinados   Colaborador[] @relation("Hierarquia")
+
+  criadoEm       DateTime @default(now())
+
+  atualizadoEm   DateTime @updatedAt
+
+ 
+
+  ciclosCriados              CicloAvaliacao[] @relation("CicloCriador")
+
+  avaliacoesRecebidas        Avaliacao[] @relation("Avaliado")
+
+  avaliacoesFeitas           Avaliacao[] @relation("Avaliador")
+
+  feedbacksRecebidos         Feedback[] @relation("FeedbackDestinatario")
+
+  feedbacksEnviados          Feedback[] @relation("FeedbackAutor")
+
+  reunioesComoGestor         ReuniaoUmAUm[] @relation("ReuniaoGestor")
+
+  reunioesComoColaborador   ReuniaoUmAUm[] @relation("ReuniaoColaborador")
+
+  equipesCoordenadas         Equipe[] @relation("EquipesCoordenadas")
+
+  equipesSupervisionadas     Equipe[] @relation("EquipesSupervisionadas")
+
+  participacoesEquipes       MembroEquipe[]
+
+  metasDesenvolvimento       MetaDesenvolvimento[]
+
+}
+
+ 
+
+model Equipe {
+
+  id             Int      @id @default(autoincrement())
+
+  nome           String
+
+  descricao      String?
+
+  status         String   @default("Ativa")
+
+  coordenadorId  Int?
+
+  coordenador    Colaborador? @relation("EquipesCoordenadas", fields: [coordenadorId], references: [id], onDelete: SetNull)
+
+  supervisorId   Int?
+
+  supervisor     Colaborador? @relation("EquipesSupervisionadas", fields: [supervisorId], references: [id], onDelete: SetNull)
+
+  membros        MembroEquipe[]
+
+  criadoEm       DateTime @default(now())
+
+  atualizadoEm   DateTime @updatedAt
+
+ 
+
+  @@index([coordenadorId])
+
+  @@index([supervisorId])
+
+}
+
+ 
+
+model MembroEquipe {
+
+  id             Int      @id @default(autoincrement())
+
+  equipeId       Int
+
+  colaboradorId  Int
+
+  equipe         Equipe @relation(fields: [equipeId], references: [id], onDelete: Cascade)
+
+  colaborador    Colaborador @relation(fields: [colaboradorId], references: [id], onDelete: Cascade)
+
+  criadoEm       DateTime @default(now())
+
+ 
+
+  @@unique([equipeId, colaboradorId])
+
+  @@index([colaboradorId])
+
+}
+
+ 
+
+model CicloAvaliacao {
+
+  id          Int      @id @default(autoincrement())
+
+  nome        String
+
+  descricao   String?
+
+  dataInicio  DateTime
+
+  dataFim     DateTime
+
+  status      String   @default("Planejado")
+
+  criadorId   Int?
+
+  criador     Colaborador? @relation("CicloCriador", fields: [criadorId], references: [id], onDelete: SetNull)
+
+  modeloId    Int?
+
+  modelo      ModeloAvaliacao? @relation("ModeloCiclo", fields: [modeloId], references: [id], onDelete: SetNull)
+
+  avaliacoes  Avaliacao[]
+
+  criadoEm    DateTime @default(now())
+
+  atualizadoEm DateTime @updatedAt
+
+ 
+
+  @@index([modeloId])
+
+}
+
+ 
+
+model ModeloAvaliacao {
+
+  id          Int      @id @default(autoincrement())
+
+  nome        String
+
+  descricao   String?
+
+  tipo        String   @default("Desempenho")
+
+  ativo       Boolean  @default(true)
+
+  criterios   CriterioAvaliacao[]
+
+  avaliacoes  Avaliacao[]
+
+  ciclos      CicloAvaliacao[] @relation("ModeloCiclo")
+
+  criadoEm    DateTime @default(now())
+
+  atualizadoEm DateTime @updatedAt
+
+}
+
+ 
+
+model CriterioAvaliacao {
+
+  id          Int      @id @default(autoincrement())
+
+  nome        String
+
+  descricao   String?
+
+  tipoResposta String  @default("Escala")
+
+  obrigatorio Boolean  @default(true)
+
+  peso        Float    @default(1)
+
+  ordem       Int      @default(0)
+
+  modeloId    Int
+
+  modelo      ModeloAvaliacao @relation(fields: [modeloId], references: [id], onDelete: Cascade)
+
+  opcoes      OpcaoResposta[]
+
+  respostas   RespostaAvaliacao[]
+
+  criadoEm    DateTime @default(now())
+
+  atualizadoEm DateTime @updatedAt
+
+}
+
+ 
+
+model OpcaoResposta {
+
+  id          Int      @id @default(autoincrement())
+
+  rotulo      String
+
+  valor       Float?
+
+  descricao   String?
+
+  ordem       Int      @default(0)
+
+  criterioId  Int
+
+  criterio    CriterioAvaliacao @relation(fields: [criterioId], references: [id], onDelete: Cascade)
+
+  criadoEm    DateTime @default(now())
+
+  atualizadoEm DateTime @updatedAt
+
+}
+
+ 
+
+model Avaliacao {
+
+  id              Int      @id @default(autoincrement())
+
+  status          String   @default("Pendente")
+
+  notaFinal       Float?
+
+  comentarioGeral String?
+
+  cicloId         Int
+
+  ciclo           CicloAvaliacao @relation(fields: [cicloId], references: [id], onDelete: Cascade)
+
+  colaboradorId   Int
+
+  colaborador     Colaborador @relation("Avaliado", fields: [colaboradorId], references: [id])
+
+  avaliadorId     Int?
+
+  avaliador       Colaborador? @relation("Avaliador", fields: [avaliadorId], references: [id], onDelete: SetNull)
+
+  modeloId        Int?
+
+  modelo          ModeloAvaliacao? @relation(fields: [modeloId], references: [id], onDelete: SetNull)
+
+  respostas       RespostaAvaliacao[]
+
+  criadoEm        DateTime @default(now())
+
+  atualizadoEm    DateTime @updatedAt
+
+ 
+
+  @@unique([cicloId, colaboradorId])
+
+  @@index([avaliadorId])
+
+  @@index([modeloId])
+
+}
+
+ 
+
+model RespostaAvaliacao {
+
+  id           Int      @id @default(autoincrement())
+
+  nota         Float?
+
+  comentario   String?
+
+  avaliacaoId  Int
+
+  avaliacao    Avaliacao @relation(fields: [avaliacaoId], references: [id], onDelete: Cascade)
+
+  criterioId   Int
+
+  criterio     CriterioAvaliacao @relation(fields: [criterioId], references: [id], onDelete: Cascade)
+
+  criadoEm     DateTime @default(now())
+
+  atualizadoEm DateTime @updatedAt
+
+ 
+
+  @@unique([avaliacaoId, criterioId])
+
+}
+
+ 
+
+model Feedback {
+
+  id              Int      @id @default(autoincrement())
+
+  titulo          String
+
+  mensagem        String
+
+  tipo            String   @default("Desenvolvimento")
+
+  visibilidade    String   @default("Privado")
+
+  autorId         Int?
+
+  autor           Colaborador? @relation("FeedbackAutor", fields: [autorId], references: [id], onDelete: SetNull)
+
+  destinatarioId  Int
+
+  destinatario    Colaborador @relation("FeedbackDestinatario", fields: [destinatarioId], references: [id])
+
+  criadoEm        DateTime @default(now())
+
+  atualizadoEm    DateTime @updatedAt
+
+}
+
+ 
+
+model ReuniaoUmAUm {
+
+  id                 Int      @id @default(autoincrement())
+
+  titulo             String
+
+  dataHora           DateTime
+
+  duracaoMinutos     Int      @default(30)
+
+  tipo               String   @default("Acompanhamento")
+
+  local              String?
+
+  pauta              String?
+
+  assuntos           String?
+
+  preparacao         String?
+
+  lembreteMinutos    Int      @default(15)
+
+  anotacoes          String?
+
+  pontosPositivos    String?
+
+  pontosMelhoria     String?
+
+  combinados         String?
+
+  statusAcao         String   @default("Pendente")
+
+  responsavelAcao    String?
+
+  prazoAcao          DateTime?
+
+  proximaReuniao     DateTime?
+
+  status             String   @default("Agendada")
+
+  gestorId           Int
+
+  gestor             Colaborador @relation("ReuniaoGestor", fields: [gestorId], references: [id])
+
+  colaboradorId      Int
+
+  colaborador        Colaborador @relation("ReuniaoColaborador", fields: [colaboradorId], references: [id])
+
+  criadoEm           DateTime @default(now())
+
+  atualizadoEm       DateTime @updatedAt
+
+ 
+
+  @@index([dataHora])
+
+  @@index([status])
+
+  @@index([gestorId])
+
+  @@index([colaboradorId])
+
+  @@index([statusAcao])
+
+  @@index([prazoAcao])
+
+}
+
+ 
+
+model MetaDesenvolvimento {
+
+  id             Int      @id @default(autoincrement())
+
+  meta           String
+
+  competencia    String
+
+  prazo          DateTime?
+
+  status         String   @default("Pendente")
+
+  observacoes    String?
+
+  criadaEm       DateTime @default(now())
+
+  atualizadoEm   DateTime @updatedAt
+
+  colaboradorId  Int
+
+  colaborador    Colaborador @relation(fields: [colaboradorId], references: [id], onDelete: Cascade)
+
+ 
+
+  @@index([colaboradorId])
+
+  @@index([status])
+
+  @@index([prazo])
+
+}
+
+ 
+
+// ======================================================
+
+// CONFIGURAÇÃO DE PERMISSÕES POR PERFIL ORGANIZACIONAL
+
+// ======================================================
+
+// Guarda quais módulos ficam habilitados para cada perfil.
+
+// Não substitui autenticação nem validação de autorização
+
+// nas rotas do backend.
+
+ 
+
+model PermissaoPerfil {
+
+  id          Int      @id @default(autoincrement())
+
+  perfil      String
+
+  modulo      String
+
+  habilitado  Boolean  @default(true)
+
+  criadoEm    DateTime @default(now())
+
+  atualizadoEm DateTime @updatedAt
+
+ 
+
+  @@unique([perfil, modulo])
+
+  @@index([perfil])
+
+  @@index([modulo])
+
+}

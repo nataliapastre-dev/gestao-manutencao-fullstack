@@ -1,0 +1,1973 @@
+ 
+
+/* =====================================================
+
+   GESTÃO DA MANUTENÇÃO
+
+   APP.CSS — LAYOUT E IDENTIDADE VISUAL
+
+   Paleta: preto, branco e laranja
+
+===================================================== */
+
+ 
+
+ 
+
+/* Base do documento: evita margens padrão e altura incompleta do app. */
+
+html,
+
+body,
+
+#root {
+
+  min-width: 0;
+
+  min-height: 100%;
+
+  margin: 0;
+
+}
+
+ 
+
+/* =====================================================
+
+   1. LAYOUT PRINCIPAL
+
+===================================================== */
+
+ 
+
+.app {
+
+  display: flex;
+
+  align-items: stretch;
+
+ 
+
+  width: 100%;
+
+  min-width: 0;
+
+  min-height: 100vh;
+
+  min-height: 100dvh;
+
+ 
+
+  margin: 0;
+
+  padding: 0;
+
+ 
+
+  background: var(--color-background, #f5f6f8);
+
+}
+
+ 
+
+.app-content {
+
+  display: flex;
+
+  flex: 1 1 auto;
+
+  flex-direction: column;
+
+ 
+
+  width: auto;
+
+  min-width: 0;
+
+  min-height: 100vh;
+
+  min-height: 100dvh;
+
+ 
+
+  margin: 0;
+
+  padding: 0;
+
+ 
+
+  background: var(--color-background, #f5f6f8);
+
+}
+
+ 
+
+.main-content {
+
+  flex: 1 1 auto;
+
+ 
+
+  width: 100%;
+
+  min-width: 0;
+
+  min-height: 0;
+
+ 
+
+  margin: 0;
+
+  padding: 28px 32px 36px;
+
+ 
+
+  background: var(--color-background, #f5f6f8);
+
+}
+
+ 
+
+.main-content-inner {
+
+  width: 100%;
+
+  max-width: 1600px;
+
+  min-width: 0;
+
+ 
+
+  margin: 0 auto;
+
+}
+
+ 
+
+/* Evita que elementos internos ultrapassem o layout */
+
+ 
+
+.app *,
+
+.app *::before,
+
+.app *::after {
+
+  box-sizing: border-box;
+
+}
+
+ 
+
+.app img {
+
+  max-width: 100%;
+
+}
+
+ 
+
+ 
+
+/* =====================================================
+
+   2. SIDEBAR
+
+===================================================== */
+
+ 
+
+.sidebar {
+
+  position: sticky;
+
+  top: 0;
+
+  z-index: 100;
+
+ 
+
+  display: flex;
+
+  flex: 0 0 260px;
+
+  flex-shrink: 0;
+
+  flex-direction: column;
+
+ 
+
+  width: 260px;
+
+  min-width: 260px;
+
+  max-width: 260px;
+
+ 
+
+  height: 100vh;
+
+  height: 100dvh;
+
+ 
+
+  margin: 0;
+
+  padding: 22px 14px 16px;
+
+ 
+
+  overflow-x: hidden;
+
+  overflow-y: auto;
+
+ 
+
+  background: linear-gradient(
+
+    180deg,
+
+    #1b1e22 0%,
+
+    #141619 100%
+
+  );
+
+ 
+
+  color: #f8fafc;
+
+ 
+
+  border-right: 1px solid #2a2e32;
+
+ 
+
+  scrollbar-width: thin;
+
+  scrollbar-color: #42494f transparent;
+
+}
+
+ 
+
+.sidebar,
+
+.sidebar *,
+
+.sidebar *::before,
+
+.sidebar *::after {
+
+  box-sizing: border-box;
+
+}
+
+ 
+
+ 
+
+/* =====================================================
+
+   3. IDENTIDADE VISUAL E LOGOTIPOS
+
+===================================================== */
+
+ 
+
+.sidebar-brand {
+
+  width: 100%;
+
+  min-width: 0;
+
+ 
+
+  margin: 0 0 16px;
+
+  padding: 4px 4px 18px;
+
+ 
+
+  border-bottom: 1px solid #30353a;
+
+}
+
+ 
+
+/* Linha com os dois logotipos */
+
+ 
+
+.brand-row {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+ 
+
+  gap: 12px;
+
+ 
+
+  width: 100%;
+
+  min-width: 0;
+
+  min-height: 70px;
+
+}
+
+ 
+
+/* Logo Let's */
+
+ 
+
+.brand-lets {
+
+  display: block;
+
+ 
+
+  flex: 0 1 112px;
+
+ 
+
+  width: 112px;
+
+  min-width: 0;
+
+  max-width: calc(100% - 72px);
+
+  height: 48px;
+
+ 
+
+  margin: 0;
+
+  padding: 0;
+
+ 
+
+  object-fit: contain;
+
+  object-position: center;
+
+ 
+
+  background: transparent;
+
+  border: none;
+
+  border-radius: 0;
+
+ 
+
+  box-shadow: none;
+
+}
+
+ 
+
+/* Separador laranja */
+
+ 
+
+.brand-separator {
+
+  display: block;
+
+  flex: 0 0 2px;
+
+ 
+
+  width: 2px;
+
+  height: 38px;
+
+ 
+
+  background: #ff6500;
+
+  border-radius: 2px;
+
+}
+
+ 
+
+/* Logo Gestão da Manutenção */
+
+ 
+
+.brand-manutencao {
+
+  display: block;
+
+  flex: 0 0 56px;
+
+ 
+
+  width: 56px;
+
+  height: 56px;
+
+ 
+
+  margin: 0;
+
+  padding: 0;
+
+ 
+
+  object-fit: contain;
+
+  object-position: center;
+
+ 
+
+  background: transparent;
+
+  border: none;
+
+  border-radius: 0;
+
+ 
+
+  box-shadow: none;
+
+}
+
+ 
+
+/* Título e subtítulo da aplicação */
+
+ 
+
+.sidebar-brand-text {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+ 
+
+  width: 100%;
+
+  min-width: 0;
+
+ 
+
+  margin-top: 12px;
+
+ 
+
+  text-align: center;
+
+}
+
+ 
+
+.sidebar-brand-text strong {
+
+  max-width: 100%;
+
+ 
+
+  color: #ffffff;
+
+ 
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  line-height: 1.5;
+
+  letter-spacing: -0.2px;
+
+ 
+
+  overflow-wrap: anywhere;
+
+}
+
+ 
+
+.sidebar-brand-text span {
+
+  max-width: 100%;
+
+ 
+
+  margin-top: 5px;
+
+ 
+
+  color: #9ba4ad;
+
+ 
+
+  font-size: 10px;
+
+  font-weight: 400;
+
+  line-height: 1.6;
+
+ 
+
+  overflow-wrap: anywhere;
+
+}
+
+ 
+
+ 
+
+/* =====================================================
+
+   4. MENU PRINCIPAL
+
+===================================================== */
+
+ 
+
+.sidebar-menu {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: stretch;
+
+ 
+
+  gap: 5px;
+
+ 
+
+  width: 100%;
+
+  min-width: 0;
+
+}
+
+ 
+
+/* Títulos das seções */
+
+ 
+
+.sidebar-section-title {
+
+  display: block;
+
+ 
+
+  width: 100%;
+
+ 
+
+  margin: 14px 0 5px;
+
+  padding: 0 10px;
+
+ 
+
+  color: #8f99a2;
+
+ 
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  line-height: 1.5;
+
+ 
+
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+
+}
+
+ 
+
+.sidebar-menu > .sidebar-section-title:first-child,
+
+.sidebar-section-title:first-child {
+
+  margin-top: 0;
+
+}
+
+ 
+
+ 
+
+/* =====================================================
+
+   5. ABAS DO MENU
+
+===================================================== */
+
+ 
+
+.menu-item {
+
+  position: relative;
+
+ 
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-start;
+
+ 
+
+  gap: 11px;
+
+ 
+
+  width: 100%;
+
+  min-width: 0;
+
+  min-height: 44px;
+
+ 
+
+  margin: 0;
+
+  padding: 10px 11px;
+
+ 
+
+  appearance: none;
+
+  -webkit-appearance: none;
+
+ 
+
+  background: transparent;
+
+ 
+
+  border: 1px solid transparent;
+
+  border-radius: 9px;
+
+ 
+
+  color: #c4cbd1;
+
+ 
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+  font-weight: 500;
+
+  line-height: 1.5;
+
+ 
+
+  text-align: left;
+
+  text-decoration: none;
+
+ 
+
+  cursor: pointer;
+
+ 
+
+  transition:
+
+    background-color 180ms ease,
+
+    color 180ms ease,
+
+    border-color 180ms ease,
+
+    box-shadow 180ms ease;
+
+}
+
+ 
+
+ 
+
+/* =====================================================
+
+   6. ÍCONES DAS ABAS
+
+===================================================== */
+
+ 
+
+.menu-icon {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+ 
+
+  flex: 0 0 21px;
+
+ 
+
+  width: 21px;
+
+  height: 21px;
+
+ 
+
+  color: #929da5;
+
+ 
+
+  transition: color 180ms ease;
+
+}
+
+ 
+
+.menu-icon svg {
+
+  display: block;
+
+ 
+
+  flex: 0 0 auto;
+
+ 
+
+  width: 18px;
+
+  height: 18px;
+
+}
+
+ 
+
+ 
+
+/* =====================================================
+
+   7. TEXTO E INDICADORES DAS ABAS
+
+===================================================== */
+
+ 
+
+.menu-label {
+
+  display: block;
+
+ 
+
+  flex: 1 1 auto;
+
+  min-width: 0;
+
+ 
+
+  color: inherit;
+
+ 
+
+  overflow-wrap: anywhere;
+
+}
+
+ 
+
+/* Indicador da página ativa */
+
+ 
+
+.menu-active-indicator {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+ 
+
+  flex: 0 0 16px;
+
+ 
+
+  width: 16px;
+
+  height: 16px;
+
+ 
+
+  color: #ffffff;
+
+}
+
+ 
+
+.menu-active-indicator svg {
+
+  display: block;
+
+ 
+
+  width: 14px;
+
+  height: 14px;
+
+}
+
+ 
+
+/* Etiqueta de funcionalidades futuras */
+
+ 
+
+.menu-coming-soon {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+ 
+
+  flex: 0 0 auto;
+
+ 
+
+  margin-left: auto;
+
+  padding: 3px 5px;
+
+ 
+
+  background: #24292d;
+
+ 
+
+  border: 1px solid #363d42;
+
+  border-radius: 4px;
+
+ 
+
+  color: #aab3ba;
+
+ 
+
+  font-size: 8px;
+
+  font-weight: 500;
+
+  line-height: 1.2;
+
+ 
+
+  white-space: nowrap;
+
+}
+
+ 
+
+ 
+
+/* =====================================================
+
+   8. EFEITO AO PASSAR O MOUSE
+
+===================================================== */
+
+ 
+
+.menu-item:not(:disabled):not(.disabled):hover {
+
+  background: #262b30;
+
+ 
+
+  border-color: #343b41;
+
+ 
+
+  color: #ffffff;
+
+}
+
+ 
+
+.menu-item:not(:disabled):not(.disabled):hover .menu-icon {
+
+  color: #ff7626;
+
+}
+
+ 
+
+ 
+
+/* =====================================================
+
+   9. ABA ATIVA
+
+===================================================== */
+
+ 
+
+.menu-item.active {
+
+  background: linear-gradient(
+
+    110deg,
+
+    #ff690b 0%,
+
+    #f45100 100%
+
+  );
+
+ 
+
+  border-color: #ff7626;
+
+ 
+
+  color: #ffffff;
+
+ 
+
+  font-weight: 600;
+
+ 
+
+  box-shadow:
+
+    0 4px 12px rgb(255 90 0 / 18%),
+
+    inset 0 1px 0 rgb(255 255 255 / 10%);
+
+}
+
+ 
+
+.menu-item.active .menu-icon,
+
+.menu-item.active .menu-label,
+
+.menu-item.active .menu-active-indicator {
+
+  color: #ffffff;
+
+}
+
+ 
+
+.menu-item.active:not(:disabled):hover {
+
+  background: linear-gradient(
+
+    110deg,
+
+    #ff7626 0%,
+
+    #ed5100 100%
+
+  );
+
+ 
+
+  border-color: #ff812f;
+
+}
+
+ 
+
+ 
+
+/* =====================================================
+
+   10. ABAS DESABILITADAS
+
+===================================================== */
+
+ 
+
+.menu-item:disabled,
+
+.menu-item.disabled {
+
+  background: transparent;
+
+  border-color: transparent;
+
+ 
+
+  color: #7f8991;
+
+ 
+
+  cursor: not-allowed;
+
+}
+
+ 
+
+.menu-item:disabled .menu-icon,
+
+.menu-item.disabled .menu-icon {
+
+  color: #77818a;
+
+}
+
+ 
+
+.menu-item:disabled .menu-label,
+
+.menu-item.disabled .menu-label {
+
+  color: #899197;
+
+}
+
+ 
+
+.menu-item:disabled .menu-coming-soon,
+
+.menu-item.disabled .menu-coming-soon {
+
+  background: #1b2023;
+
+  border-color: #2c3236;
+
+  color: #778188;
+
+}
+
+ 
+
+.menu-item:disabled:hover,
+
+.menu-item.disabled:hover {
+
+  background: transparent;
+
+  border-color: transparent;
+
+}
+
+ 
+
+ 
+
+/* =====================================================
+
+   11. FOCO E ACESSIBILIDADE
+
+===================================================== */
+
+ 
+
+.menu-item:focus-visible {
+
+  outline: 2px solid #ff8b4b;
+
+  outline-offset: 2px;
+
+}
+
+ 
+
+ 
+
+/* =====================================================
+
+   12. RODAPÉ DA SIDEBAR
+
+===================================================== */
+
+ 
+
+.sidebar-footer {
+
+  display: flex;
+
+  flex-direction: column;
+
+ 
+
+  flex-shrink: 0;
+
+ 
+
+  width: 100%;
+
+  min-width: 0;
+
+ 
+
+  margin-top: auto;
+
+  padding-top: 18px;
+
+}
+
+ 
+
+.sidebar-footer::before {
+
+  display: block;
+
+  flex: 0 0 1px;
+
+ 
+
+  width: 100%;
+
+  height: 1px;
+
+ 
+
+  margin-bottom: 14px;
+
+ 
+
+  background: #30363b;
+
+ 
+
+  content: "";
+
+}
+
+ 
+
+/* Identidade visual do rodapé */
+
+ 
+
+.sidebar-footer-brand {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+ 
+
+  gap: 10px;
+
+ 
+
+  width: 100%;
+
+  min-width: 0;
+
+ 
+
+  margin-top: 14px;
+
+  padding: 4px 0;
+
+}
+
+ 
+
+.footer-brand-line {
+
+  display: block;
+
+ 
+
+  width: 28px;
+
+  height: 3px;
+
+ 
+
+  background: #ff6500;
+
+ 
+
+  border-radius: 4px;
+
+}
+
+ 
+
+.sidebar-footer-brand p {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+ 
+
+  gap: 4px;
+
+ 
+
+  margin: 0;
+
+ 
+
+  text-align: center;
+
+}
+
+ 
+
+.sidebar-footer-brand strong {
+
+  color: #f1f3f5;
+
+ 
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+}
+
+ 
+
+.sidebar-footer-brand p span {
+
+  color: #929ba3;
+
+ 
+
+  font-size: 10px;
+
+  line-height: 1.5;
+
+}
+
+ 
+
+/* Compatibilidade com o rodapé anterior */
+
+ 
+
+.sidebar-footer > p {
+
+  margin: 18px 0 4px;
+
+ 
+
+  color: #929ba3;
+
+ 
+
+  font-size: 10px;
+
+  line-height: 1.6;
+
+ 
+
+  text-align: center;
+
+}
+
+ 
+
+ 
+
+/* =====================================================
+
+   13. CABEÇALHO DA ÁREA PRINCIPAL
+
+===================================================== */
+
+ 
+
+.app-content > header,
+
+.app-content > .header {
+
+  flex: 0 0 auto;
+
+  min-width: 0;
+
+}
+
+ 
+
+ 
+
+/* =====================================================
+
+   14. ROLAGEM DA SIDEBAR
+
+===================================================== */
+
+ 
+
+.sidebar::-webkit-scrollbar {
+
+  width: 5px;
+
+}
+
+ 
+
+.sidebar::-webkit-scrollbar-track {
+
+  background: transparent;
+
+}
+
+ 
+
+.sidebar::-webkit-scrollbar-thumb {
+
+  background: #343b40;
+
+  border-radius: 10px;
+
+}
+
+ 
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+
+  background: #515b61;
+
+}
+
+ 
+
+ 
+
+/* =====================================================
+
+   15. TELAS MÉDIAS
+
+===================================================== */
+
+ 
+
+@media (max-width: 1100px) and (min-width: 769px) {
+
+  .sidebar {
+
+    flex-basis: 235px;
+
+ 
+
+    width: 235px;
+
+    min-width: 235px;
+
+    max-width: 235px;
+
+ 
+
+    padding: 20px 12px 16px;
+
+  }
+
+ 
+
+  .brand-row {
+
+    gap: 9px;
+
+  }
+
+ 
+
+  .brand-lets {
+
+    flex-basis: 100px;
+
+    width: 100px;
+
+    height: 44px;
+
+  }
+
+ 
+
+  .brand-manutencao {
+
+    flex-basis: 50px;
+
+ 
+
+    width: 50px;
+
+    height: 50px;
+
+  }
+
+ 
+
+  .sidebar-brand-text strong {
+
+    font-size: 13px;
+
+  }
+
+ 
+
+  .menu-item {
+
+    gap: 9px;
+
+ 
+
+    padding: 10px 9px;
+
+ 
+
+    font-size: 11px;
+
+  }
+
+ 
+
+  .menu-coming-soon {
+
+    padding: 3px 4px;
+
+ 
+
+    font-size: 7px;
+
+  }
+
+ 
+
+  .main-content {
+
+    padding: 24px;
+
+  }
+
+}
+
+ 
+
+ 
+
+/* =====================================================
+
+   16. TABLETS
+
+===================================================== */
+
+ 
+
+@media (max-width: 768px) and (min-width: 601px) {
+
+  .sidebar {
+
+    flex-basis: 210px;
+
+ 
+
+    width: 210px;
+
+    min-width: 210px;
+
+    max-width: 210px;
+
+ 
+
+    padding: 18px 10px 14px;
+
+  }
+
+ 
+
+  .brand-row {
+
+    gap: 7px;
+
+  }
+
+ 
+
+  .brand-lets {
+
+    flex-basis: 88px;
+
+ 
+
+    width: 88px;
+
+    height: 38px;
+
+  }
+
+ 
+
+  .brand-manutencao {
+
+    flex-basis: 44px;
+
+ 
+
+    width: 44px;
+
+    height: 44px;
+
+  }
+
+ 
+
+  .brand-separator {
+
+    height: 32px;
+
+  }
+
+ 
+
+  .sidebar-brand-text strong {
+
+    font-size: 12px;
+
+  }
+
+ 
+
+  .sidebar-brand-text span {
+
+    font-size: 9px;
+
+  }
+
+ 
+
+  .menu-item {
+
+    gap: 8px;
+
+ 
+
+    padding: 9px 8px;
+
+ 
+
+    font-size: 11px;
+
+  }
+
+ 
+
+  .menu-icon {
+
+    flex-basis: 18px;
+
+ 
+
+    width: 18px;
+
+    height: 18px;
+
+  }
+
+ 
+
+  .menu-icon svg {
+
+    width: 17px;
+
+    height: 17px;
+
+  }
+
+ 
+
+  .main-content {
+
+    padding: 22px 18px 28px;
+
+  }
+
+}
+
+ 
+
+ 
+
+/* =====================================================
+
+   17. CELULARES
+
+===================================================== */
+
+ 
+
+@media (max-width: 600px) {
+
+  .app {
+
+    align-items: stretch;
+
+  }
+
+ 
+
+  .sidebar {
+
+    position: sticky;
+
+    top: 0;
+
+ 
+
+    flex: 0 0 64px;
+
+ 
+
+    width: 64px;
+
+    min-width: 64px;
+
+    max-width: 64px;
+
+ 
+
+    height: 100vh;
+
+    height: 100dvh;
+
+ 
+
+    padding: 14px 6px;
+
+ 
+
+    align-items: center;
+
+ 
+
+    overflow-x: hidden;
+
+    overflow-y: auto;
+
+  }
+
+ 
+
+  .sidebar-brand {
+
+    padding: 0 0 14px;
+
+    margin-bottom: 12px;
+
+  }
+
+ 
+
+  .brand-row {
+
+    min-height: auto;
+
+ 
+
+    justify-content: center;
+
+ 
+
+    gap: 0;
+
+  }
+
+ 
+
+  .brand-lets,
+
+  .brand-separator {
+
+    display: none;
+
+  }
+
+ 
+
+  .brand-manutencao {
+
+    flex: 0 0 42px;
+
+ 
+
+    width: 42px;
+
+    height: 42px;
+
+  }
+
+ 
+
+  .sidebar-brand-text,
+
+  .sidebar-section-title,
+
+  .menu-label,
+
+  .menu-active-indicator,
+
+  .menu-coming-soon,
+
+  .sidebar-footer-brand {
+
+    display: none;
+
+  }
+
+ 
+
+  .sidebar-menu {
+
+    align-items: center;
+
+ 
+
+    gap: 7px;
+
+  }
+
+ 
+
+  .menu-item {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+ 
+
+    flex: 0 0 44px;
+
+ 
+
+    width: 48px;
+
+    min-width: 48px;
+
+    max-width: 48px;
+
+ 
+
+    height: 44px;
+
+    min-height: 44px;
+
+ 
+
+    padding: 0;
+
+ 
+
+    gap: 0;
+
+ 
+
+    border-radius: 9px;
+
+ 
+
+    font-size: 0;
+
+  }
+
+ 
+
+  .menu-icon {
+
+    flex: 0 0 22px;
+
+ 
+
+    width: 22px;
+
+    height: 22px;
+
+  }
+
+ 
+
+  .menu-icon svg {
+
+    width: 20px;
+
+    height: 20px;
+
+  }
+
+ 
+
+  .sidebar-footer {
+
+    align-items: center;
+
+  }
+
+ 
+
+  .sidebar-footer::before {
+
+    margin-bottom: 12px;
+
+  }
+
+ 
+
+  .sidebar-footer .menu-item {
+
+    flex: 0 0 44px;
+
+ 
+
+    width: 48px;
+
+    min-width: 48px;
+
+    max-width: 48px;
+
+  }
+
+ 
+
+  .app-content {
+
+    flex: 1 1 auto;
+
+ 
+
+    width: auto;
+
+    min-width: 0;
+
+  }
+
+ 
+
+  .main-content {
+
+    padding: 18px 14px 24px;
+
+  }
+
+ 
+
+  .main-content-inner {
+
+    width: 100%;
+
+    min-width: 0;
+
+  }
+
+}
+
+ 
+
+ 
+
+/* =====================================================
+
+   18. TELAS MUITO PEQUENAS
+
+===================================================== */
+
+ 
+
+@media (max-width: 360px) {
+
+  .sidebar {
+
+    flex-basis: 56px;
+
+ 
+
+    width: 56px;
+
+    min-width: 56px;
+
+    max-width: 56px;
+
+ 
+
+    padding-right: 4px;
+
+    padding-left: 4px;
+
+  }
+
+ 
+
+  .menu-item {
+
+    width: 44px;
+
+    min-width: 44px;
+
+    max-width: 44px;
+
+  }
+
+ 
+
+  .main-content {
+
+    padding: 14px 10px 20px;
+
+  }
+
+}
+
+ 
+
+ 
+
+/* =====================================================
+
+   19. MOVIMENTO REDUZIDO
+
+===================================================== */
+
+ 
+
+@media (prefers-reduced-motion: reduce) {
+
+  .menu-item,
+
+  .menu-icon {
+
+    transition: none;
+
+  }
+
+}

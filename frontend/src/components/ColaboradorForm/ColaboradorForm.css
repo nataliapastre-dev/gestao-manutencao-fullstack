@@ -1,0 +1,412 @@
+/* =========================
+   FUNDO DO MODAL
+========================= */
+
+.colaborador-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background: rgba(17, 21, 24, 0.58);
+  backdrop-filter: blur(2px);
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.colaborador-modal {
+  width: 100%;
+  max-width: 680px;
+  max-height: calc(100vh - 48px);
+
+  overflow-y: auto;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e5e7;
+  border-radius: 14px;
+
+  box-shadow:
+    0 24px 60px rgba(17, 21, 24, 0.22);
+}
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+.colaborador-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 24px 26px 20px;
+
+  border-bottom: 1px solid #e9ebed;
+}
+
+.colaborador-form-eyebrow {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: #d94f00;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+}
+
+.colaborador-modal-header h2 {
+  margin: 0;
+
+  color: #171b1e;
+
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.colaborador-modal-header p {
+  margin-top: 7px;
+
+  color: #70777c;
+
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* =========================
+   BOTÃO FECHAR
+========================= */
+
+.colaborador-modal-close {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  background: #f4f5f6;
+  color: #555c61;
+
+  border: none;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.colaborador-modal-close:hover {
+  background: #e9ebed;
+  color: #171b1e;
+}
+
+/* =========================
+   FORMULÁRIO
+========================= */
+
+.colaborador-form {
+  padding: 24px 26px 26px;
+}
+
+.colaborador-form-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+/* =========================
+   CAMPOS
+========================= */
+
+.form-field {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.form-field-full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  color: #3c4347;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.form-field label span {
+  margin-left: 3px;
+
+  color: #d94f00;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  height: 44px;
+
+  padding: 0 13px;
+
+  outline: none;
+
+  background: #ffffff;
+  color: #171b1e;
+
+  border: 1px solid #d9dddf;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-field input::placeholder {
+  color: #9aa0a4;
+}
+
+.form-field input:hover,
+.form-field select:hover {
+  border-color: #c6cbce;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  border-color: #ff7a33;
+
+  box-shadow:
+    0 0 0 3px rgba(255, 90, 0, 0.1);
+}
+
+.form-field select {
+  cursor: pointer;
+}
+
+.form-field small {
+  color: #858b8f;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* =========================
+   ERRO DO FORMULÁRIO
+========================= */
+
+.colaborador-form-error {
+  margin-top: 18px;
+
+  padding: 12px 14px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+
+  background: #fff7f3;
+
+  border: 1px solid #f0c9b4;
+  border-left: 4px solid #ff5a00;
+  border-radius: 8px;
+}
+
+.colaborador-form-error strong {
+  color: #8b3508;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.colaborador-form-error span {
+  color: #755445;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =========================
+   AÇÕES DO FORMULÁRIO
+========================= */
+
+.colaborador-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  margin-top: 24px;
+  padding-top: 20px;
+
+  border-top: 1px solid #eceeef;
+}
+
+.colaborador-form-cancel,
+.colaborador-form-save {
+  min-height: 43px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0 17px;
+
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+/* CANCELAR */
+
+.colaborador-form-cancel {
+  background: #ffffff;
+  color: #4d5458;
+
+  border: 1px solid #d5d9dc;
+}
+
+.colaborador-form-cancel:hover {
+  background: #f6f7f7;
+  border-color: #bfc4c7;
+}
+
+/* SALVAR */
+
+.colaborador-form-save {
+  background: #ff5a00;
+  color: #ffffff;
+
+  border: 1px solid #ff5a00;
+}
+
+.colaborador-form-save:hover {
+  background: #e95100;
+  border-color: #e95100;
+}
+
+.colaborador-form-cancel:active,
+.colaborador-form-save:active {
+  transform: translateY(1px);
+}
+
+/* =========================
+   ACESSIBILIDADE
+========================= */
+
+.colaborador-modal-close:focus-visible,
+.colaborador-form-cancel:focus-visible,
+.colaborador-form-save:focus-visible {
+  outline: 3px solid rgba(255, 90, 0, 0.25);
+  outline-offset: 2px;
+}
+
+/*
+  Não usamos apenas cor para indicar
+  erro ou informação importante.
+  O formulário também exibe textos
+  explicativos para o usuário.
+*/
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 700px) {
+  .colaborador-modal-overlay {
+    padding: 18px;
+  }
+
+  .colaborador-modal {
+    max-height: calc(100vh - 36px);
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+  .colaborador-modal-overlay {
+    align-items: flex-end;
+
+    padding: 0;
+  }
+
+  .colaborador-modal {
+    max-height: 92vh;
+
+    border-radius: 16px 16px 0 0;
+  }
+
+  .colaborador-modal-header {
+    padding: 20px 18px 17px;
+  }
+
+  .colaborador-modal-header h2 {
+    font-size: 21px;
+  }
+
+  .colaborador-form {
+    padding: 20px 18px;
+  }
+
+  .colaborador-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-field-full {
+    grid-column: auto;
+  }
+
+  .colaborador-form-actions {
+    flex-direction: column-reverse;
+
+    align-items: stretch;
+  }
+
+  .colaborador-form-cancel,
+  .colaborador-form-save {
+    width: 100%;
+  }
+}
