@@ -99,9 +99,11 @@ Instale as dependências e execute o front-end e o back-end conforme os scripts 
 
 **Desenvolvido por Natália Pastre.**
 
-Projeto idealizado e desenvolvido a partir de uma demanda apresentada pela gestão da Frota/Manutenção da empresa onde atuo, como iniciativa de aplicação prática de conhecimentos em desenvolvimento Full Stack.
+Projeto idealizado e desenvolvido a partir de uma demanda apresentada pela gestão da Frota/Manutenção da **Let’s Locadora de Veículos**, empresa onde atuo atualmente.
 
-Este repositório apresenta o desenvolvimento técnico do projeto para fins de portfólio. A menção à Let’s identifica o contexto de negócio para o qual a solução foi pensada e não implica, por si só, endosso institucional ou propriedade oficial do repositório pela empresa.
+A proposta surgiu da necessidade de desenvolver uma solução para apoiar a organização das equipes, a gestão de colaboradores e o acompanhamento de desempenho do setor de Manutenção, aplicando na prática conhecimentos de desenvolvimento Full Stack.
+
+Este projeto também representa uma experiência de aplicação da tecnologia na resolução de necessidades reais do ambiente corporativo.
 
 ---
 
