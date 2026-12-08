@@ -6,7 +6,7 @@ import {
 
  
 
-  useEffect,
+  useEffect, 
 
  
 
@@ -70,18 +70,10 @@ import './Colaboradores.css'
 
 // Sem VITE_API_URL, usa o mesmo host do frontend
 
-// e a porta 3333 do backend. Assim funciona no computador
-
-// (localhost) e no celular (IP da rede local).
-
- 
-
+// URL da API publicada no Render.
 const API_URL = (
-
   import.meta.env.VITE_API_URL ||
-
-  `${window.location.protocol}//${window.location.hostname}:3333`
-
+  'https://gestao-manutencao-fullstack.onrender.com'
 ).replace(/\/+$/, '')
 
  
