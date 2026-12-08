@@ -46,7 +46,7 @@ interface PerfilApi {
 
  
 
-const API_BASE_URL = "http://localhost:3333";
+const API_BASE_URL = "https://gestao-manutencao-fullstack.onrender.com";
 
  
 
@@ -72,7 +72,7 @@ const modulos: Permissao[] = [
 
     modulo: "Dashboard",
 
-    descricao: "Visualizar indicadores e informações gerais.",
+    descricao: "Visualizar indicadores e informaÃ§Ãµes gerais.",
 
   },
 
@@ -94,9 +94,9 @@ const modulos: Permissao[] = [
 
   {
 
-    modulo: "Avaliações",
+    modulo: "AvaliaÃ§Ãµes",
 
-    descricao: "Consultar e acompanhar avaliações de desempenho.",
+    descricao: "Consultar e acompanhar avaliaÃ§Ãµes de desempenho.",
 
   },
 
@@ -110,25 +110,25 @@ const modulos: Permissao[] = [
 
   {
 
-    modulo: "Reuniões 1:1",
+    modulo: "ReuniÃµes 1:1",
 
-    descricao: "Agendar reuniões e acompanhar planos de ação.",
-
-  },
-
-  {
-
-    modulo: "Relatórios",
-
-    descricao: "Consultar e exportar relatórios.",
+    descricao: "Agendar reuniÃµes e acompanhar planos de aÃ§Ã£o.",
 
   },
 
   {
 
-    modulo: "Configurações",
+    modulo: "RelatÃ³rios",
 
-    descricao: "Administrar parâmetros e acessos do sistema.",
+    descricao: "Consultar e exportar relatÃ³rios.",
+
+  },
+
+  {
+
+    modulo: "ConfiguraÃ§Ãµes",
+
+    descricao: "Administrar parÃ¢metros e acessos do sistema.",
 
   },
 
@@ -148,13 +148,13 @@ const permissoesIniciais: Record<Perfil, string[]> = {
 
     "Estrutura",
 
-    "Avaliações",
+    "AvaliaÃ§Ãµes",
 
     "Feedbacks",
 
-    "Reuniões 1:1",
+    "ReuniÃµes 1:1",
 
-    "Relatórios",
+    "RelatÃ³rios",
 
   ],
 
@@ -166,13 +166,13 @@ const permissoesIniciais: Record<Perfil, string[]> = {
 
     "Estrutura",
 
-    "Avaliações",
+    "AvaliaÃ§Ãµes",
 
     "Feedbacks",
 
-    "Reuniões 1:1",
+    "ReuniÃµes 1:1",
 
-    "Relatórios",
+    "RelatÃ³rios",
 
   ],
 
@@ -182,11 +182,11 @@ const permissoesIniciais: Record<Perfil, string[]> = {
 
     "Colaboradores",
 
-    "Avaliações",
+    "AvaliaÃ§Ãµes",
 
     "Feedbacks",
 
-    "Reuniões 1:1",
+    "ReuniÃµes 1:1",
 
   ],
 
@@ -194,11 +194,11 @@ const permissoesIniciais: Record<Perfil, string[]> = {
 
     "Dashboard",
 
-    "Avaliações",
+    "AvaliaÃ§Ãµes",
 
     "Feedbacks",
 
-    "Reuniões 1:1",
+    "ReuniÃµes 1:1",
 
   ],
 
@@ -284,7 +284,7 @@ function Permissoes() {
 
       if (!resposta.ok) {
 
-        throw new Error(`Não foi possível carregar as permissões (${resposta.status}).`);
+        throw new Error(`NÃ£o foi possÃ­vel carregar as permissÃµes (${resposta.status}).`);
 
       }
 
@@ -320,7 +320,7 @@ function Permissoes() {
 
  
 
-      // O perfil Administrador sempre mantém acesso a todos os módulos.
+      // O perfil Administrador sempre mantÃ©m acesso a todos os mÃ³dulos.
 
       estadoAtualizado.Administrador = [...permissoesIniciais.Administrador];
 
@@ -332,7 +332,7 @@ function Permissoes() {
 
     } catch (erro) {
 
-      setMensagem(`Erro ao carregar permissões: ${obterMensagemErro(erro)}`);
+      setMensagem(`Erro ao carregar permissÃµes: ${obterMensagemErro(erro)}`);
 
     } finally {
 
@@ -464,11 +464,11 @@ function Permissoes() {
 
  
 
-      setMensagem("Permissões salvas com sucesso no banco de dados.");
+      setMensagem("PermissÃµes salvas com sucesso no banco de dados.");
 
     } catch (erro) {
 
-      setMensagem(`Erro ao salvar permissões: ${obterMensagemErro(erro)}`);
+      setMensagem(`Erro ao salvar permissÃµes: ${obterMensagemErro(erro)}`);
 
     } finally {
 
@@ -484,7 +484,7 @@ function Permissoes() {
 
     const confirmar = window.confirm(
 
-      "Deseja restaurar as permissões padrão de todos os perfis? Essa ação substituirá as configurações personalizadas."
+      "Deseja restaurar as permissÃµes padrÃ£o de todos os perfis? Essa aÃ§Ã£o substituirÃ¡ as configuraÃ§Ãµes personalizadas."
 
     );
 
@@ -536,11 +536,11 @@ function Permissoes() {
 
       await carregarPermissoes();
 
-      setMensagem("Permissões padrão restauradas com sucesso no banco de dados.");
+      setMensagem("PermissÃµes padrÃ£o restauradas com sucesso no banco de dados.");
 
     } catch (erro) {
 
-      setMensagem(`Erro ao restaurar permissões: ${obterMensagemErro(erro)}`);
+      setMensagem(`Erro ao restaurar permissÃµes: ${obterMensagemErro(erro)}`);
 
     } finally {
 
@@ -558,27 +558,27 @@ function Permissoes() {
 
       case "Administrador":
 
-        return "🛡️";
+        return "ðŸ›¡ï¸";
 
       case "Gerente":
 
-        return "👔";
+        return "ðŸ‘”";
 
       case "Coordenador":
 
-        return "📋";
+        return "ðŸ“‹";
 
       case "Supervisor":
 
-        return "👥";
+        return "ðŸ‘¥";
 
       case "Colaborador":
 
-        return "👤";
+        return "ðŸ‘¤";
 
       default:
 
-        return "👤";
+        return "ðŸ‘¤";
 
     }
 
@@ -592,7 +592,7 @@ function Permissoes() {
 
       case "Administrador":
 
-        return "Acesso completo a todos os módulos do sistema.";
+        return "Acesso completo a todos os mÃ³dulos do sistema.";
 
       case "Gerente":
 
@@ -600,7 +600,7 @@ function Permissoes() {
 
       case "Coordenador":
 
-        return "Gerencia a estrutura e as equipes sob sua coordenação.";
+        return "Gerencia a estrutura e as equipes sob sua coordenaÃ§Ã£o.";
 
       case "Supervisor":
 
@@ -608,7 +608,7 @@ function Permissoes() {
 
       case "Colaborador":
 
-        return "Acessa informações e atividades relacionadas ao próprio perfil.";
+        return "Acessa informaÃ§Ãµes e atividades relacionadas ao prÃ³prio perfil.";
 
       default:
 
@@ -632,7 +632,7 @@ function Permissoes() {
 
           <p>
 
-            Consulte e configure os módulos disponíveis
+            Consulte e configure os mÃ³dulos disponÃ­veis
 
             para cada perfil organizacional.
 
@@ -682,7 +682,7 @@ function Permissoes() {
 
             <small>
 
-              {permissoes[perfil].length} módulos habilitados
+              {permissoes[perfil].length} mÃ³dulos habilitados
 
             </small>
 
@@ -694,7 +694,7 @@ function Permissoes() {
 
  
 
-      {/* PAINEL DE PERMISSÕES */}
+      {/* PAINEL DE PERMISSÃ•ES */}
 
       <section className="permissoes-painel">
 
@@ -712,9 +712,9 @@ function Permissoes() {
 
               {perfilAdministrador
 
-                ? "O administrador possui acesso obrigatório a todos os módulos."
+                ? "O administrador possui acesso obrigatÃ³rio a todos os mÃ³dulos."
 
-                : "Selecione os módulos que estarão disponíveis para este perfil."}
+                : "Selecione os mÃ³dulos que estarÃ£o disponÃ­veis para este perfil."}
 
             </p>
 
@@ -726,7 +726,7 @@ function Permissoes() {
 
             <strong>{permissoesAtivas.length}</strong>
 
-            <small>de {modulos.length} módulos</small>
+            <small>de {modulos.length} mÃ³dulos</small>
 
           </div>
 
@@ -738,7 +738,7 @@ function Permissoes() {
 
           <div className="permissoes-mensagem">
 
-            Carregando permissões do banco de dados...
+            Carregando permissÃµes do banco de dados...
 
           </div>
 
@@ -746,7 +746,7 @@ function Permissoes() {
 
           <>
 
-            {/* LISTA DE MÓDULOS */}
+            {/* LISTA DE MÃ“DULOS */}
 
             <div className="permissoes-lista">
 
@@ -798,7 +798,7 @@ function Permissoes() {
 
  
 
-            {/* BOTÕES */}
+            {/* BOTÃ•ES */}
 
             <div className="permissoes-acoes">
 
@@ -814,7 +814,7 @@ function Permissoes() {
 
               >
 
-                {salvando ? "Processando..." : "Restaurar padrão"}
+                {salvando ? "Processando..." : "Restaurar padrÃ£o"}
 
               </button>
 
@@ -832,7 +832,7 @@ function Permissoes() {
 
               >
 
-                {salvando ? "Salvando..." : "✓ Salvar permissões"}
+                {salvando ? "Salvando..." : "âœ“ Salvar permissÃµes"}
 
               </button>
 
@@ -862,15 +862,15 @@ function Permissoes() {
 
       <div className="permissoes-aviso">
 
-        <span>ℹ️</span>
+        <span>â„¹ï¸</span>
 
         <p>
 
-          As permissões são carregadas e salvas no banco de dados SQLite
+          As permissÃµes sÃ£o carregadas e salvas no banco de dados SQLite
 
-          por meio da API. A aplicação ainda precisa aplicar essas regras
+          por meio da API. A aplicaÃ§Ã£o ainda precisa aplicar essas regras
 
-          nos acessos e nas rotas dos usuários autenticados.
+          nos acessos e nas rotas dos usuÃ¡rios autenticados.
 
         </p>
 

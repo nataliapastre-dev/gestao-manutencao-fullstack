@@ -178,7 +178,7 @@ function extrairRegistros<T>(dados: unknown, chaves: string[] = []): T[] {
 
  
 
-const API_URL = 'http://localhost:3333/modelos-avaliacao'
+const API_URL = 'https://gestao-manutencao-fullstack.onrender.com/modelos-avaliacao'
 
  
 
@@ -298,7 +298,7 @@ function extrairListaModelos(dados: unknown): ModeloAvaliacao[] {
 
  
 
-  throw new Error('O backend retornou um formato de lista não reconhecido.')
+  throw new Error('O backend retornou um formato de lista nÃ£o reconhecido.')
 
  
 
@@ -542,7 +542,7 @@ function ModelosAvaliacao() {
 
  
 
-      if (!resposta.ok) throw new Error(obterMensagemErro(dados, 'Não foi possível carregar os modelos.'))
+      if (!resposta.ok) throw new Error(obterMensagemErro(dados, 'NÃ£o foi possÃ­vel carregar os modelos.'))
 
  
 
@@ -554,7 +554,7 @@ function ModelosAvaliacao() {
 
  
 
-      setErro(falha instanceof Error ? falha.message : 'Não foi possível carregar os modelos. Verifique se o backend está rodando.')
+      setErro(falha instanceof Error ? falha.message : 'NÃ£o foi possÃ­vel carregar os modelos. Verifique se o backend estÃ¡ rodando.')
 
  
 
@@ -836,7 +836,7 @@ function ModelosAvaliacao() {
 
       if (!resposta.ok) {
 
-        throw new Error(obterMensagemErro(dados, 'Não foi possível carregar os detalhes do modelo.'))
+        throw new Error(obterMensagemErro(dados, 'NÃ£o foi possÃ­vel carregar os detalhes do modelo.'))
 
       }
 
@@ -846,7 +846,7 @@ function ModelosAvaliacao() {
 
       if (!detalhado) {
 
-        throw new Error('O backend não retornou os detalhes atualizados do modelo.')
+        throw new Error('O backend nÃ£o retornou os detalhes atualizados do modelo.')
 
       }
 
@@ -858,7 +858,7 @@ function ModelosAvaliacao() {
 
     } catch (falha) {
 
-      setErro(falha instanceof Error ? falha.message : 'Não foi possível carregar os detalhes do modelo.')
+      setErro(falha instanceof Error ? falha.message : 'NÃ£o foi possÃ­vel carregar os detalhes do modelo.')
 
     }
 
@@ -870,7 +870,7 @@ function ModelosAvaliacao() {
 
  
 
-    const confirmado = window.confirm(`Deseja realmente excluir o modelo "${modelo.nome}"?\n\nEssa ação não poderá ser desfeita.`)
+    const confirmado = window.confirm(`Deseja realmente excluir o modelo "${modelo.nome}"?\n\nEssa aÃ§Ã£o nÃ£o poderÃ¡ ser desfeita.`)
 
  
 
@@ -902,11 +902,11 @@ function ModelosAvaliacao() {
 
  
 
-      if (!resposta.ok) throw new Error(obterMensagemErro(dados, 'Não foi possível excluir o modelo.'))
+      if (!resposta.ok) throw new Error(obterMensagemErro(dados, 'NÃ£o foi possÃ­vel excluir o modelo.'))
 
  
 
-      setMensagem('Modelo excluído com sucesso!')
+      setMensagem('Modelo excluÃ­do com sucesso!')
 
  
 
@@ -990,11 +990,11 @@ function ModelosAvaliacao() {
 
  
 
-        fetch('http://localhost:3333/colaboradores'),
+        fetch('https://gestao-manutencao-fullstack.onrender.com/colaboradores'),
 
  
 
-        fetch('http://localhost:3333/ciclos'),
+        fetch('https://gestao-manutencao-fullstack.onrender.com/ciclos'),
 
  
 
@@ -1022,15 +1022,15 @@ function ModelosAvaliacao() {
 
  
 
-      if (!respostaModelo.ok) throw new Error(obterMensagemErro(dadosModelo, 'Não foi possível carregar os critérios do modelo.'))
+      if (!respostaModelo.ok) throw new Error(obterMensagemErro(dadosModelo, 'NÃ£o foi possÃ­vel carregar os critÃ©rios do modelo.'))
 
  
 
-      if (!respostaColaboradores.ok) throw new Error(obterMensagemErro(dadosColaboradores, 'Não foi possível carregar os colaboradores.'))
+      if (!respostaColaboradores.ok) throw new Error(obterMensagemErro(dadosColaboradores, 'NÃ£o foi possÃ­vel carregar os colaboradores.'))
 
  
 
-      if (!respostaCiclos.ok) throw new Error(obterMensagemErro(dadosCiclos, 'Não foi possível carregar os ciclos.'))
+      if (!respostaCiclos.ok) throw new Error(obterMensagemErro(dadosCiclos, 'NÃ£o foi possÃ­vel carregar os ciclos.'))
 
  
 
@@ -1038,7 +1038,7 @@ function ModelosAvaliacao() {
 
  
 
-      if (!detalhado) throw new Error('O backend não retornou os detalhes do modelo selecionado.')
+      if (!detalhado) throw new Error('O backend nÃ£o retornou os detalhes do modelo selecionado.')
 
  
 
@@ -1062,7 +1062,7 @@ function ModelosAvaliacao() {
 
  
 
-      setCiclos(listaCiclos.filter((item) => item.status !== 'Cancelado' && item.status !== 'Concluído'))
+      setCiclos(listaCiclos.filter((item) => item.status !== 'Cancelado' && item.status !== 'ConcluÃ­do'))
 
  
 
@@ -1070,7 +1070,7 @@ function ModelosAvaliacao() {
 
  
 
-      setErro(falha instanceof Error ? falha.message : 'Não foi possível preparar a avaliação individual.')
+      setErro(falha instanceof Error ? falha.message : 'NÃ£o foi possÃ­vel preparar a avaliaÃ§Ã£o individual.')
 
  
 
@@ -1130,11 +1130,11 @@ function ModelosAvaliacao() {
 
  
 
-    if (!cicloSelecionado) return setErro('Selecione o ciclo de avaliação.')
+    if (!cicloSelecionado) return setErro('Selecione o ciclo de avaliaÃ§Ã£o.')
 
  
 
-    if (!colaboradorSelecionado) return setErro('Selecione o colaborador que será avaliado.')
+    if (!colaboradorSelecionado) return setErro('Selecione o colaborador que serÃ¡ avaliado.')
 
  
 
@@ -1142,7 +1142,7 @@ function ModelosAvaliacao() {
 
  
 
-      return setErro('Um ou mais critérios não possuem identificação no banco. Atualize o modelo e tente novamente.')
+      return setErro('Um ou mais critÃ©rios nÃ£o possuem identificaÃ§Ã£o no banco. Atualize o modelo e tente novamente.')
 
  
 
@@ -1162,7 +1162,7 @@ function ModelosAvaliacao() {
 
  
 
-        return setErro(`Responda ao critério obrigatório: ${criterio.nome}.`)
+        return setErro(`Responda ao critÃ©rio obrigatÃ³rio: ${criterio.nome}.`)
 
  
 
@@ -1254,7 +1254,7 @@ function ModelosAvaliacao() {
 
  
 
-      const resposta = await fetch('http://localhost:3333/avaliacoes', {
+      const resposta = await fetch('https://gestao-manutencao-fullstack.onrender.com/avaliacoes', {
 
  
 
@@ -1278,7 +1278,7 @@ function ModelosAvaliacao() {
 
  
 
-      if (!resposta.ok) throw new Error(obterMensagemErro(dados, 'Não foi possível salvar a avaliação individual.'))
+      if (!resposta.ok) throw new Error(obterMensagemErro(dados, 'NÃ£o foi possÃ­vel salvar a avaliaÃ§Ã£o individual.'))
 
  
 
@@ -1286,7 +1286,7 @@ function ModelosAvaliacao() {
 
  
 
-      setMensagem('Avaliação individual registrada com sucesso!')
+      setMensagem('AvaliaÃ§Ã£o individual registrada com sucesso!')
 
  
 
@@ -1294,7 +1294,7 @@ function ModelosAvaliacao() {
 
  
 
-      setErro(falha instanceof Error ? falha.message : 'Ocorreu um erro ao salvar a avaliação individual.')
+      setErro(falha instanceof Error ? falha.message : 'Ocorreu um erro ao salvar a avaliaÃ§Ã£o individual.')
 
  
 
@@ -1392,7 +1392,7 @@ function ModelosAvaliacao() {
 
       if (!resposta.ok) {
 
-        throw new Error(obterMensagemErro(dados, 'Não foi possível carregar os dados deste modelo para edição.'))
+        throw new Error(obterMensagemErro(dados, 'NÃ£o foi possÃ­vel carregar os dados deste modelo para ediÃ§Ã£o.'))
 
       }
 
@@ -1402,7 +1402,7 @@ function ModelosAvaliacao() {
 
       if (!modeloDetalhado) {
 
-        throw new Error('O backend não retornou os dados do modelo para edição.')
+        throw new Error('O backend nÃ£o retornou os dados do modelo para ediÃ§Ã£o.')
 
       }
 
@@ -1420,7 +1420,7 @@ function ModelosAvaliacao() {
 
     } catch (falha) {
 
-      setErro(falha instanceof Error ? falha.message : 'Erro ao carregar modelo para edição.')
+      setErro(falha instanceof Error ? falha.message : 'Erro ao carregar modelo para ediÃ§Ã£o.')
 
       setFormularioAberto(false)
 
@@ -1440,7 +1440,7 @@ function ModelosAvaliacao() {
 
  
 
-    if (criterios.length === 0) return 'Adicione pelo menos um critério.'
+    if (criterios.length === 0) return 'Adicione pelo menos um critÃ©rio.'
 
  
 
@@ -1456,7 +1456,7 @@ function ModelosAvaliacao() {
 
  
 
-      if (!criterio.nome.trim()) return `Preencha o nome do critério ${indice + 1}.`
+      if (!criterio.nome.trim()) return `Preencha o nome do critÃ©rio ${indice + 1}.`
 
  
 
@@ -1464,7 +1464,7 @@ function ModelosAvaliacao() {
 
  
 
-        return `Informe um peso válido e maior que zero no critério ${indice + 1}.`
+        return `Informe um peso vÃ¡lido e maior que zero no critÃ©rio ${indice + 1}.`
 
  
 
@@ -1476,7 +1476,7 @@ function ModelosAvaliacao() {
 
  
 
-        if (criterio.opcoes.length < 2) return `Adicione pelo menos duas opções ao critério ${indice + 1}.`
+        if (criterio.opcoes.length < 2) return `Adicione pelo menos duas opÃ§Ãµes ao critÃ©rio ${indice + 1}.`
 
  
 
@@ -1496,7 +1496,7 @@ function ModelosAvaliacao() {
 
  
 
-        if (possuiOpcaoInvalida) return `Preencha corretamente as opções de resposta do critério ${indice + 1}.`
+        if (possuiOpcaoInvalida) return `Preencha corretamente as opÃ§Ãµes de resposta do critÃ©rio ${indice + 1}.`
 
  
 
@@ -1504,7 +1504,7 @@ function ModelosAvaliacao() {
 
  
 
-        if (new Set(valores).size !== valores.length) return `Existem valores de pontuação repetidos no critério ${indice + 1}.`
+        if (new Set(valores).size !== valores.length) return `Existem valores de pontuaÃ§Ã£o repetidos no critÃ©rio ${indice + 1}.`
 
  
 
@@ -1616,13 +1616,13 @@ function ModelosAvaliacao() {
 
       if (!resposta.ok) {
 
-        throw new Error(obterMensagemErro(dados, editando ? 'Não foi possível atualizar o modelo.' : 'Não foi possível cadastrar o modelo.'))
+        throw new Error(obterMensagemErro(dados, editando ? 'NÃ£o foi possÃ­vel atualizar o modelo.' : 'NÃ£o foi possÃ­vel cadastrar o modelo.'))
 
       }
 
  
 
-      // Após salvar, consulta novamente o registro no servidor.
+      // ApÃ³s salvar, consulta novamente o registro no servidor.
 
       // Isso evita exibir no card/modal um objeto antigo mantido no estado do React.
 
@@ -1634,7 +1634,7 @@ function ModelosAvaliacao() {
 
       if (!idFinal) {
 
-        throw new Error('O servidor confirmou a operação, mas não retornou o identificador do modelo para conferir os dados salvos.')
+        throw new Error('O servidor confirmou a operaÃ§Ã£o, mas nÃ£o retornou o identificador do modelo para conferir os dados salvos.')
 
       }
 
@@ -1648,7 +1648,7 @@ function ModelosAvaliacao() {
 
       if (!respostaAtualizada.ok) {
 
-        throw new Error(obterMensagemErro(dadosAtualizados, 'O modelo foi enviado, mas não foi possível confirmar os dados atualizados no servidor.'))
+        throw new Error(obterMensagemErro(dadosAtualizados, 'O modelo foi enviado, mas nÃ£o foi possÃ­vel confirmar os dados atualizados no servidor.'))
 
       }
 
@@ -1658,7 +1658,7 @@ function ModelosAvaliacao() {
 
       if (!modeloAtualizado) {
 
-        throw new Error('O servidor não retornou o modelo atualizado para conferência.')
+        throw new Error('O servidor nÃ£o retornou o modelo atualizado para conferÃªncia.')
 
       }
 
@@ -1682,7 +1682,7 @@ function ModelosAvaliacao() {
 
         throw new Error(
 
-          'O servidor recebeu a solicitação, mas os dados retornados ainda não correspondem ao que foi informado. A descrição, o nome ou o tipo não foram confirmados como atualizados. Verifique a rota PUT do backend.'
+          'O servidor recebeu a solicitaÃ§Ã£o, mas os dados retornados ainda nÃ£o correspondem ao que foi informado. A descriÃ§Ã£o, o nome ou o tipo nÃ£o foram confirmados como atualizados. Verifique a rota PUT do backend.'
 
         )
 
@@ -1730,11 +1730,11 @@ function ModelosAvaliacao() {
 
  
 
-          <h1>Modelos de Avaliação</h1>
+          <h1>Modelos de AvaliaÃ§Ã£o</h1>
 
  
 
-          <p>Gerencie modelos e configure critérios utilizados nas avaliações de desempenho.</p>
+          <p>Gerencie modelos e configure critÃ©rios utilizados nas avaliaÃ§Ãµes de desempenho.</p>
 
  
 
@@ -1762,7 +1762,7 @@ function ModelosAvaliacao() {
 
  
 
-            {formularioAberto ? 'Fechar formulário' : '+ Novo modelo'}
+            {formularioAberto ? 'Fechar formulÃ¡rio' : '+ Novo modelo'}
 
  
 
@@ -1798,7 +1798,7 @@ function ModelosAvaliacao() {
 
  
 
-        <article className="indicador-modelo"><span>Critérios configurados</span><strong>{totalCriterios}</strong></article>
+        <article className="indicador-modelo"><span>CritÃ©rios configurados</span><strong>{totalCriterios}</strong></article>
 
  
 
@@ -1814,7 +1814,7 @@ function ModelosAvaliacao() {
 
  
 
-          <h2>{modeloEditando ? 'Editar modelo de avaliação' : 'Novo modelo de avaliação'}</h2>
+          <h2>{modeloEditando ? 'Editar modelo de avaliaÃ§Ã£o' : 'Novo modelo de avaliaÃ§Ã£o'}</h2>
 
  
 
@@ -1830,7 +1830,7 @@ function ModelosAvaliacao() {
 
  
 
-              <input value={nome} onChange={(evento) => setNome(evento.target.value)} placeholder="Ex.: Avaliação de Desempenho" required />
+              <input value={nome} onChange={(evento) => setNome(evento.target.value)} placeholder="Ex.: AvaliaÃ§Ã£o de Desempenho" required />
 
  
 
@@ -1842,7 +1842,7 @@ function ModelosAvaliacao() {
 
  
 
-              Tipo de avaliação
+              Tipo de avaliaÃ§Ã£o
 
  
 
@@ -1854,15 +1854,15 @@ function ModelosAvaliacao() {
 
  
 
-                <option value="Autoavaliação">Autoavaliação</option>
+                <option value="AutoavaliaÃ§Ã£o">AutoavaliaÃ§Ã£o</option>
 
  
 
-                <option value="Avaliação do gestor">Avaliação do gestor</option>
+                <option value="AvaliaÃ§Ã£o do gestor">AvaliaÃ§Ã£o do gestor</option>
 
  
 
-                <option value="Avaliação do gestor pelo colaborador">Avaliação do gestor pelo colaborador</option>
+                <option value="AvaliaÃ§Ã£o do gestor pelo colaborador">AvaliaÃ§Ã£o do gestor pelo colaborador</option>
 
  
 
@@ -1886,7 +1886,7 @@ function ModelosAvaliacao() {
 
  
 
-              Descrição
+              DescriÃ§Ã£o
 
  
 
@@ -1914,11 +1914,11 @@ function ModelosAvaliacao() {
 
  
 
-                <h3>Critérios e perguntas</h3>
+                <h3>CritÃ©rios e perguntas</h3>
 
  
 
-                <p>Configure os itens avaliados, o tipo de resposta e o peso de cada critério.</p>
+                <p>Configure os itens avaliados, o tipo de resposta e o peso de cada critÃ©rio.</p>
 
  
 
@@ -1926,7 +1926,7 @@ function ModelosAvaliacao() {
 
  
 
-              <button type="button" onClick={adicionarCriterio}>+ Adicionar critério</button>
+              <button type="button" onClick={adicionarCriterio}>+ Adicionar critÃ©rio</button>
 
  
 
@@ -1946,7 +1946,7 @@ function ModelosAvaliacao() {
 
  
 
-                  <h4>Critério {indice + 1}</h4>
+                  <h4>CritÃ©rio {indice + 1}</h4>
 
  
 
@@ -1966,7 +1966,7 @@ function ModelosAvaliacao() {
 
  
 
-                    Nome do critério / pergunta *
+                    Nome do critÃ©rio / pergunta *
 
  
 
@@ -1990,7 +1990,7 @@ function ModelosAvaliacao() {
 
  
 
-                      <option value="Escala">Escala de avaliação</option>
+                      <option value="Escala">Escala de avaliaÃ§Ã£o</option>
 
  
 
@@ -1998,11 +1998,11 @@ function ModelosAvaliacao() {
 
  
 
-                      <option value="SimNao">Sim ou não</option>
+                      <option value="SimNao">Sim ou nÃ£o</option>
 
  
 
-                      <option value="Selecao">Seleção de opções</option>
+                      <option value="Selecao">SeleÃ§Ã£o de opÃ§Ãµes</option>
 
  
 
@@ -2034,11 +2034,11 @@ function ModelosAvaliacao() {
 
  
 
-                    Descrição / orientação
+                    DescriÃ§Ã£o / orientaÃ§Ã£o
 
  
 
-                    <textarea value={criterio.descricao} onChange={(evento) => atualizarCriterio(indice, 'descricao', evento.target.value)} placeholder="Orientações para avaliar este critério" rows={2} />
+                    <textarea value={criterio.descricao} onChange={(evento) => atualizarCriterio(indice, 'descricao', evento.target.value)} placeholder="OrientaÃ§Ãµes para avaliar este critÃ©rio" rows={2} />
 
  
 
@@ -2054,7 +2054,7 @@ function ModelosAvaliacao() {
 
  
 
-                    Resposta obrigatória
+                    Resposta obrigatÃ³ria
 
  
 
@@ -2074,7 +2074,7 @@ function ModelosAvaliacao() {
 
  
 
-                    <h4>Opções de resposta e pontuação</h4>
+                    <h4>OpÃ§Ãµes de resposta e pontuaÃ§Ã£o</h4>
 
  
 
@@ -2090,7 +2090,7 @@ function ModelosAvaliacao() {
 
  
 
-                          Rótulo
+                          RÃ³tulo
 
  
 
@@ -2106,7 +2106,7 @@ function ModelosAvaliacao() {
 
  
 
-                          Valor numérico
+                          Valor numÃ©rico
 
  
 
@@ -2118,7 +2118,7 @@ function ModelosAvaliacao() {
 
  
 
-                        <button type="button" onClick={() => removerOpcao(indice, indiceOpcao)} disabled={criterio.opcoes.length <= 2} aria-label={`Remover opção ${indiceOpcao + 1}`}>×</button>
+                        <button type="button" onClick={() => removerOpcao(indice, indiceOpcao)} disabled={criterio.opcoes.length <= 2} aria-label={`Remover opÃ§Ã£o ${indiceOpcao + 1}`}>Ã—</button>
 
  
 
@@ -2130,7 +2130,7 @@ function ModelosAvaliacao() {
 
  
 
-                    <button type="button" onClick={() => adicionarOpcao(indice)}>+ Adicionar opção</button>
+                    <button type="button" onClick={() => adicionarOpcao(indice)}>+ Adicionar opÃ§Ã£o</button>
 
  
 
@@ -2154,7 +2154,7 @@ function ModelosAvaliacao() {
 
  
 
-                    <p>As opções Sim e Não serão utilizadas na avaliação. Confirme no backend se esse formato já é suportado.</p>
+                    <p>As opÃ§Ãµes Sim e NÃ£o serÃ£o utilizadas na avaliaÃ§Ã£o. Confirme no backend se esse formato jÃ¡ Ã© suportado.</p>
 
  
 
@@ -2186,7 +2186,7 @@ function ModelosAvaliacao() {
 
  
 
-              <small>Os pesos serão utilizados futuramente no cálculo da avaliação individual.</small>
+              <small>Os pesos serÃ£o utilizados futuramente no cÃ¡lculo da avaliaÃ§Ã£o individual.</small>
 
  
 
@@ -2206,7 +2206,7 @@ function ModelosAvaliacao() {
 
  
 
-            <button type="submit" disabled={salvando}>{salvando ? 'Salvando...' : modeloEditando ? 'Salvar alterações' : 'Salvar modelo'}</button>
+            <button type="submit" disabled={salvando}>{salvando ? 'Salvando...' : modeloEditando ? 'Salvar alteraÃ§Ãµes' : 'Salvar modelo'}</button>
 
  
 
@@ -2226,7 +2226,7 @@ function ModelosAvaliacao() {
 
  
 
-        <div><h2>Modelos cadastrados</h2><p>Consulte os modelos disponíveis para as avaliações.</p></div>
+        <div><h2>Modelos cadastrados</h2><p>Consulte os modelos disponÃ­veis para as avaliaÃ§Ãµes.</p></div>
 
  
 
@@ -2238,7 +2238,7 @@ function ModelosAvaliacao() {
 
  
 
-        <input type="search" value={busca} onChange={(evento) => setBusca(evento.target.value)} placeholder="Buscar por nome, descrição ou tipo..." aria-label="Buscar modelos" />
+        <input type="search" value={busca} onChange={(evento) => setBusca(evento.target.value)} placeholder="Buscar por nome, descriÃ§Ã£o ou tipo..." aria-label="Buscar modelos" />
 
  
 
@@ -2266,7 +2266,7 @@ function ModelosAvaliacao() {
 
  
 
-      {carregando && <p role="status">Carregando modelos de avaliação...</p>}
+      {carregando && <p role="status">Carregando modelos de avaliaÃ§Ã£o...</p>}
 
  
 
@@ -2282,7 +2282,7 @@ function ModelosAvaliacao() {
 
  
 
-          <p>Cadastre seu primeiro modelo para começar a configurar os critérios de avaliação.</p>
+          <p>Cadastre seu primeiro modelo para comeÃ§ar a configurar os critÃ©rios de avaliaÃ§Ã£o.</p>
 
  
 
@@ -2330,7 +2330,7 @@ function ModelosAvaliacao() {
 
  
 
-                <div><h2>{modelo.nome}</h2><p>{modelo.descricao || 'Sem descrição cadastrada.'}</p></div>
+                <div><h2>{modelo.nome}</h2><p>{modelo.descricao || 'Sem descriÃ§Ã£o cadastrada.'}</p></div>
 
  
 
@@ -2350,11 +2350,11 @@ function ModelosAvaliacao() {
 
  
 
-                <p><strong>Critérios:</strong> {modelo._count?.criterios ?? modelo.criterios?.length ?? 0}</p>
+                <p><strong>CritÃ©rios:</strong> {modelo._count?.criterios ?? modelo.criterios?.length ?? 0}</p>
 
  
 
-                <p><strong>Avaliações:</strong> {modelo._count?.avaliacoes ?? 0}</p>
+                <p><strong>AvaliaÃ§Ãµes:</strong> {modelo._count?.avaliacoes ?? 0}</p>
 
  
 
@@ -2370,7 +2370,7 @@ function ModelosAvaliacao() {
 
  
 
-                <button type="button" onClick={() => void abrirAvaliacao(modelo)} disabled={!modelo.ativo || salvando || excluindo === modelo.id}>Aplicar avaliação</button>
+                <button type="button" onClick={() => void abrirAvaliacao(modelo)} disabled={!modelo.ativo || salvando || excluindo === modelo.id}>Aplicar avaliaÃ§Ã£o</button>
 
  
 
@@ -2442,7 +2442,7 @@ function ModelosAvaliacao() {
 
  
 
-                <p>{modeloVisualizando.descricao || 'Sem descrição cadastrada.'}</p>
+                <p>{modeloVisualizando.descricao || 'Sem descriÃ§Ã£o cadastrada.'}</p>
 
  
 
@@ -2450,7 +2450,7 @@ function ModelosAvaliacao() {
 
  
 
-              <button type="button" onClick={() => setModeloVisualizando(null)} aria-label="Fechar detalhes">×</button>
+              <button type="button" onClick={() => setModeloVisualizando(null)} aria-label="Fechar detalhes">Ã—</button>
 
  
 
@@ -2466,11 +2466,11 @@ function ModelosAvaliacao() {
 
  
 
-              <div><span>Critérios</span><strong>{modeloVisualizando._count?.criterios ?? modeloVisualizando.criterios?.length ?? 0}</strong></div>
+              <div><span>CritÃ©rios</span><strong>{modeloVisualizando._count?.criterios ?? modeloVisualizando.criterios?.length ?? 0}</strong></div>
 
  
 
-              <div><span>Avaliações vinculadas</span><strong>{modeloVisualizando._count?.avaliacoes ?? 0}</strong></div>
+              <div><span>AvaliaÃ§Ãµes vinculadas</span><strong>{modeloVisualizando._count?.avaliacoes ?? 0}</strong></div>
 
  
 
@@ -2482,7 +2482,7 @@ function ModelosAvaliacao() {
 
  
 
-              <h3>Critérios configurados</h3>
+              <h3>CritÃ©rios configurados</h3>
 
  
 
@@ -2490,7 +2490,7 @@ function ModelosAvaliacao() {
 
  
 
-                <p>Os critérios não estão disponíveis neste detalhe.</p>
+                <p>Os critÃ©rios nÃ£o estÃ£o disponÃ­veis neste detalhe.</p>
 
  
 
@@ -2510,7 +2510,7 @@ function ModelosAvaliacao() {
 
  
 
-                  <div className="modelo-modal-criterio-meta"><span>Resposta: {criterio.tipoResposta}</span><span>{criterio.obrigatorio ? 'Obrigatório' : 'Opcional'}</span></div>
+                  <div className="modelo-modal-criterio-meta"><span>Resposta: {criterio.tipoResposta}</span><span>{criterio.obrigatorio ? 'ObrigatÃ³rio' : 'Opcional'}</span></div>
 
  
 
@@ -2518,7 +2518,7 @@ function ModelosAvaliacao() {
 
  
 
-                    <ul>{criterio.opcoes.map((opcao, i) => <li key={`${indice}-${i}`}>{opcao.rotulo} — {opcao.valor}</li>)}</ul>
+                    <ul>{criterio.opcoes.map((opcao, i) => <li key={`${indice}-${i}`}>{opcao.rotulo} â€” {opcao.valor}</li>)}</ul>
 
  
 
@@ -2586,7 +2586,7 @@ function ModelosAvaliacao() {
 
  
 
-                <span className="modelo-status ativo">Nova avaliação individual</span>
+                <span className="modelo-status ativo">Nova avaliaÃ§Ã£o individual</span>
 
  
 
@@ -2602,7 +2602,7 @@ function ModelosAvaliacao() {
 
  
 
-              <button type="button" onClick={() => setAvaliacaoModelo(null)} disabled={salvandoAvaliacao} aria-label="Fechar avaliação">×</button>
+              <button type="button" onClick={() => setAvaliacaoModelo(null)} disabled={salvandoAvaliacao} aria-label="Fechar avaliaÃ§Ã£o">Ã—</button>
 
  
 
@@ -2610,7 +2610,7 @@ function ModelosAvaliacao() {
 
  
 
-            {carregandoAvaliacao ? <p role="status">Carregando colaboradores, ciclos e critérios...</p> : (
+            {carregandoAvaliacao ? <p role="status">Carregando colaboradores, ciclos e critÃ©rios...</p> : (
 
  
 
@@ -2626,7 +2626,7 @@ function ModelosAvaliacao() {
 
  
 
-                    Ciclo de avaliação *
+                    Ciclo de avaliaÃ§Ã£o *
 
  
 
@@ -2690,7 +2690,7 @@ function ModelosAvaliacao() {
 
  
 
-                      <option value="">Não informado</option>
+                      <option value="">NÃ£o informado</option>
 
  
 
@@ -2714,11 +2714,11 @@ function ModelosAvaliacao() {
 
  
 
-                  <h3>Perguntas da avaliação</h3>
+                  <h3>Perguntas da avaliaÃ§Ã£o</h3>
 
  
 
-                  {avaliacaoCriterios.length === 0 ? <p>Este modelo não possui critérios cadastrados.</p> : avaliacaoCriterios.map((criterio, indice) => (
+                  {avaliacaoCriterios.length === 0 ? <p>Este modelo nÃ£o possui critÃ©rios cadastrados.</p> : avaliacaoCriterios.map((criterio, indice) => (
 
  
 
@@ -2750,7 +2750,7 @@ function ModelosAvaliacao() {
 
  
 
-                          <option value="">Selecione</option><option value="Sim">Sim</option><option value="Não">Não</option>
+                          <option value="">Selecione</option><option value="Sim">Sim</option><option value="NÃ£o">NÃ£o</option>
 
  
 
@@ -2766,11 +2766,11 @@ function ModelosAvaliacao() {
 
  
 
-                          <option value="">Selecione uma pontuação</option>
+                          <option value="">Selecione uma pontuaÃ§Ã£o</option>
 
  
 
-                          {(criterio.opcoes ?? []).map((opcao, i) => <option key={`${criterio.id}-${i}`} value={opcao.valor}>{opcao.rotulo} — {opcao.valor}</option>)}
+                          {(criterio.opcoes ?? []).map((opcao, i) => <option key={`${criterio.id}-${i}`} value={opcao.valor}>{opcao.rotulo} â€” {opcao.valor}</option>)}
 
  
 
@@ -2786,7 +2786,7 @@ function ModelosAvaliacao() {
 
  
 
-                        <textarea value={respostasFormulario[criterio.id ?? -1]?.comentario ?? ''} onChange={(evento) => atualizarResposta(criterio.id ?? -1, 'comentario', evento.target.value)} rows={2} placeholder="Comentário (opcional)" />
+                        <textarea value={respostasFormulario[criterio.id ?? -1]?.comentario ?? ''} onChange={(evento) => atualizarResposta(criterio.id ?? -1, 'comentario', evento.target.value)} rows={2} placeholder="ComentÃ¡rio (opcional)" />
 
  
 
@@ -2814,7 +2814,7 @@ function ModelosAvaliacao() {
 
  
 
-                  <button type="submit" disabled={salvandoAvaliacao || carregandoAvaliacao}>{salvandoAvaliacao ? 'Salvando avaliação...' : 'Salvar avaliação'}</button>
+                  <button type="submit" disabled={salvandoAvaliacao || carregandoAvaliacao}>{salvandoAvaliacao ? 'Salvando avaliaÃ§Ã£o...' : 'Salvar avaliaÃ§Ã£o'}</button>
 
  
 

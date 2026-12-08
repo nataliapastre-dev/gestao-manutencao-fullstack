@@ -33,11 +33,11 @@ function UsuariosAcessos() {
         setErro("");
 
         const resposta = await fetch(
-          "http://localhost:3333/colaboradores?limite=100"
+          "https://gestao-manutencao-fullstack.onrender.com/colaboradores?limite=100"
         );
 
         if (!resposta.ok) {
-          throw new Error("Não foi possível carregar os colaboradores.");
+          throw new Error("NÃ£o foi possÃ­vel carregar os colaboradores.");
         }
 
         const dados: RespostaColaboradores = await resposta.json();
@@ -111,7 +111,7 @@ function UsuariosAcessos() {
     <div className="usuarios-acessos">
       <div className="usuarios-resumo">
         <div className="usuarios-resumo-card">
-          <span className="usuarios-resumo-icone">👥</span>
+          <span className="usuarios-resumo-icone">ðŸ‘¥</span>
           <div>
             <span>Total de colaboradores</span>
             <strong>{colaboradores.length}</strong>
@@ -119,7 +119,7 @@ function UsuariosAcessos() {
         </div>
 
         <div className="usuarios-resumo-card">
-          <span className="usuarios-resumo-icone ativo">✓</span>
+          <span className="usuarios-resumo-icone ativo">âœ“</span>
           <div>
             <span>Ativos</span>
             <strong>{totalAtivos}</strong>
@@ -138,9 +138,9 @@ function UsuariosAcessos() {
       <section className="usuarios-lista">
         <div className="usuarios-lista-header">
           <div>
-            <h3>Usuários cadastrados</h3>
+            <h3>UsuÃ¡rios cadastrados</h3>
             <p>
-              Consulte os colaboradores e seus níveis organizacionais.
+              Consulte os colaboradores e seus nÃ­veis organizacionais.
             </p>
           </div>
 
@@ -151,7 +151,7 @@ function UsuariosAcessos() {
 
         <div className="usuarios-filtros">
           <div className="usuarios-busca">
-            <span>⌕</span>
+            <span>âŒ•</span>
             <input
               type="search"
               value={busca}
@@ -166,7 +166,7 @@ function UsuariosAcessos() {
           >
             {niveis.map((nivel) => (
               <option key={nivel} value={nivel}>
-                {nivel === "Todos" ? "Todos os níveis" : nivel}
+                {nivel === "Todos" ? "Todos os nÃ­veis" : nivel}
               </option>
             ))}
           </select>
@@ -179,7 +179,7 @@ function UsuariosAcessos() {
           </div>
         ) : erro ? (
           <div className="usuarios-estado usuarios-erro">
-            <span>⚠️</span>
+            <span>âš ï¸</span>
             <p>{erro}</p>
             <button
               type="button"
@@ -190,7 +190,7 @@ function UsuariosAcessos() {
           </div>
         ) : colaboradoresFiltrados.length === 0 ? (
           <div className="usuarios-estado">
-            <span>🔎</span>
+            <span>ðŸ”Ž</span>
             <p>Nenhum colaborador encontrado.</p>
           </div>
         ) : (
@@ -201,7 +201,7 @@ function UsuariosAcessos() {
                   <th>Colaborador</th>
                   <th>Cargo</th>
                   <th>Setor</th>
-                  <th>Nível</th>
+                  <th>NÃ­vel</th>
                   <th>Status</th>
                 </tr>
               </thead>
@@ -227,7 +227,7 @@ function UsuariosAcessos() {
                     </td>
 
                     <td>{colaborador.cargo}</td>
-                    <td>{colaborador.setor || "—"}</td>
+                    <td>{colaborador.setor || "â€”"}</td>
 
                     <td>
                       <span
@@ -247,7 +247,7 @@ function UsuariosAcessos() {
                             : "status-inativo"
                         }`}
                       >
-                        {colaborador.status || "Não informado"}
+                        {colaborador.status || "NÃ£o informado"}
                       </span>
                     </td>
                   </tr>
@@ -259,12 +259,12 @@ function UsuariosAcessos() {
       </section>
 
       <div className="usuarios-aviso">
-        <span>ℹ️</span>
+        <span>â„¹ï¸</span>
         <p>
           Esta tela consulta os colaboradores cadastrados.
-          Os níveis exibidos representam os dados organizacionais
-          registrados no sistema, não necessariamente contas de
-          login ou permissões efetivas de acesso.
+          Os nÃ­veis exibidos representam os dados organizacionais
+          registrados no sistema, nÃ£o necessariamente contas de
+          login ou permissÃµes efetivas de acesso.
         </p>
       </div>
     </div>

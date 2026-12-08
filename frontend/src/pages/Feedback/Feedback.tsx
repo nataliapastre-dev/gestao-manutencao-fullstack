@@ -6,7 +6,7 @@ import './Feedback.css'
 
  
 
-const API_URL = 'http://localhost:3333'
+const API_URL = 'https://gestao-manutencao-fullstack.onrender.com'
 
  
 
@@ -132,7 +132,7 @@ async function requisicao(url: string, options?: RequestInit) {
 
       dados?.message ||
 
-      'Não foi possível realizar a operação.'
+      'NÃ£o foi possÃ­vel realizar a operaÃ§Ã£o.'
 
     )
 
@@ -356,7 +356,7 @@ function Feedback() {
 
     if (!formulario.titulo.trim() || !formulario.mensagem.trim()) {
 
-      setMensagemErro('Preencha o título e a mensagem do feedback.')
+      setMensagemErro('Preencha o tÃ­tulo e a mensagem do feedback.')
 
       return
 
@@ -366,7 +366,7 @@ function Feedback() {
 
     if (!formulario.destinatarioId) {
 
-      setMensagemErro('Selecione o colaborador que receberá o feedback.')
+      setMensagemErro('Selecione o colaborador que receberÃ¡ o feedback.')
 
       return
 
@@ -540,7 +540,7 @@ function Feedback() {
 
  
 
-      setMensagemSucesso('Feedback excluído com sucesso!')
+      setMensagemSucesso('Feedback excluÃ­do com sucesso!')
 
  
 
@@ -684,13 +684,13 @@ function Feedback() {
 
         <div>
 
-          <span className="feedback-eyebrow">GESTÃO DE PESSOAS</span>
+          <span className="feedback-eyebrow">GESTÃƒO DE PESSOAS</span>
 
           <h1>Feedbacks</h1>
 
           <p>
 
-            Acompanhe reconhecimentos, orientações e desenvolvimento
+            Acompanhe reconhecimentos, orientaÃ§Ãµes e desenvolvimento
 
             dos colaboradores.
 
@@ -712,7 +712,7 @@ function Feedback() {
 
         >
 
-          ↻ Atualizar
+          â†» Atualizar
 
         </button>
 
@@ -814,7 +814,7 @@ function Feedback() {
 
             <p>
 
-              Registre uma conversa, orientação ou reconhecimento.
+              Registre uma conversa, orientaÃ§Ã£o ou reconhecimento.
 
             </p>
 
@@ -834,7 +834,7 @@ function Feedback() {
 
             <div className="feedback-campo">
 
-              <label htmlFor="feedback-titulo">Título *</label>
+              <label htmlFor="feedback-titulo">TÃ­tulo *</label>
 
  
 
@@ -896,7 +896,7 @@ function Feedback() {
 
             <div className="feedback-campo">
 
-              <label htmlFor="feedback-autor">Responsável pelo feedback</label>
+              <label htmlFor="feedback-autor">ResponsÃ¡vel pelo feedback</label>
 
  
 
@@ -914,7 +914,7 @@ function Feedback() {
 
               >
 
-                <option value="">Não informado</option>
+                <option value="">NÃ£o informado</option>
 
  
 
@@ -938,7 +938,7 @@ function Feedback() {
 
               <label htmlFor="feedback-destinatario">
 
-                Colaborador que receberá o feedback *
+                Colaborador que receberÃ¡ o feedback *
 
               </label>
 
@@ -1002,7 +1002,7 @@ function Feedback() {
 
                 <option value="Privado">Privado</option>
 
-                <option value="Público">Público</option>
+                <option value="PÃºblico">PÃºblico</option>
 
               </select>
 
@@ -1060,7 +1060,7 @@ function Feedback() {
 
               >
 
-                Cancelar edição
+                Cancelar ediÃ§Ã£o
 
               </button>
 
@@ -1084,7 +1084,7 @@ function Feedback() {
 
                 : feedbackEditando !== null
 
-                  ? 'Salvar alterações'
+                  ? 'Salvar alteraÃ§Ãµes'
 
                   : 'Cadastrar feedback'}
 
@@ -1112,7 +1112,7 @@ function Feedback() {
 
           <div>
 
-            <h2>Histórico de feedbacks</h2>
+            <h2>HistÃ³rico de feedbacks</h2>
 
             <p>
 
@@ -1138,7 +1138,7 @@ function Feedback() {
 
             onChange={(e) => setBusca(e.target.value)}
 
-            placeholder="Buscar por título, mensagem ou colaborador..."
+            placeholder="Buscar por tÃ­tulo, mensagem ou colaborador..."
 
           />
 
@@ -1198,13 +1198,13 @@ function Feedback() {
 
             onChange={(e) => setFiltroResponsavel(e.target.value)}
 
-            aria-label="Filtrar por responsável"
+            aria-label="Filtrar por responsÃ¡vel"
 
           >
 
-            <option value="Todos">Todos os responsáveis</option>
+            <option value="Todos">Todos os responsÃ¡veis</option>
 
-            <option value="">Não informado</option>
+            <option value="">NÃ£o informado</option>
 
             {colaboradores.map((colaborador) => (
 
@@ -1234,7 +1234,7 @@ function Feedback() {
 
             <option value="Privado">Privado</option>
 
-            <option value="Público">Público</option>
+            <option value="PÃºblico">PÃºblico</option>
 
           </select>
 
@@ -1308,19 +1308,19 @@ function Feedback() {
 
                 <tr>
 
-                  <th>Título</th>
+                  <th>TÃ­tulo</th>
 
                   <th>Colaborador</th>
 
                   <th>Tipo</th>
 
-                  <th>Responsável</th>
+                  <th>ResponsÃ¡vel</th>
 
                   <th>Data</th>
 
                   <th>Visibilidade</th>
 
-                  <th>Ações</th>
+                  <th>AÃ§Ãµes</th>
 
                 </tr>
 
@@ -1342,7 +1342,7 @@ function Feedback() {
 
                     )?.nome ||
 
-                    'Colaborador não identificado'
+                    'Colaborador nÃ£o identificado'
 
  
 
@@ -1356,7 +1356,7 @@ function Feedback() {
 
                     )?.nome ||
 
-                    'Não informado'
+                    'NÃ£o informado'
 
  
 
@@ -1616,7 +1616,7 @@ function Feedback() {
 
                     )?.nome ||
 
-                    'Colaborador não identificado'}
+                    'Colaborador nÃ£o identificado'}
 
                 </strong>
 
@@ -1626,7 +1626,7 @@ function Feedback() {
 
               <div className="feedback-campo">
 
-                <label>Responsável</label>
+                <label>ResponsÃ¡vel</label>
 
                 <strong>
 
@@ -1638,7 +1638,7 @@ function Feedback() {
 
                     )?.nome ||
 
-                    'Não informado'}
+                    'NÃ£o informado'}
 
                 </strong>
 
@@ -1680,7 +1680,7 @@ function Feedback() {
 
                 <div className="feedback-campo">
 
-                  <label>Última atualização</label>
+                  <label>Ãšltima atualizaÃ§Ã£o</label>
 
                   <strong>{formatarData(feedbackVisualizando.atualizadoEm)}</strong>
 

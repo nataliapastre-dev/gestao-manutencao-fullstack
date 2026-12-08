@@ -14,7 +14,7 @@ import './AvaliacoesDesempenho.css'
 
  
 
-const API_URL = 'http://localhost:3333'
+const API_URL = 'https://gestao-manutencao-fullstack.onrender.com'
 
  
 
@@ -542,7 +542,7 @@ type RespostaFormulario = {
 
  
 
-type FiltroStatus = 'Todas' | 'Pendente' | 'Em andamento' | 'Concluída' | 'Cancelada'
+type FiltroStatus = 'Todas' | 'Pendente' | 'Em andamento' | 'ConcluÃ­da' | 'Cancelada'
 
  
 
@@ -582,7 +582,7 @@ const STATUS: FiltroStatus[] = [
 
  
 
-  'Concluída',
+  'ConcluÃ­da',
 
  
 
@@ -614,7 +614,7 @@ function formatarData(valor?: string) {
 
  
 
-  if (!valor) return '—'
+  if (!valor) return 'â€”'
 
  
 
@@ -630,7 +630,7 @@ function formatarData(valor?: string) {
 
  
 
-  if (Number.isNaN(data.getTime())) return '—'
+  if (Number.isNaN(data.getTime())) return 'â€”'
 
  
 
@@ -898,7 +898,7 @@ function AvaliacoesDesempenho() {
 
  
 
-        throw new Error(obterMensagemErro(dados, 'Não foi possível carregar as avaliações.'))
+        throw new Error(obterMensagemErro(dados, 'NÃ£o foi possÃ­vel carregar as avaliaÃ§Ãµes.'))
 
  
 
@@ -930,7 +930,7 @@ function AvaliacoesDesempenho() {
 
  
 
-      setErro(falha instanceof Error ? falha.message : 'Erro ao carregar avaliações.')
+      setErro(falha instanceof Error ? falha.message : 'Erro ao carregar avaliaÃ§Ãµes.')
 
  
 
@@ -1222,7 +1222,7 @@ function AvaliacoesDesempenho() {
 
  
 
-    // Garante que todos os critérios do modelo apareçam, mesmo sem resposta anterior.
+    // Garante que todos os critÃ©rios do modelo apareÃ§am, mesmo sem resposta anterior.
 
  
 
@@ -1426,7 +1426,7 @@ function AvaliacoesDesempenho() {
 
  
 
-      `Tem certeza de que deseja excluir a avaliação de ${nomeColaborador}? Esta ação não poderá ser desfeita.`,
+      `Tem certeza de que deseja excluir a avaliaÃ§Ã£o de ${nomeColaborador}? Esta aÃ§Ã£o nÃ£o poderÃ¡ ser desfeita.`,
 
  
 
@@ -1502,7 +1502,7 @@ function AvaliacoesDesempenho() {
 
  
 
-            'Não foi possível excluir. Verifique se a rota DELETE /avaliacoes/:id existe no backend.',
+            'NÃ£o foi possÃ­vel excluir. Verifique se a rota DELETE /avaliacoes/:id existe no backend.',
 
  
 
@@ -1554,7 +1554,7 @@ function AvaliacoesDesempenho() {
 
  
 
-      setSucesso(`Avaliação de ${nomeColaborador} excluída com sucesso.`)
+      setSucesso(`AvaliaÃ§Ã£o de ${nomeColaborador} excluÃ­da com sucesso.`)
 
  
 
@@ -1574,7 +1574,7 @@ function AvaliacoesDesempenho() {
 
  
 
-          : 'Erro inesperado ao excluir a avaliação.',
+          : 'Erro inesperado ao excluir a avaliaÃ§Ã£o.',
 
  
 
@@ -1602,7 +1602,7 @@ function AvaliacoesDesempenho() {
 
  
 
-  async function salvarAvaliacao(status: 'Em andamento' | 'Concluída') {
+  async function salvarAvaliacao(status: 'Em andamento' | 'ConcluÃ­da') {
 
  
 
@@ -1614,15 +1614,15 @@ function AvaliacoesDesempenho() {
 
  
 
-    // Ao editar uma avaliação já concluída, salvar alterações não deve reabrir o registro.
+    // Ao editar uma avaliaÃ§Ã£o jÃ¡ concluÃ­da, salvar alteraÃ§Ãµes nÃ£o deve reabrir o registro.
 
-    // Somente avaliações que ainda não foram concluídas podem permanecer Em andamento.
+    // Somente avaliaÃ§Ãµes que ainda nÃ£o foram concluÃ­das podem permanecer Em andamento.
 
-    const statusFinal: 'Em andamento' | 'Concluída' =
+    const statusFinal: 'Em andamento' | 'ConcluÃ­da' =
 
-      avaliacaoSelecionada.status === 'Concluída' && editandoConcluida
+      avaliacaoSelecionada.status === 'ConcluÃ­da' && editandoConcluida
 
-        ? 'Concluída'
+        ? 'ConcluÃ­da'
 
         : status
 
@@ -1768,7 +1768,7 @@ function AvaliacoesDesempenho() {
 
  
 
-      setErro('As notas devem ser numéricas e estar entre 0 e 10.')
+      setErro('As notas devem ser numÃ©ricas e estar entre 0 e 10.')
 
  
 
@@ -1832,7 +1832,7 @@ function AvaliacoesDesempenho() {
 
  
 
-      setErro('Preencha a nota de todos os critérios obrigatórios antes de salvar.')
+      setErro('Preencha a nota de todos os critÃ©rios obrigatÃ³rios antes de salvar.')
 
  
 
@@ -1856,7 +1856,7 @@ function AvaliacoesDesempenho() {
 
  
 
-    if (statusFinal === 'Concluída' && respostas.some((resposta) => resposta.nota === null)) {
+    if (statusFinal === 'ConcluÃ­da' && respostas.some((resposta) => resposta.nota === null)) {
 
  
 
@@ -1864,7 +1864,7 @@ function AvaliacoesDesempenho() {
 
  
 
-      setErro('Para concluir a avaliação, informe a nota de todos os critérios.')
+      setErro('Para concluir a avaliaÃ§Ã£o, informe a nota de todos os critÃ©rios.')
 
  
 
@@ -2032,7 +2032,7 @@ function AvaliacoesDesempenho() {
 
  
 
-        throw new Error(obterMensagemErro(dados, 'Não foi possível salvar a avaliação.'))
+        throw new Error(obterMensagemErro(dados, 'NÃ£o foi possÃ­vel salvar a avaliaÃ§Ã£o.'))
 
  
 
@@ -2056,7 +2056,7 @@ function AvaliacoesDesempenho() {
 
  
 
-        statusFinal === 'Concluída'
+        statusFinal === 'ConcluÃ­da'
 
  
 
@@ -2064,7 +2064,7 @@ function AvaliacoesDesempenho() {
 
  
 
-          ? 'Avaliação concluída com sucesso!'
+          ? 'AvaliaÃ§Ã£o concluÃ­da com sucesso!'
 
  
 
@@ -2072,7 +2072,7 @@ function AvaliacoesDesempenho() {
 
  
 
-          : 'Avaliação salva como Em andamento.',
+          : 'AvaliaÃ§Ã£o salva como Em andamento.',
 
  
 
@@ -2280,7 +2280,7 @@ function AvaliacoesDesempenho() {
 
  
 
-      setErro(falha instanceof Error ? falha.message : 'Erro ao salvar avaliação.')
+      setErro(falha instanceof Error ? falha.message : 'Erro ao salvar avaliaÃ§Ã£o.')
 
  
 
@@ -2328,7 +2328,7 @@ function AvaliacoesDesempenho() {
 
  
 
-  const avaliacaoConcluida = avaliacaoSelecionada?.status === 'Concluída'
+  const avaliacaoConcluida = avaliacaoSelecionada?.status === 'ConcluÃ­da'
 
  
 
@@ -2372,7 +2372,7 @@ function AvaliacoesDesempenho() {
 
  
 
-          <p className="avaliacoes-desempenho-eyebrow">GESTÃO DE PESSOAS</p>
+          <p className="avaliacoes-desempenho-eyebrow">GESTÃƒO DE PESSOAS</p>
 
  
 
@@ -2380,7 +2380,7 @@ function AvaliacoesDesempenho() {
 
  
 
-          <h1>Avaliações de Desempenho</h1>
+          <h1>AvaliaÃ§Ãµes de Desempenho</h1>
 
  
 
@@ -2388,7 +2388,7 @@ function AvaliacoesDesempenho() {
 
  
 
-          <p>Acompanhe as avaliações dos colaboradores vinculadas aos ciclos.</p>
+          <p>Acompanhe as avaliaÃ§Ãµes dos colaboradores vinculadas aos ciclos.</p>
 
  
 
@@ -2556,7 +2556,7 @@ function AvaliacoesDesempenho() {
 
  
 
-              aria-label="Buscar avaliações"
+              aria-label="Buscar avaliaÃ§Ãµes"
 
  
 
@@ -2668,7 +2668,7 @@ function AvaliacoesDesempenho() {
 
  
 
-              <span>Total de avaliações</span>
+              <span>Total de avaliaÃ§Ãµes</span>
 
  
 
@@ -2764,7 +2764,7 @@ function AvaliacoesDesempenho() {
 
  
 
-              <span>Concluídas</span>
+              <span>ConcluÃ­das</span>
 
  
 
@@ -2772,7 +2772,7 @@ function AvaliacoesDesempenho() {
 
  
 
-              <strong>{avaliacoes.filter((item) => item.status === 'Concluída').length}</strong>
+              <strong>{avaliacoes.filter((item) => item.status === 'ConcluÃ­da').length}</strong>
 
  
 
@@ -2812,7 +2812,7 @@ function AvaliacoesDesempenho() {
 
  
 
-              <h2>Lista de avaliações</h2>
+              <h2>Lista de avaliaÃ§Ãµes</h2>
 
  
 
@@ -2844,7 +2844,7 @@ function AvaliacoesDesempenho() {
 
  
 
-              <div className="ad-empty">Carregando avaliações...</div>
+              <div className="ad-empty">Carregando avaliaÃ§Ãµes...</div>
 
  
 
@@ -2868,7 +2868,7 @@ function AvaliacoesDesempenho() {
 
  
 
-                Nenhuma avaliação encontrada. Verifique se já existem participantes vinculados a um ciclo.
+                Nenhuma avaliaÃ§Ã£o encontrada. Verifique se jÃ¡ existem participantes vinculados a um ciclo.
 
  
 
@@ -2972,7 +2972,7 @@ function AvaliacoesDesempenho() {
 
  
 
-                      <th>Ação</th>
+                      <th>AÃ§Ã£o</th>
 
  
 
@@ -3052,7 +3052,7 @@ function AvaliacoesDesempenho() {
 
  
 
-                        <td>{avaliacao.avaliador?.nome ?? 'Não definido'}</td>
+                        <td>{avaliacao.avaliador?.nome ?? 'NÃ£o definido'}</td>
 
  
 
@@ -3068,7 +3068,7 @@ function AvaliacoesDesempenho() {
 
  
 
-                        <td>{avaliacao.modelo?.nome ?? 'Modelo não vinculado'}</td>
+                        <td>{avaliacao.modelo?.nome ?? 'Modelo nÃ£o vinculado'}</td>
 
  
 
@@ -3116,7 +3116,7 @@ function AvaliacoesDesempenho() {
 
  
 
-                        <td>{avaliacao.notaFinal === null ? '—' : avaliacao.notaFinal.toFixed(2)}</td>
+                        <td>{avaliacao.notaFinal === null ? 'â€”' : avaliacao.notaFinal.toFixed(2)}</td>
 
  
 
@@ -3152,11 +3152,11 @@ function AvaliacoesDesempenho() {
 
  
 
-                                avaliacao.status === 'Concluída'
+                                avaliacao.status === 'ConcluÃ­da'
 
  
 
-                                  ? 'Visualizar avaliação concluída'
+                                  ? 'Visualizar avaliaÃ§Ã£o concluÃ­da'
 
  
 
@@ -3164,11 +3164,11 @@ function AvaliacoesDesempenho() {
 
  
 
-                                    ? 'Editar avaliação'
+                                    ? 'Editar avaliaÃ§Ã£o'
 
  
 
-                                    : 'Iniciar avaliação'
+                                    : 'Iniciar avaliaÃ§Ã£o'
 
  
 
@@ -3180,7 +3180,7 @@ function AvaliacoesDesempenho() {
 
  
 
-                              {avaliacao.status === 'Concluída'
+                              {avaliacao.status === 'ConcluÃ­da'
 
  
 
@@ -3228,7 +3228,7 @@ function AvaliacoesDesempenho() {
 
  
 
-                              title="Excluir avaliação"
+                              title="Excluir avaliaÃ§Ã£o"
 
  
 
@@ -3416,7 +3416,7 @@ function AvaliacoesDesempenho() {
 
  
 
-              ← Voltar para lista
+              â† Voltar para lista
 
  
 
@@ -3440,7 +3440,7 @@ function AvaliacoesDesempenho() {
 
  
 
-                {editandoConcluida ? 'Editando avaliação concluída' : avaliacaoSelecionada.status}
+                {editandoConcluida ? 'Editando avaliaÃ§Ã£o concluÃ­da' : avaliacaoSelecionada.status}
 
  
 
@@ -3492,7 +3492,7 @@ function AvaliacoesDesempenho() {
 
  
 
-                  Editar avaliação
+                  Editar avaliaÃ§Ã£o
 
  
 
@@ -3552,7 +3552,7 @@ function AvaliacoesDesempenho() {
 
  
 
-              <p>{avaliacaoSelecionada.colaborador?.cargo ?? ''} {avaliacaoSelecionada.colaborador?.setor ? `• ${avaliacaoSelecionada.colaborador.setor}` : ''}</p>
+              <p>{avaliacaoSelecionada.colaborador?.cargo ?? ''} {avaliacaoSelecionada.colaborador?.setor ? `â€¢ ${avaliacaoSelecionada.colaborador.setor}` : ''}</p>
 
  
 
@@ -3584,7 +3584,7 @@ function AvaliacoesDesempenho() {
 
  
 
-              <strong>{avaliacaoSelecionada.avaliador?.nome ?? 'Não definido'}</strong>
+              <strong>{avaliacaoSelecionada.avaliador?.nome ?? 'NÃ£o definido'}</strong>
 
  
 
@@ -3616,7 +3616,7 @@ function AvaliacoesDesempenho() {
 
  
 
-              <strong>{avaliacaoSelecionada.ciclo?.nome ?? '—'}</strong>
+              <strong>{avaliacaoSelecionada.ciclo?.nome ?? 'â€”'}</strong>
 
  
 
@@ -3632,7 +3632,7 @@ function AvaliacoesDesempenho() {
 
  
 
-                {formatarData(avaliacaoSelecionada.ciclo?.dataInicio)} até {formatarData(avaliacaoSelecionada.ciclo?.dataFim)}
+                {formatarData(avaliacaoSelecionada.ciclo?.dataInicio)} atÃ© {formatarData(avaliacaoSelecionada.ciclo?.dataFim)}
 
  
 
@@ -3672,7 +3672,7 @@ function AvaliacoesDesempenho() {
 
  
 
-              <strong>{avaliacaoSelecionada.modelo?.nome ?? '—'}</strong>
+              <strong>{avaliacaoSelecionada.modelo?.nome ?? 'â€”'}</strong>
 
  
 
@@ -3712,7 +3712,7 @@ function AvaliacoesDesempenho() {
 
  
 
-              <h2>Critérios de avaliação</h2>
+              <h2>CritÃ©rios de avaliaÃ§Ã£o</h2>
 
  
 
@@ -3720,7 +3720,7 @@ function AvaliacoesDesempenho() {
 
  
 
-              <p>Preencha a nota e, se necessário, registre um comentário para cada critério.</p>
+              <p>Preencha a nota e, se necessÃ¡rio, registre um comentÃ¡rio para cada critÃ©rio.</p>
 
  
 
@@ -3752,7 +3752,7 @@ function AvaliacoesDesempenho() {
 
  
 
-            <div className="ad-empty">O modelo vinculado não possui critérios cadastrados.</div>
+            <div className="ad-empty">O modelo vinculado nÃ£o possui critÃ©rios cadastrados.</div>
 
  
 
@@ -3824,7 +3824,7 @@ function AvaliacoesDesempenho() {
 
  
 
-                        <span>CRITÉRIO {indice + 1}</span>
+                        <span>CRITÃ‰RIO {indice + 1}</span>
 
  
 
@@ -4016,7 +4016,7 @@ function AvaliacoesDesempenho() {
 
  
 
-                        Comentário
+                        ComentÃ¡rio
 
  
 
@@ -4056,7 +4056,7 @@ function AvaliacoesDesempenho() {
 
  
 
-                          placeholder="Registre observações sobre este critério..."
+                          placeholder="Registre observaÃ§Ãµes sobre este critÃ©rio..."
 
  
 
@@ -4096,7 +4096,7 @@ function AvaliacoesDesempenho() {
 
  
 
-                    {criterio.obrigatorio && <small className="ad-required">Critério obrigatório</small>}
+                    {criterio.obrigatorio && <small className="ad-required">CritÃ©rio obrigatÃ³rio</small>}
 
  
 
@@ -4152,7 +4152,7 @@ function AvaliacoesDesempenho() {
 
  
 
-            Comentário geral
+            ComentÃ¡rio geral
 
  
 
@@ -4240,7 +4240,7 @@ function AvaliacoesDesempenho() {
 
  
 
-              Esta avaliação está concluída. Clique em Editar avaliação para habilitar alterações.
+              Esta avaliaÃ§Ã£o estÃ¡ concluÃ­da. Clique em Editar avaliaÃ§Ã£o para habilitar alteraÃ§Ãµes.
 
  
 
@@ -4328,7 +4328,7 @@ function AvaliacoesDesempenho() {
 
  
 
-              {salvando ? 'Salvando...' : editandoConcluida ? 'Salvar alterações' : 'Salvar andamento'}
+              {salvando ? 'Salvando...' : editandoConcluida ? 'Salvar alteraÃ§Ãµes' : 'Salvar andamento'}
 
  
 
@@ -4368,7 +4368,7 @@ function AvaliacoesDesempenho() {
 
  
 
-              onClick={() => void salvarAvaliacao('Concluída')}
+              onClick={() => void salvarAvaliacao('ConcluÃ­da')}
 
  
 
@@ -4392,7 +4392,7 @@ function AvaliacoesDesempenho() {
 
  
 
-              {salvando ? 'Salvando...' : 'Concluir avaliação'}
+              {salvando ? 'Salvando...' : 'Concluir avaliaÃ§Ã£o'}
 
  
 

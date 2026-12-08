@@ -162,7 +162,7 @@ const API_URL = (
 
  
 
-  (import.meta.env.VITE_API_URL as string | undefined) ?? 'http://localhost:3333'
+  (import.meta.env.VITE_API_URL as string | undefined) ?? 'https://gestao-manutencao-fullstack.onrender.com'
 
  
 
@@ -466,7 +466,7 @@ async function requisicao(
 
  
 
-      mensagemApi(dados, `Erro na requisição (HTTP ${resposta.status}).`),
+      mensagemApi(dados, `Erro na requisiÃ§Ã£o (HTTP ${resposta.status}).`),
 
  
 
@@ -814,7 +814,7 @@ export default function Estrutura() {
 
  
 
-      // Mantém os inativos fora da estrutura operacional, mas não os exclui do banco.
+      // MantÃ©m os inativos fora da estrutura operacional, mas nÃ£o os exclui do banco.
 
  
 
@@ -846,7 +846,7 @@ export default function Estrutura() {
 
  
 
-          : 'Não foi possível carregar a estrutura.',
+          : 'NÃ£o foi possÃ­vel carregar a estrutura.',
 
  
 
@@ -914,15 +914,15 @@ export default function Estrutura() {
 
  
 
-  // Considera também os vínculos registrados na tabela de membros das equipes.
+  // Considera tambÃ©m os vÃ­nculos registrados na tabela de membros das equipes.
 
  
 
-  // Assim, uma pessoa que já está em uma equipe não aparece indevidamente como pendente
+  // Assim, uma pessoa que jÃ¡ estÃ¡ em uma equipe nÃ£o aparece indevidamente como pendente
 
  
 
-  // apenas porque o campo gestorId ainda não foi sincronizado.
+  // apenas porque o campo gestorId ainda nÃ£o foi sincronizado.
 
  
 
@@ -1302,11 +1302,11 @@ export default function Estrutura() {
 
  
 
-  // em gestorId e na relação de membros da equipe. Coordenadores e supervisores
+  // em gestorId e na relaÃ§Ã£o de membros da equipe. Coordenadores e supervisores
 
  
 
-  // não entram nessa métrica.
+  // nÃ£o entram nessa mÃ©trica.
 
  
 
@@ -1394,7 +1394,7 @@ export default function Estrutura() {
 
  
 
-      setErro('O nome do colaborador é obrigatório.')
+      setErro('O nome do colaborador Ã© obrigatÃ³rio.')
 
  
 
@@ -1478,7 +1478,7 @@ export default function Estrutura() {
 
  
 
-          : 'Não foi possível atualizar os dados do colaborador.',
+          : 'NÃ£o foi possÃ­vel atualizar os dados do colaborador.',
 
  
 
@@ -1530,7 +1530,7 @@ export default function Estrutura() {
 
  
 
-      // A rota específica de status mantém o histórico do cadastro.
+      // A rota especÃ­fica de status mantÃ©m o histÃ³rico do cadastro.
 
  
 
@@ -1586,7 +1586,7 @@ export default function Estrutura() {
 
  
 
-          : 'Não foi possível inativar o colaborador.',
+          : 'NÃ£o foi possÃ­vel inativar o colaborador.',
 
  
 
@@ -1642,7 +1642,7 @@ export default function Estrutura() {
 
  
 
-      setMensagem(`${pessoa.nome} foi excluído(a) do cadastro.`)
+      setMensagem(`${pessoa.nome} foi excluÃ­do(a) do cadastro.`)
 
  
 
@@ -1670,11 +1670,11 @@ export default function Estrutura() {
 
  
 
-          ? `${falha.message} Se houver subordinados ou vínculos, inative o cadastro em vez de excluí-lo.`
+          ? `${falha.message} Se houver subordinados ou vÃ­nculos, inative o cadastro em vez de excluÃ­-lo.`
 
  
 
-          : 'Não foi possível excluir o colaborador. Verifique se existem subordinados ou vínculos.',
+          : 'NÃ£o foi possÃ­vel excluir o colaborador. Verifique se existem subordinados ou vÃ­nculos.',
 
  
 
@@ -1810,7 +1810,7 @@ export default function Estrutura() {
 
  
 
-          : 'Erro ao atualizar o vínculo.',
+          : 'Erro ao atualizar o vÃ­nculo.',
 
  
 
@@ -1894,7 +1894,7 @@ export default function Estrutura() {
 
  
 
-        throw new Error('Supervisor não encontrado.')
+        throw new Error('Supervisor nÃ£o encontrado.')
 
  
 
@@ -1986,7 +1986,7 @@ export default function Estrutura() {
 
  
 
-          : 'Não foi possível salvar a equipe.',
+          : 'NÃ£o foi possÃ­vel salvar a equipe.',
 
  
 
@@ -2054,7 +2054,7 @@ export default function Estrutura() {
 
  
 
-        'A equipe ainda não possui um nome cadastrado. Informe e salve o nome antes de adicionar colaboradores.',
+        'A equipe ainda nÃ£o possui um nome cadastrado. Informe e salve o nome antes de adicionar colaboradores.',
 
  
 
@@ -2158,7 +2158,7 @@ export default function Estrutura() {
 
  
 
-      // Remove os vínculos antigos antes de criar o novo, evitando duplicidade.
+      // Remove os vÃ­nculos antigos antes de criar o novo, evitando duplicidade.
 
  
 
@@ -2238,7 +2238,7 @@ export default function Estrutura() {
 
  
 
-          : `${colaboradorSelecionadoParaVinculo.nome} foi vinculado(a) à equipe com sucesso.`,
+          : `${colaboradorSelecionadoParaVinculo.nome} foi vinculado(a) Ã  equipe com sucesso.`,
 
  
 
@@ -2254,7 +2254,7 @@ export default function Estrutura() {
 
  
 
-      // Se a transferência falhar, tenta restaurar os vínculos anteriores.
+      // Se a transferÃªncia falhar, tenta restaurar os vÃ­nculos anteriores.
 
  
 
@@ -2302,7 +2302,7 @@ export default function Estrutura() {
 
  
 
-          'A transferência não foi concluída e a restauração automática não foi confirmada. Atualize a tela e confira os vínculos antes de tentar novamente.',
+          'A transferÃªncia nÃ£o foi concluÃ­da e a restauraÃ§Ã£o automÃ¡tica nÃ£o foi confirmada. Atualize a tela e confira os vÃ­nculos antes de tentar novamente.',
 
  
 
@@ -2338,7 +2338,7 @@ export default function Estrutura() {
 
  
 
-          : 'Não foi possível vincular o colaborador à equipe.',
+          : 'NÃ£o foi possÃ­vel vincular o colaborador Ã  equipe.',
 
  
 
@@ -2474,7 +2474,7 @@ export default function Estrutura() {
 
  
 
-          : 'Não foi possível remover o colaborador.',
+          : 'NÃ£o foi possÃ­vel remover o colaborador.',
 
  
 
@@ -2610,7 +2610,7 @@ export default function Estrutura() {
 
  
 
-          <span className="estrutura-eyebrow">ORGANIZAÇÃO</span>
+          <span className="estrutura-eyebrow">ORGANIZAÃ‡ÃƒO</span>
 
  
 
@@ -2618,7 +2618,7 @@ export default function Estrutura() {
 
  
 
-          <p>Visualize a hierarquia, organize as equipes e confirme os vínculos dos colaboradores.</p>
+          <p>Visualize a hierarquia, organize as equipes e confirme os vÃ­nculos dos colaboradores.</p>
 
  
 
@@ -2654,7 +2654,7 @@ export default function Estrutura() {
 
  
 
-            {carregando ? 'Atualizando...' : '↻ Atualizar'}
+            {carregando ? 'Atualizando...' : 'â†» Atualizar'}
 
  
 
@@ -2766,7 +2766,7 @@ export default function Estrutura() {
 
  
 
-          <span>Vínculos cadastrados</span>
+          <span>VÃ­nculos cadastrados</span>
 
  
 
@@ -2878,7 +2878,7 @@ export default function Estrutura() {
 
  
 
-                      {pessoa.nome} — {pessoa.cargo}
+                      {pessoa.nome} â€” {pessoa.cargo}
 
  
 
@@ -2986,7 +2986,7 @@ export default function Estrutura() {
 
  
 
-                      <option value="">Selecione um supervisor disponível</option>
+                      <option value="">Selecione um supervisor disponÃ­vel</option>
 
  
 
@@ -3022,7 +3022,7 @@ export default function Estrutura() {
 
  
 
-                            {pessoa.nome} — {pessoa.cargo}
+                            {pessoa.nome} â€” {pessoa.cargo}
 
  
 
@@ -3246,7 +3246,7 @@ export default function Estrutura() {
 
  
 
-                responsáveis.
+                responsÃ¡veis.
 
  
 
@@ -3322,7 +3322,7 @@ export default function Estrutura() {
 
  
 
-                      {pessoa.nome} — {pessoa.cargo}
+                      {pessoa.nome} â€” {pessoa.cargo}
 
  
 
@@ -3378,7 +3378,7 @@ export default function Estrutura() {
 
  
 
-                      placeholder="Ex.: Equipe de Manutenção"
+                      placeholder="Ex.: Equipe de ManutenÃ§Ã£o"
 
  
 
@@ -3482,7 +3482,7 @@ export default function Estrutura() {
 
  
 
-                        <p>Selecione uma pessoa e revise o vínculo antes de confirmar.</p>
+                        <p>Selecione uma pessoa e revise o vÃ­nculo antes de confirmar.</p>
 
  
 
@@ -3602,7 +3602,7 @@ export default function Estrutura() {
 
  
 
-                                  {pessoa.nome}{origem ? ` — atualmente: ${origem}` : ''}
+                                  {pessoa.nome}{origem ? ` â€” atualmente: ${origem}` : ''}
 
  
 
@@ -3642,7 +3642,7 @@ export default function Estrutura() {
 
  
 
-                          <span className="estrutura-vinculo-etiqueta">CONFIRMAÇÃO DE VÍNCULO</span>
+                          <span className="estrutura-vinculo-etiqueta">CONFIRMAÃ‡ÃƒO DE VÃNCULO</span>
 
  
 
@@ -3658,11 +3658,11 @@ export default function Estrutura() {
 
  
 
-                              ? `Vínculo atual: ${supervisorAtualDoColaborador?.nome || equipeAnteriorDoColaborador?.nome}. A pessoa será transferida para ${colaboradores.find((pessoa) => pessoa.id === Number(supervisorSelecionado))?.nome ?? 'o supervisor selecionado'}.`
+                              ? `VÃ­nculo atual: ${supervisorAtualDoColaborador?.nome || equipeAnteriorDoColaborador?.nome}. A pessoa serÃ¡ transferida para ${colaboradores.find((pessoa) => pessoa.id === Number(supervisorSelecionado))?.nome ?? 'o supervisor selecionado'}.`
 
  
 
-                              : `Será vinculado(a) à equipe ${equipeAtual?.nome || nomeEquipeEdicao || 'selecionada'}.`}
+                              : `SerÃ¡ vinculado(a) Ã  equipe ${equipeAtual?.nome || nomeEquipeEdicao || 'selecionada'}.`}
 
  
 
@@ -3702,7 +3702,7 @@ export default function Estrutura() {
 
  
 
-                            {salvando ? 'Processando...' : 'Confirmar vínculo'}
+                            {salvando ? 'Processando...' : 'Confirmar vÃ­nculo'}
 
  
 
@@ -3754,7 +3754,7 @@ export default function Estrutura() {
 
  
 
-                            Salve primeiro o nome da equipe para liberar a vinculação.
+                            Salve primeiro o nome da equipe para liberar a vinculaÃ§Ã£o.
 
  
 
@@ -3846,11 +3846,11 @@ export default function Estrutura() {
 
  
 
-                                .join(' • ') ||
+                                .join(' â€¢ ') ||
 
  
 
-                                'Dados complementares não informados'}
+                                'Dados complementares nÃ£o informados'}
 
  
 
@@ -3954,7 +3954,7 @@ export default function Estrutura() {
 
  
 
-                              Mais ações
+                              Mais aÃ§Ãµes
 
  
 
@@ -4050,7 +4050,7 @@ export default function Estrutura() {
 
  
 
-                                Para preservar o histórico, prefira inativar. A exclusão é permanente e pode ser bloqueada se houver subordinados.
+                                Para preservar o histÃ³rico, prefira inativar. A exclusÃ£o Ã© permanente e pode ser bloqueada se houver subordinados.
 
  
 
@@ -4078,7 +4078,7 @@ export default function Estrutura() {
 
  
 
-                                Confirmar inativação
+                                Confirmar inativaÃ§Ã£o
 
  
 
@@ -4234,7 +4234,7 @@ export default function Estrutura() {
 
  
 
-                                Nível
+                                NÃ­vel
 
  
 
@@ -4366,7 +4366,7 @@ export default function Estrutura() {
 
  
 
-                                  {salvando ? 'Salvando...' : 'Salvar alterações'}
+                                  {salvando ? 'Salvando...' : 'Salvar alteraÃ§Ãµes'}
 
  
 
@@ -4422,11 +4422,11 @@ export default function Estrutura() {
 
  
 
-                        ? 'Nenhum colaborador corresponde à busca.'
+                        ? 'Nenhum colaborador corresponde Ã  busca.'
 
  
 
-                        : 'Esta equipe ainda não possui colaboradores vinculados.'}
+                        : 'Esta equipe ainda nÃ£o possui colaboradores vinculados.'}
 
  
 
@@ -4550,7 +4550,7 @@ export default function Estrutura() {
 
  
 
-                          .join(' • ') || 'Dados complementares não informados'}
+                          .join(' â€¢ ') || 'Dados complementares nÃ£o informados'}
 
  
 
@@ -4562,7 +4562,7 @@ export default function Estrutura() {
 
  
 
-                    <span>Sem vínculo</span>
+                    <span>Sem vÃ­nculo</span>
 
  
 
@@ -4586,7 +4586,7 @@ export default function Estrutura() {
 
  
 
-                Todos os colaboradores ativos estão vinculados.
+                Todos os colaboradores ativos estÃ£o vinculados.
 
  
 
@@ -4686,7 +4686,7 @@ export default function Estrutura() {
 
  
 
-                    <small>{[pessoa.cargo, pessoa.setor, pessoa.email].filter(Boolean).join(' • ')}</small>
+                    <small>{[pessoa.cargo, pessoa.setor, pessoa.email].filter(Boolean).join(' â€¢ ')}</small>
 
  
 
@@ -4702,7 +4702,7 @@ export default function Estrutura() {
 
  
 
-                    <button type="button" className="estrutura-action-button estrutura-action-muted" onClick={() => setConfirmacaoExclusao(pessoa.id)} disabled={salvando}>Mais ações</button>
+                    <button type="button" className="estrutura-action-button estrutura-action-muted" onClick={() => setConfirmacaoExclusao(pessoa.id)} disabled={salvando}>Mais aÃ§Ãµes</button>
 
  
 
@@ -4718,7 +4718,7 @@ export default function Estrutura() {
 
  
 
-                      <span>Prefira inativar para preservar o histórico. A exclusão pode ser bloqueada se houver subordinados.</span>
+                      <span>Prefira inativar para preservar o histÃ³rico. A exclusÃ£o pode ser bloqueada se houver subordinados.</span>
 
  
 
@@ -4762,7 +4762,7 @@ export default function Estrutura() {
 
  
 
-                      <label>Nível<input value={formulario.nivel} onChange={(e) => setFormulario((atual) => ({ ...atual, nivel: e.target.value }))} /></label>
+                      <label>NÃ­vel<input value={formulario.nivel} onChange={(e) => setFormulario((atual) => ({ ...atual, nivel: e.target.value }))} /></label>
 
  
 
@@ -4778,7 +4778,7 @@ export default function Estrutura() {
 
  
 
-                        <button type="button" onClick={() => void salvarEdicaoColaborador(pessoa.id)} disabled={salvando}>{salvando ? 'Salvando...' : 'Salvar alterações'}</button>
+                        <button type="button" onClick={() => void salvarEdicaoColaborador(pessoa.id)} disabled={salvando}>{salvando ? 'Salvando...' : 'Salvar alteraÃ§Ãµes'}</button>
 
  
 

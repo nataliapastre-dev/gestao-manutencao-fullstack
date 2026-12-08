@@ -206,7 +206,7 @@ type IndicadorCardProps = {
 
  
 
-const API_URL = 'http://localhost:3333'
+const API_URL = 'https://gestao-manutencao-fullstack.onrender.com'
 
  
 
@@ -492,7 +492,7 @@ function carregarReunioesLocaisIndicadores(): Reuniao[] {
 
           id: item.id as string | number | undefined,
 
-          titulo: String(item.pauta ?? item.titulo ?? 'Reunião 1:1'),
+          titulo: String(item.pauta ?? item.titulo ?? 'ReuniÃ£o 1:1'),
 
           dataHora: String(item.dataHora ?? (data ? `${data}T${horario}:00` : '')),
 
@@ -512,7 +512,7 @@ function carregarReunioesLocaisIndicadores(): Reuniao[] {
 
   } catch (erro) {
 
-    console.error('Não foi possível ler as reuniões locais para os indicadores:', erro)
+    console.error('NÃ£o foi possÃ­vel ler as reuniÃµes locais para os indicadores:', erro)
 
     return []
 
@@ -716,7 +716,7 @@ function Indicadores() {
 
  
 
-          nome: 'avaliações',
+          nome: 'avaliaÃ§Ãµes',
 
  
 
@@ -764,7 +764,7 @@ function Indicadores() {
 
  
 
-          nome: 'reuniões 1:1',
+          nome: 'reuniÃµes 1:1',
 
  
 
@@ -862,7 +862,7 @@ function Indicadores() {
 
           }`)
 
-          if (item.nome === 'reuniões 1:1') {
+          if (item.nome === 'reuniÃµes 1:1') {
 
             setReunioes(carregarReunioesLocaisIndicadores())
 
@@ -1034,7 +1034,7 @@ function Indicadores() {
 
  
 
-  // As reuniões são filtradas pelo período selecionado e pelo setor do colaborador.
+  // As reuniÃµes sÃ£o filtradas pelo perÃ­odo selecionado e pelo setor do colaborador.
 
  
 
@@ -1200,7 +1200,7 @@ function Indicadores() {
 
  
 
-  const erroReunioes = erros.some((erro) => erro.startsWith('reuniões 1:1:'))
+  const erroReunioes = erros.some((erro) => erro.startsWith('reuniÃµes 1:1:'))
 
  
 
@@ -1224,7 +1224,7 @@ function Indicadores() {
 
  
 
-        ? '—' : String(colaboradoresAtivos),
+        ? 'â€”' : String(colaboradoresAtivos),
 
  
 
@@ -1232,7 +1232,7 @@ function Indicadores() {
 
  
 
-      icone: '👥',
+      icone: 'ðŸ‘¥',
 
  
 
@@ -1244,23 +1244,23 @@ function Indicadores() {
 
  
 
-      titulo: 'Avaliações realizadas',
+      titulo: 'AvaliaÃ§Ãµes realizadas',
 
  
 
-      valor: carregando ? '...' : erros.some((erro) => erro.startsWith('avaliações:'))
+      valor: carregando ? '...' : erros.some((erro) => erro.startsWith('avaliaÃ§Ãµes:'))
 
  
 
-        ? '—' : String(avaliacoesConcluidas.length),
+        ? 'â€”' : String(avaliacoesConcluidas.length),
 
  
 
-      descricao: 'Avaliações com status Concluída',
+      descricao: 'AvaliaÃ§Ãµes com status ConcluÃ­da',
 
  
 
-      icone: '⭐',
+      icone: 'â­',
 
  
 
@@ -1280,7 +1280,7 @@ function Indicadores() {
 
  
 
-        ? '—' : String(feedbacksFiltrados.length),
+        ? 'â€”' : String(feedbacksFiltrados.length),
 
  
 
@@ -1288,7 +1288,7 @@ function Indicadores() {
 
  
 
-      icone: '💬',
+      icone: 'ðŸ’¬',
 
  
 
@@ -1300,19 +1300,19 @@ function Indicadores() {
 
  
 
-      titulo: 'Reuniões 1:1 realizadas',
+      titulo: 'ReuniÃµes 1:1 realizadas',
 
  
 
-      valor: carregando ? '...' : erroReunioes ? '—' : String(reunioesRealizadas.length),
+      valor: carregando ? '...' : erroReunioes ? 'â€”' : String(reunioesRealizadas.length),
 
  
 
-      descricao: `No período selecionado · ${reunioesFiltradas.length} reunião(ões)`,
+      descricao: `No perÃ­odo selecionado Â· ${reunioesFiltradas.length} reuniÃ£o(Ãµes)`,
 
  
 
-      icone: '📅',
+      icone: 'ðŸ“…',
 
  
 
@@ -1344,7 +1344,7 @@ function Indicadores() {
 
  
 
-          <span className="indicadores-eyebrow">ANÁLISES</span>
+          <span className="indicadores-eyebrow">ANÃLISES</span>
 
  
 
@@ -1384,7 +1384,7 @@ function Indicadores() {
 
  
 
-            <span>Período</span>
+            <span>PerÃ­odo</span>
 
  
 
@@ -1392,15 +1392,15 @@ function Indicadores() {
 
  
 
-              <option value="30 dias">Últimos 30 dias</option>
+              <option value="30 dias">Ãšltimos 30 dias</option>
 
  
 
-              <option value="90 dias">Últimos 90 dias</option>
+              <option value="90 dias">Ãšltimos 90 dias</option>
 
  
 
-              <option value="12 meses">Últimos 12 meses</option>
+              <option value="12 meses">Ãšltimos 12 meses</option>
 
  
 
@@ -1484,11 +1484,11 @@ function Indicadores() {
 
  
 
-              ? `Alguns dados não puderam ser carregados: ${erros.join(' | ')}`
+              ? `Alguns dados nÃ£o puderam ser carregados: ${erros.join(' | ')}`
 
  
 
-              : 'Colaboradores, avaliações, feedbacks e reuniões 1:1 conectados à API.'}
+              : 'Colaboradores, avaliaÃ§Ãµes, feedbacks e reuniÃµes 1:1 conectados Ã  API.'}
 
  
 
@@ -1512,7 +1512,7 @@ function Indicadores() {
 
  
 
-          <h2>Visão geral</h2>
+          <h2>VisÃ£o geral</h2>
 
  
 
@@ -1520,7 +1520,7 @@ function Indicadores() {
 
  
 
-            Resumo dos principais dados do período: {periodo.toLowerCase()} · {setor}
+            Resumo dos principais dados do perÃ­odo: {periodo.toLowerCase()} Â· {setor}
 
  
 
@@ -1576,7 +1576,7 @@ function Indicadores() {
 
  
 
-              <p>Quantidade de avaliações concluídas por área</p>
+              <p>Quantidade de avaliaÃ§Ãµes concluÃ­das por Ã¡rea</p>
 
  
 
@@ -1584,7 +1584,7 @@ function Indicadores() {
 
  
 
-            <span className="indicadores-panel-icon" aria-hidden="true">▥</span>
+            <span className="indicadores-panel-icon" aria-hidden="true">â–¥</span>
 
  
 
@@ -1604,7 +1604,7 @@ function Indicadores() {
 
  
 
-              <strong>Carregando avaliações...</strong>
+              <strong>Carregando avaliaÃ§Ãµes...</strong>
 
  
 
@@ -1612,7 +1612,7 @@ function Indicadores() {
 
  
 
-          ) : erros.some((erro) => erro.startsWith('avaliações:')) ? (
+          ) : erros.some((erro) => erro.startsWith('avaliaÃ§Ãµes:')) ? (
 
  
 
@@ -1620,11 +1620,11 @@ function Indicadores() {
 
  
 
-              <strong>Não foi possível carregar as avaliações</strong>
+              <strong>NÃ£o foi possÃ­vel carregar as avaliaÃ§Ãµes</strong>
 
  
 
-              <p>Verifique se a API de avaliações está disponível.</p>
+              <p>Verifique se a API de avaliaÃ§Ãµes estÃ¡ disponÃ­vel.</p>
 
  
 
@@ -1640,15 +1640,15 @@ function Indicadores() {
 
  
 
-              <span className="indicadores-empty-icon" aria-hidden="true">▤</span>
+              <span className="indicadores-empty-icon" aria-hidden="true">â–¤</span>
 
  
 
-              <strong>Não há avaliações concluídas para exibir</strong>
+              <strong>NÃ£o hÃ¡ avaliaÃ§Ãµes concluÃ­das para exibir</strong>
 
  
 
-              <p>Quando houver avaliações concluídas no setor selecionado, os totais aparecerão aqui.</p>
+              <p>Quando houver avaliaÃ§Ãµes concluÃ­das no setor selecionado, os totais aparecerÃ£o aqui.</p>
 
  
 
@@ -1688,7 +1688,7 @@ function Indicadores() {
 
  
 
-                    aria-label={`Avaliações concluídas em ${item.nome}`}
+                    aria-label={`AvaliaÃ§Ãµes concluÃ­das em ${item.nome}`}
 
  
 
@@ -1804,11 +1804,11 @@ function Indicadores() {
 
  
 
-              <h2>Acompanhamento das ações</h2>
+              <h2>Acompanhamento das aÃ§Ãµes</h2>
 
  
 
-              <p>Andamento dos planos de ação das reuniões 1:1</p>
+              <p>Andamento dos planos de aÃ§Ã£o das reuniÃµes 1:1</p>
 
  
 
@@ -1816,7 +1816,7 @@ function Indicadores() {
 
  
 
-            <span className="indicadores-panel-icon" aria-hidden="true">✓</span>
+            <span className="indicadores-panel-icon" aria-hidden="true">âœ“</span>
 
  
 
@@ -1832,7 +1832,7 @@ function Indicadores() {
 
  
 
-            <div className="indicadores-empty"><strong>Carregando ações...</strong></div>
+            <div className="indicadores-empty"><strong>Carregando aÃ§Ãµes...</strong></div>
 
  
 
@@ -1844,11 +1844,11 @@ function Indicadores() {
 
  
 
-              <strong>Não foi possível carregar as reuniões</strong>
+              <strong>NÃ£o foi possÃ­vel carregar as reuniÃµes</strong>
 
  
 
-              <p>Verifique se a rota GET /reunioes está disponível na API.</p>
+              <p>Verifique se a rota GET /reunioes estÃ¡ disponÃ­vel na API.</p>
 
  
 
@@ -1900,7 +1900,7 @@ function Indicadores() {
 
  
 
-                <span><i className="status-dot status-concluida" />Concluídas</span>
+                <span><i className="status-dot status-concluida" />ConcluÃ­das</span>
 
  
 
@@ -1920,11 +1920,11 @@ function Indicadores() {
 
  
 
-                  ? `${percentualAcoesConcluidas}% das ações estão concluídas no período e setor selecionados.`
+                  ? `${percentualAcoesConcluidas}% das aÃ§Ãµes estÃ£o concluÃ­das no perÃ­odo e setor selecionados.`
 
  
 
-                  : 'Ainda não há ações registradas no período e setor selecionados.'}
+                  : 'Ainda nÃ£o hÃ¡ aÃ§Ãµes registradas no perÃ­odo e setor selecionados.'}
 
  
 
@@ -1964,11 +1964,11 @@ function Indicadores() {
 
  
 
-            <h2>Evolução das reuniões</h2>
+            <h2>EvoluÃ§Ã£o das reuniÃµes</h2>
 
  
 
-            <p>Reuniões realizadas no período selecionado</p>
+            <p>ReuniÃµes realizadas no perÃ­odo selecionado</p>
 
  
 
@@ -1976,7 +1976,7 @@ function Indicadores() {
 
  
 
-          <span className="indicadores-panel-icon" aria-hidden="true">↗</span>
+          <span className="indicadores-panel-icon" aria-hidden="true">â†—</span>
 
  
 
@@ -1996,7 +1996,7 @@ function Indicadores() {
 
  
 
-            <strong>Carregando histórico de reuniões...</strong>
+            <strong>Carregando histÃ³rico de reuniÃµes...</strong>
 
  
 
@@ -2012,11 +2012,11 @@ function Indicadores() {
 
  
 
-            <strong>Histórico indisponível</strong>
+            <strong>HistÃ³rico indisponÃ­vel</strong>
 
  
 
-            <p>Não foi possível consultar a API de reuniões.</p>
+            <p>NÃ£o foi possÃ­vel consultar a API de reuniÃµes.</p>
 
  
 
@@ -2032,15 +2032,15 @@ function Indicadores() {
 
  
 
-            <span className="indicadores-empty-icon" aria-hidden="true">⌁</span>
+            <span className="indicadores-empty-icon" aria-hidden="true">âŒ</span>
 
  
 
-            <strong>Nenhuma reunião realizada neste período</strong>
+            <strong>Nenhuma reuniÃ£o realizada neste perÃ­odo</strong>
 
  
 
-            <p>Quando houver reuniões concluídas, elas serão contabilizadas aqui.</p>
+            <p>Quando houver reuniÃµes concluÃ­das, elas serÃ£o contabilizadas aqui.</p>
 
  
 
@@ -2080,7 +2080,7 @@ function Indicadores() {
 
  
 
-                    {obterDataReuniao(reuniao)?.toLocaleDateString('pt-BR')} · {obterNomeColaboradorReuniao(reuniao) || reuniao.titulo || 'Reunião 1:1'}
+                    {obterDataReuniao(reuniao)?.toLocaleDateString('pt-BR')} Â· {obterNomeColaboradorReuniao(reuniao) || reuniao.titulo || 'ReuniÃ£o 1:1'}
 
  
 

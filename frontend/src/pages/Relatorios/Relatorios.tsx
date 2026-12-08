@@ -50,7 +50,7 @@ type RelatorioConfig = {
 
  
 
-const API_URL = 'http://localhost:3333'
+const API_URL = 'https://gestao-manutencao-fullstack.onrender.com'
 
  
 
@@ -74,7 +74,7 @@ const relatorios: RelatorioConfig[] = [
 
  
 
-    descricao: 'Cadastro, cargos, setores e situação dos colaboradores.',
+    descricao: 'Cadastro, cargos, setores e situaÃ§Ã£o dos colaboradores.',
 
  
 
@@ -82,7 +82,7 @@ const relatorios: RelatorioConfig[] = [
 
  
 
-    icone: '♙',
+    icone: 'â™™',
 
  
 
@@ -102,11 +102,11 @@ const relatorios: RelatorioConfig[] = [
 
  
 
-    titulo: 'Avaliações de desempenho',
+    titulo: 'AvaliaÃ§Ãµes de desempenho',
 
  
 
-    descricao: 'Registros de avaliações e respectivos resultados.',
+    descricao: 'Registros de avaliaÃ§Ãµes e respectivos resultados.',
 
  
 
@@ -114,7 +114,7 @@ const relatorios: RelatorioConfig[] = [
 
  
 
-    icone: '★',
+    icone: 'â˜…',
 
  
 
@@ -138,7 +138,7 @@ const relatorios: RelatorioConfig[] = [
 
  
 
-    descricao: 'Histórico de feedbacks registrados no sistema.',
+    descricao: 'HistÃ³rico de feedbacks registrados no sistema.',
 
  
 
@@ -146,7 +146,7 @@ const relatorios: RelatorioConfig[] = [
 
  
 
-    icone: '▤',
+    icone: 'â–¤',
 
  
 
@@ -166,11 +166,11 @@ const relatorios: RelatorioConfig[] = [
 
  
 
-    titulo: 'Reuniões 1:1',
+    titulo: 'ReuniÃµes 1:1',
 
  
 
-    descricao: 'Reuniões agendadas, realizadas e canceladas.',
+    descricao: 'ReuniÃµes agendadas, realizadas e canceladas.',
 
  
 
@@ -178,7 +178,7 @@ const relatorios: RelatorioConfig[] = [
 
  
 
-    icone: '◷',
+    icone: 'â—·',
 
  
 
@@ -514,7 +514,7 @@ export default function Relatorios() {
 
  
 
-                : `Não foi possível consultar ${relatorio.titulo}.`
+                : `NÃ£o foi possÃ­vel consultar ${relatorio.titulo}.`
 
  
 
@@ -794,15 +794,15 @@ export default function Relatorios() {
 
  
 
-          <span className="relatorios-eyebrow">Análises</span>
+          <span className="relatorios-eyebrow">AnÃ¡lises</span>
 
  
 
-          <h1>Relatórios</h1>
+          <h1>RelatÃ³rios</h1>
 
  
 
-          <p>Consulte e organize relatórios de gestão de pessoas.</p>
+          <p>Consulte e organize relatÃ³rios de gestÃ£o de pessoas.</p>
 
  
 
@@ -842,7 +842,7 @@ export default function Relatorios() {
 
  
 
-          Central de relatórios
+          Central de relatÃ³rios
 
  
 
@@ -854,7 +854,7 @@ export default function Relatorios() {
 
  
 
-          Selecione um módulo para exportar os registros disponíveis.
+          Selecione um mÃ³dulo para exportar os registros disponÃ­veis.
 
  
 
@@ -878,7 +878,7 @@ export default function Relatorios() {
 
  
 
-          <div className="relatorios-loading">Carregando dados dos módulos...</div>
+          <div className="relatorios-loading">Carregando dados dos mÃ³dulos...</div>
 
  
 
@@ -962,7 +962,7 @@ export default function Relatorios() {
 
  
 
-                      {quantidade === 1 ? 'registro disponível' : 'registros disponíveis'}
+                      {quantidade === 1 ? 'registro disponÃ­vel' : 'registros disponÃ­veis'}
 
  
 
@@ -1034,7 +1034,7 @@ export default function Relatorios() {
 
  
 
-          Os arquivos CSV podem ser abertos no Excel. Os números exibidos representam os
+          Os arquivos CSV podem ser abertos no Excel. Os nÃºmeros exibidos representam os
 
  
 

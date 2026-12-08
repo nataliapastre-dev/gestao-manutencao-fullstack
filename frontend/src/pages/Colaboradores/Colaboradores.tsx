@@ -2,7 +2,15 @@ import {
 
  
 
+ 
+
+ 
+
   useCallback,
+
+ 
+
+ 
 
  
 
@@ -10,7 +18,15 @@ import {
 
  
 
+ 
+
+ 
+
   useMemo,
+
+ 
+
+ 
 
  
 
@@ -18,7 +34,15 @@ import {
 
  
 
+ 
+
+ 
+
   useState,
+
+ 
+
+ 
 
  
 
@@ -26,7 +50,15 @@ import {
 
  
 
+ 
+
+ 
+
 import type { ChangeEvent } from 'react'
+
+ 
+
+ 
 
  
 
@@ -34,7 +66,15 @@ import * as XLSX from 'xlsx'
 
  
 
+ 
+
+ 
+
 import ColaboradorForm from '../../components/ColaboradorForm/ColaboradorForm'
+
+ 
+
+ 
 
  
 
@@ -42,7 +82,15 @@ import type {
 
  
 
+ 
+
+ 
+
   DadosColaboradorForm,
+
+ 
+
+ 
 
  
 
@@ -50,11 +98,23 @@ import type {
 
  
 
+ 
+
+ 
+
 import './Colaboradores.css'
 
  
 
+ 
+
+ 
+
 /* =====================================================
+
+ 
+
+ 
 
  
 
@@ -62,23 +122,57 @@ import './Colaboradores.css'
 
  
 
+ 
+
+ 
+
 ===================================================== */
+
+ 
+
+ 
 
  
 
 // Prioriza a URL definida no .env.
 
+ 
+
 // Sem VITE_API_URL, usa o mesmo host do frontend
 
-// URL da API publicada no Render.
+ 
+
+// e a porta 3333 do backend. Assim funciona no computador
+
+ 
+
+// (localhost) e no celular (IP da rede local).
+
+ 
+
+ 
+
+ 
+
 const API_URL = (
+
   import.meta.env.VITE_API_URL ||
+
   'https://gestao-manutencao-fullstack.onrender.com'
+
 ).replace(/\/+$/, '')
 
  
 
+ 
+
+ 
+
 /* =====================================================
+
+ 
+
+ 
 
  
 
@@ -86,7 +180,15 @@ const API_URL = (
 
  
 
+ 
+
+ 
+
 ===================================================== */
+
+ 
+
+ 
 
  
 
@@ -94,7 +196,15 @@ type StatusColaborador = 'Ativo' | 'Inativo'
 
  
 
+ 
+
+ 
+
 type Colaborador = {
+
+ 
+
+ 
 
  
 
@@ -102,7 +212,15 @@ type Colaborador = {
 
  
 
+ 
+
+ 
+
   nome: string
+
+ 
+
+ 
 
  
 
@@ -110,7 +228,15 @@ type Colaborador = {
 
  
 
+ 
+
+ 
+
   nivel: string
+
+ 
+
+ 
 
  
 
@@ -118,7 +244,15 @@ type Colaborador = {
 
  
 
+ 
+
+ 
+
   gestor: string
+
+ 
+
+ 
 
  
 
@@ -126,7 +260,15 @@ type Colaborador = {
 
  
 
+ 
+
+ 
+
   setor: string
+
+ 
+
+ 
 
  
 
@@ -134,7 +276,15 @@ type Colaborador = {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -142,7 +292,15 @@ type LinhaPlanilha = Array<
 
  
 
+ 
+
+ 
+
   string | number | boolean | null | undefined
+
+ 
+
+ 
 
  
 
@@ -150,11 +308,23 @@ type LinhaPlanilha = Array<
 
  
 
+ 
+
+ 
+
 type RegistroAPI = Record<string, unknown>
 
  
 
+ 
+
+ 
+
 /* =====================================================
+
+ 
+
+ 
 
  
 
@@ -162,7 +332,15 @@ type RegistroAPI = Record<string, unknown>
 
  
 
+ 
+
+ 
+
 ===================================================== */
+
+ 
+
+ 
 
  
 
@@ -170,7 +348,15 @@ function normalizarTexto(valor: unknown): string {
 
  
 
+ 
+
+ 
+
   return String(valor ?? '')
+
+ 
+
+ 
 
  
 
@@ -178,11 +364,23 @@ function normalizarTexto(valor: unknown): string {
 
  
 
+ 
+
+ 
+
     .replace(/\s+/g, ' ')
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -190,7 +388,15 @@ function normalizarCabecalho(valor: unknown): string {
 
  
 
+ 
+
+ 
+
   return normalizarTexto(valor)
+
+ 
+
+ 
 
  
 
@@ -198,7 +404,15 @@ function normalizarCabecalho(valor: unknown): string {
 
  
 
+ 
+
+ 
+
     .replace(/[\u0300-\u036f]/g, '')
+
+ 
+
+ 
 
  
 
@@ -206,7 +420,15 @@ function normalizarCabecalho(valor: unknown): string {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -214,7 +436,15 @@ function emailEstaPendente(email: string): boolean {
 
  
 
+ 
+
+ 
+
   const valor = email.trim().toLowerCase()
+
+ 
+
+ 
 
  
 
@@ -222,7 +452,15 @@ function emailEstaPendente(email: string): boolean {
 
  
 
+ 
+
+ 
+
     !valor ||
+
+ 
+
+ 
 
  
 
@@ -230,7 +468,15 @@ function emailEstaPendente(email: string): boolean {
 
  
 
+ 
+
+ 
+
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor)
+
+ 
+
+ 
 
  
 
@@ -238,7 +484,15 @@ function emailEstaPendente(email: string): boolean {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -246,7 +500,15 @@ function localizarColuna(
 
  
 
+ 
+
+ 
+
   cabecalho: LinhaPlanilha,
+
+ 
+
+ 
 
  
 
@@ -254,7 +516,15 @@ function localizarColuna(
 
  
 
+ 
+
+ 
+
 ): number {
+
+ 
+
+ 
 
  
 
@@ -262,7 +532,15 @@ function localizarColuna(
 
  
 
+ 
+
+ 
+
     possibilidades.some(
+
+ 
+
+ 
 
  
 
@@ -270,7 +548,15 @@ function localizarColuna(
 
  
 
+ 
+
+ 
+
         normalizarCabecalho(coluna) ===
+
+ 
+
+ 
 
  
 
@@ -278,7 +564,15 @@ function localizarColuna(
 
  
 
+ 
+
+ 
+
     ),
+
+ 
+
+ 
 
  
 
@@ -286,11 +580,23 @@ function localizarColuna(
 
  
 
+ 
+
+ 
+
 }
 
  
 
+ 
+
+ 
+
 /* =====================================================
+
+ 
+
+ 
 
  
 
@@ -298,7 +604,15 @@ function localizarColuna(
 
  
 
+ 
+
+ 
+
 ===================================================== */
+
+ 
+
+ 
 
  
 
@@ -306,7 +620,15 @@ function extrairColaboradores(
 
  
 
+ 
+
+ 
+
   resposta: unknown,
+
+ 
+
+ 
 
  
 
@@ -314,7 +636,15 @@ function extrairColaboradores(
 
  
 
+ 
+
+ 
+
   if (Array.isArray(resposta)) {
+
+ 
+
+ 
 
  
 
@@ -322,7 +652,15 @@ function extrairColaboradores(
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -330,7 +668,15 @@ function extrairColaboradores(
 
  
 
+ 
+
+ 
+
     const dados = resposta as RegistroAPI
+
+ 
+
+ 
 
  
 
@@ -338,7 +684,15 @@ function extrairColaboradores(
 
  
 
+ 
+
+ 
+
       'colaboradores',
+
+ 
+
+ 
 
  
 
@@ -346,7 +700,15 @@ function extrairColaboradores(
 
  
 
+ 
+
+ 
+
       'items',
+
+ 
+
+ 
 
  
 
@@ -354,7 +716,15 @@ function extrairColaboradores(
 
  
 
+ 
+
+ 
+
     ]) {
+
+ 
+
+ 
 
  
 
@@ -362,7 +732,15 @@ function extrairColaboradores(
 
  
 
+ 
+
+ 
+
         return dados[chave] as unknown[]
+
+ 
+
+ 
 
  
 
@@ -370,11 +748,23 @@ function extrairColaboradores(
 
  
 
+ 
+
+ 
+
     }
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -382,7 +772,15 @@ function extrairColaboradores(
 
  
 
+ 
+
+ 
+
     'A API retornou um formato de colaboradores inesperado.',
+
+ 
+
+ 
 
  
 
@@ -390,7 +788,15 @@ function extrairColaboradores(
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -398,7 +804,15 @@ function mapearColaborador(
 
  
 
+ 
+
+ 
+
   valor: unknown,
+
+ 
+
+ 
 
  
 
@@ -406,7 +820,15 @@ function mapearColaborador(
 
  
 
+ 
+
+ 
+
   if (!valor || typeof valor !== 'object') {
+
+ 
+
+ 
 
  
 
@@ -414,7 +836,15 @@ function mapearColaborador(
 
  
 
+ 
+
+ 
+
       'A API retornou um colaborador inválido.',
+
+ 
+
+ 
 
  
 
@@ -422,7 +852,15 @@ function mapearColaborador(
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -430,7 +868,15 @@ function mapearColaborador(
 
  
 
+ 
+
+ 
+
   const status: StatusColaborador =
+
+ 
+
+ 
 
  
 
@@ -438,7 +884,15 @@ function mapearColaborador(
 
  
 
+ 
+
+ 
+
       ? 'Inativo'
+
+ 
+
+ 
 
  
 
@@ -446,7 +900,15 @@ function mapearColaborador(
 
  
 
+ 
+
+ 
+
   const gestor = registro.gestor
+
+ 
+
+ 
 
  
 
@@ -454,7 +916,15 @@ function mapearColaborador(
 
  
 
+ 
+
+ 
+
     id: Number(registro.id),
+
+ 
+
+ 
 
  
 
@@ -462,7 +932,15 @@ function mapearColaborador(
 
  
 
+ 
+
+ 
+
     cargo: normalizarTexto(registro.cargo),
+
+ 
+
+ 
 
  
 
@@ -470,7 +948,15 @@ function mapearColaborador(
 
  
 
+ 
+
+ 
+
       normalizarTexto(registro.nivel) || 'Colaborador',
+
+ 
+
+ 
 
  
 
@@ -478,11 +964,23 @@ function mapearColaborador(
 
  
 
+ 
+
+ 
+
     gestor:
 
  
 
+ 
+
+ 
+
       typeof gestor === 'object' && gestor !== null
+
+ 
+
+ 
 
  
 
@@ -490,11 +988,23 @@ function mapearColaborador(
 
  
 
+ 
+
+ 
+
             (gestor as RegistroAPI).nome,
 
  
 
+ 
+
+ 
+
           )
+
+ 
+
+ 
 
  
 
@@ -502,7 +1012,15 @@ function mapearColaborador(
 
  
 
+ 
+
+ 
+
     cargoGestor: normalizarTexto(
+
+ 
+
+ 
 
  
 
@@ -510,7 +1028,15 @@ function mapearColaborador(
 
  
 
+ 
+
+ 
+
         ? (gestor as RegistroAPI).cargo
+
+ 
+
+ 
 
  
 
@@ -518,7 +1044,15 @@ function mapearColaborador(
 
  
 
+ 
+
+ 
+
     ) || normalizarTexto(registro.cargoGestor),
+
+ 
+
+ 
 
  
 
@@ -526,7 +1060,15 @@ function mapearColaborador(
 
  
 
+ 
+
+ 
+
       normalizarTexto(registro.setor) ||
+
+ 
+
+ 
 
  
 
@@ -534,7 +1076,15 @@ function mapearColaborador(
 
  
 
+ 
+
+ 
+
     status,
+
+ 
+
+ 
 
  
 
@@ -542,7 +1092,15 @@ function mapearColaborador(
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -550,7 +1108,15 @@ async function lerResposta(
 
  
 
+ 
+
+ 
+
   resposta: Response,
+
+ 
+
+ 
 
  
 
@@ -558,11 +1124,23 @@ async function lerResposta(
 
  
 
+ 
+
+ 
+
   return resposta.json().catch(() => null)
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -570,7 +1148,15 @@ function mensagemDaAPI(
 
  
 
+ 
+
+ 
+
   resultado: unknown,
+
+ 
+
+ 
 
  
 
@@ -578,7 +1164,15 @@ function mensagemDaAPI(
 
  
 
+ 
+
+ 
+
   if (!resultado || typeof resultado !== 'object') {
+
+ 
+
+ 
 
  
 
@@ -586,7 +1180,15 @@ function mensagemDaAPI(
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -594,7 +1196,15 @@ function mensagemDaAPI(
 
  
 
+ 
+
+ 
+
   return normalizarTexto(
+
+ 
+
+ 
 
  
 
@@ -602,7 +1212,15 @@ function mensagemDaAPI(
 
  
 
+ 
+
+ 
+
   )
+
+ 
+
+ 
 
  
 
@@ -610,7 +1228,15 @@ function mensagemDaAPI(
 
  
 
+ 
+
+ 
+
 /* =====================================================
+
+ 
+
+ 
 
  
 
@@ -618,7 +1244,15 @@ function mensagemDaAPI(
 
  
 
+ 
+
+ 
+
 ===================================================== */
+
+ 
+
+ 
 
  
 
@@ -626,7 +1260,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   const inputArquivoRef =
+
+ 
+
+ 
 
  
 
@@ -634,7 +1276,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   /* ---------------------------------------------------
+
+ 
+
+ 
 
  
 
@@ -642,7 +1292,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   --------------------------------------------------- */
+
+ 
+
+ 
 
  
 
@@ -650,7 +1308,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     useState<Colaborador[]>([])
+
+ 
+
+ 
 
  
 
@@ -658,7 +1324,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   const [filtroStatus, setFiltroStatus] =
+
+ 
+
+ 
 
  
 
@@ -666,7 +1340,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   const [formularioAberto, setFormularioAberto] =
+
+ 
+
+ 
 
  
 
@@ -674,7 +1356,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   const [colaboradorEmEdicao, setColaboradorEmEdicao] =
+
+ 
+
+ 
 
  
 
@@ -682,7 +1372,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   const [acoesAbertasId, setAcoesAbertasId] =
+
+ 
+
+ 
 
  
 
@@ -690,7 +1388,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   const [carregando, setCarregando] =
+
+ 
+
+ 
 
  
 
@@ -698,7 +1404,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   const [erroApi, setErroApi] = useState('')
+
+ 
+
+ 
 
  
 
@@ -706,7 +1420,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   /* ---------------------------------------------------
+
+ 
+
+ 
 
  
 
@@ -714,7 +1436,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   --------------------------------------------------- */
+
+ 
+
+ 
 
  
 
@@ -722,7 +1452,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   const [erroImportacao, setErroImportacao] =
+
+ 
+
+ 
 
  
 
@@ -730,7 +1468,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   const [preVisualizacao, setPreVisualizacao] =
+
+ 
+
+ 
 
  
 
@@ -738,7 +1484,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   /* ===================================================
+
+ 
+
+ 
 
  
 
@@ -746,7 +1500,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   =================================================== */
+
+ 
+
+ 
 
  
 
@@ -754,7 +1516,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     async () => {
+
+ 
+
+ 
 
  
 
@@ -762,7 +1532,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       setErroApi('')
+
+ 
+
+ 
 
  
 
@@ -770,7 +1548,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         // A API usa paginação. Buscamos todas as páginas para não
+
+ 
+
+ 
 
  
 
@@ -778,7 +1564,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         const limite = 100
+
+ 
+
+ 
 
  
 
@@ -786,7 +1580,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         let totalPaginas = 1
+
+ 
+
+ 
 
  
 
@@ -794,7 +1596,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         do {
+
+ 
+
+ 
 
  
 
@@ -802,7 +1612,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             `${API_URL}/colaboradores?pagina=${pagina}&limite=${limite}`,
+
+ 
+
+ 
 
  
 
@@ -810,7 +1628,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           )
+
+ 
+
+ 
 
  
 
@@ -818,7 +1644,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             throw new Error(
+
+ 
+
+ 
 
  
 
@@ -826,11 +1660,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             )
 
  
 
+ 
+
+ 
+
           }
+
+ 
+
+ 
 
  
 
@@ -838,7 +1684,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           todosRegistros.push(...extrairColaboradores(json))
+
+ 
+
+ 
 
  
 
@@ -846,7 +1700,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             json &&
+
+ 
+
+ 
 
  
 
@@ -854,7 +1716,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             'paginacao' in json
+
+ 
+
+ 
 
  
 
@@ -862,7 +1732,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             const paginacao = (json as {
+
+ 
+
+ 
 
  
 
@@ -870,7 +1748,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             }).paginacao
+
+ 
+
+ 
 
  
 
@@ -878,7 +1764,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               paginacao &&
+
+ 
+
+ 
 
  
 
@@ -886,11 +1780,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               Number(paginacao.totalPaginas) > 0
 
  
 
+ 
+
+ 
+
             ) {
+
+ 
+
+ 
 
  
 
@@ -898,7 +1804,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             } else if (
+
+ 
+
+ 
 
  
 
@@ -906,7 +1820,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               Number.isFinite(paginacao.total) &&
+
+ 
+
+ 
 
  
 
@@ -914,7 +1836,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             ) {
+
+ 
+
+ 
 
  
 
@@ -922,7 +1852,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                 1,
+
+ 
+
+ 
 
  
 
@@ -930,11 +1868,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               )
 
  
 
+ 
+
+ 
+
             }
+
+ 
+
+ 
 
  
 
@@ -942,11 +1892,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             totalPaginas = 1
 
  
 
+ 
+
+ 
+
           }
+
+ 
+
+ 
 
  
 
@@ -954,7 +1916,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         } while (pagina <= totalPaginas)
+
+ 
+
+ 
 
  
 
@@ -962,7 +1932,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         const unicosPorId = new Map<number, unknown>()
+
+ 
+
+ 
 
  
 
@@ -970,7 +1948,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           if (registro && typeof registro === 'object' && 'id' in registro) {
+
+ 
+
+ 
 
  
 
@@ -978,7 +1964,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             if (Number.isFinite(id) && id > 0) {
+
+ 
+
+ 
 
  
 
@@ -986,11 +1980,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             }
 
  
 
+ 
+
+ 
+
           }
+
+ 
+
+ 
 
  
 
@@ -998,7 +2004,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         const lista = Array.from(unicosPorId.values())
+
+ 
+
+ 
 
  
 
@@ -1006,7 +2020,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           .filter(
+
+ 
+
+ 
 
  
 
@@ -1014,7 +2036,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               Number.isFinite(colaborador.id) &&
+
+ 
+
+ 
 
  
 
@@ -1022,7 +2052,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           )
+
+ 
+
+ 
 
  
 
@@ -1030,7 +2068,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       } catch (erro) {
+
+ 
+
+ 
 
  
 
@@ -1038,7 +2084,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           'Erro ao carregar colaboradores:',
+
+ 
+
+ 
 
  
 
@@ -1046,7 +2100,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         )
+
+ 
+
+ 
 
  
 
@@ -1054,7 +2116,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           erro instanceof Error
+
+ 
+
+ 
 
  
 
@@ -1062,11 +2132,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             : 'Não foi possível conectar à API.',
 
  
 
+ 
+
+ 
+
         )
+
+ 
+
+ 
 
  
 
@@ -1074,11 +2156,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         setCarregando(false)
 
  
 
+ 
+
+ 
+
       }
+
+ 
+
+ 
 
  
 
@@ -1086,11 +2180,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     [],
 
  
 
+ 
+
+ 
+
   )
+
+ 
+
+ 
 
  
 
@@ -1098,7 +2204,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     void carregarColaboradores()
+
+ 
+
+ 
 
  
 
@@ -1106,7 +2220,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   /* ===================================================
+
+ 
+
+ 
 
  
 
@@ -1114,7 +2236,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   =================================================== */
+
+ 
+
+ 
 
  
 
@@ -1122,11 +2252,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     inputArquivoRef.current?.click()
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -1134,7 +2276,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     event: ChangeEvent<HTMLInputElement>,
+
+ 
+
+ 
 
  
 
@@ -1142,7 +2292,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     const arquivo = event.target.files?.[0]
+
+ 
+
+ 
 
  
 
@@ -1150,11 +2308,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     setErroImportacao('')
 
  
 
+ 
+
+ 
+
     setMensagem('')
+
+ 
+
+ 
 
  
 
@@ -1162,11 +2332,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     setPreVisualizacao([])
 
  
 
+ 
+
+ 
+
     try {
+
+ 
+
+ 
 
  
 
@@ -1174,7 +2356,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       const workbook = XLSX.read(dados, {
+
+ 
+
+ 
 
  
 
@@ -1182,7 +2372,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       })
+
+ 
+
+ 
 
  
 
@@ -1190,7 +2388,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         workbook.SheetNames.find(
+
+ 
+
+ 
 
  
 
@@ -1198,7 +2404,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             normalizarCabecalho(nome) ===
+
+ 
+
+ 
 
  
 
@@ -1206,7 +2420,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         ) ?? workbook.SheetNames[0]
+
+ 
+
+ 
 
  
 
@@ -1214,7 +2436,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         throw new Error(
+
+ 
+
+ 
 
  
 
@@ -1222,11 +2452,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         )
 
  
 
+ 
+
+ 
+
       }
+
+ 
+
+ 
 
  
 
@@ -1234,7 +2476,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         XLSX.utils.sheet_to_json<LinhaPlanilha>(
+
+ 
+
+ 
 
  
 
@@ -1242,7 +2492,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           {
+
+ 
+
+ 
 
  
 
@@ -1250,7 +2508,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             defval: '',
+
+ 
+
+ 
 
  
 
@@ -1258,11 +2524,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           },
 
  
 
+ 
+
+ 
+
         )
+
+ 
+
+ 
 
  
 
@@ -1270,7 +2548,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         (linha) => {
+
+ 
+
+ 
 
  
 
@@ -1278,7 +2564,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             linha.map(normalizarCabecalho)
+
+ 
+
+ 
 
  
 
@@ -1286,7 +2580,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             valores.includes('nome') ||
+
+ 
+
+ 
 
  
 
@@ -1294,7 +2596,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             valores.includes('colaborador')
+
+ 
+
+ 
 
  
 
@@ -1302,11 +2612,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         },
 
  
 
+ 
+
+ 
+
       )
+
+ 
+
+ 
 
  
 
@@ -1314,7 +2636,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         throw new Error(
+
+ 
+
+ 
 
  
 
@@ -1322,11 +2652,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         )
 
  
 
+ 
+
+ 
+
       }
+
+ 
+
+ 
 
  
 
@@ -1334,11 +2676,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       const colunaNome = localizarColuna(
 
  
 
+ 
+
+ 
+
         cabecalho,
+
+ 
+
+ 
 
  
 
@@ -1346,7 +2700,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       )
+
+ 
+
+ 
 
  
 
@@ -1354,11 +2716,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         cabecalho,
 
  
 
+ 
+
+ 
+
         [
+
+ 
+
+ 
 
  
 
@@ -1366,7 +2740,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           'Cargo / Função',
+
+ 
+
+ 
 
  
 
@@ -1374,7 +2756,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           'Função',
+
+ 
+
+ 
 
  
 
@@ -1382,7 +2772,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       )
+
+ 
+
+ 
 
  
 
@@ -1390,7 +2788,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         cabecalho,
+
+ 
+
+ 
 
  
 
@@ -1398,7 +2804,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       )
+
+ 
+
+ 
 
  
 
@@ -1406,7 +2820,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         cabecalho,
+
+ 
+
+ 
 
  
 
@@ -1414,7 +2836,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           'E-mail',
+
+ 
+
+ 
 
  
 
@@ -1422,7 +2852,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           'E-mail corporativo',
+
+ 
+
+ 
 
  
 
@@ -1430,7 +2868,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       )
+
+ 
+
+ 
 
  
 
@@ -1438,7 +2884,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         cabecalho,
+
+ 
+
+ 
 
  
 
@@ -1446,7 +2900,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       )
+
+ 
+
+ 
 
  
 
@@ -1454,7 +2916,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         cabecalho,
+
+ 
+
+ 
 
  
 
@@ -1462,7 +2932,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       )
+
+ 
+
+ 
 
  
 
@@ -1470,7 +2948,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         cabecalho,
+
+ 
+
+ 
 
  
 
@@ -1478,7 +2964,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       )
+
+ 
+
+ 
 
  
 
@@ -1486,7 +2980,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         cabecalho,
+
+ 
+
+ 
 
  
 
@@ -1494,7 +2996,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       )
+
+ 
+
+ 
 
  
 
@@ -1502,7 +3012,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         colunaNome === -1 ||
+
+ 
+
+ 
 
  
 
@@ -1510,11 +3028,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       ) {
 
  
 
+ 
+
+ 
+
         throw new Error(
+
+ 
+
+ 
 
  
 
@@ -1522,11 +3052,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         )
 
  
 
+ 
+
+ 
+
       }
+
+ 
+
+ 
 
  
 
@@ -1534,7 +3076,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         .slice(indiceCabecalho + 1)
+
+ 
+
+ 
 
  
 
@@ -1542,7 +3092,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           normalizarTexto(
+
+ 
+
+ 
 
  
 
@@ -1550,11 +3108,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           ).length > 0,
 
  
 
+ 
+
+ 
+
         )
+
+ 
+
+ 
 
  
 
@@ -1562,7 +3132,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           const statusPlanilha =
+
+ 
+
+ 
 
  
 
@@ -1570,7 +3148,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               ? normalizarTexto(
+
+ 
+
+ 
 
  
 
@@ -1578,7 +3164,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                 )
+
+ 
+
+ 
 
  
 
@@ -1586,7 +3180,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           return {
+
+ 
+
+ 
 
  
 
@@ -1594,7 +3196,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             // O ID definitivo é gerado pelo banco.
+
+ 
+
+ 
 
  
 
@@ -1602,7 +3212,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             nome: normalizarTexto(
+
+ 
+
+ 
 
  
 
@@ -1610,7 +3228,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             ),
+
+ 
+
+ 
 
  
 
@@ -1618,7 +3244,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               linha[colunaCargo],
+
+ 
+
+ 
 
  
 
@@ -1626,7 +3260,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             nivel:
+
+ 
+
+ 
 
  
 
@@ -1634,7 +3276,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                 ? normalizarTexto(
+
+ 
+
+ 
 
  
 
@@ -1642,7 +3292,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                   )
+
+ 
+
+ 
 
  
 
@@ -1650,7 +3308,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             email:
+
+ 
+
+ 
 
  
 
@@ -1658,7 +3324,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                 ? normalizarTexto(
+
+ 
+
+ 
 
  
 
@@ -1666,11 +3340,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                   )
 
  
 
+ 
+
+ 
+
                 : '',
+
+ 
+
+ 
 
  
 
@@ -1678,11 +3364,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               colunaGestor >= 0
 
  
 
+ 
+
+ 
+
                 ? normalizarTexto(
+
+ 
+
+ 
 
  
 
@@ -1690,11 +3388,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                   )
 
  
 
+ 
+
+ 
+
                 : '',
+
+ 
+
+ 
 
  
 
@@ -1702,7 +3412,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               colunaCargoGestor >= 0
+
+ 
+
+ 
 
  
 
@@ -1710,7 +3428,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                     linha[colunaCargoGestor],
+
+ 
+
+ 
 
  
 
@@ -1718,7 +3444,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                 : '',
+
+ 
+
+ 
 
  
 
@@ -1726,7 +3460,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               (
+
+ 
+
+ 
 
  
 
@@ -1734,7 +3476,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                   ? normalizarTexto(
+
+ 
+
+ 
 
  
 
@@ -1742,7 +3492,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                     )
+
+ 
+
+ 
 
  
 
@@ -1750,7 +3508,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               ) || 'Manutenção',
+
+ 
+
+ 
 
  
 
@@ -1758,7 +3524,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               normalizarCabecalho(
+
+ 
+
+ 
 
  
 
@@ -1766,7 +3540,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               ) === 'inativo'
+
+ 
+
+ 
 
  
 
@@ -1774,7 +3556,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                 : 'Ativo',
+
+ 
+
+ 
 
  
 
@@ -1782,7 +3572,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         })
+
+ 
+
+ 
 
  
 
@@ -1790,7 +3588,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         throw new Error(
+
+ 
+
+ 
 
  
 
@@ -1798,7 +3604,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         )
+
+ 
+
+ 
 
  
 
@@ -1806,7 +3620,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       setNomeArquivo(arquivo.name)
+
+ 
+
+ 
 
  
 
@@ -1814,7 +3636,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     } catch (erro) {
+
+ 
+
+ 
 
  
 
@@ -1822,7 +3652,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         'Erro ao importar planilha:',
+
+ 
+
+ 
 
  
 
@@ -1830,7 +3668,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       )
+
+ 
+
+ 
 
  
 
@@ -1838,7 +3684,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         erro instanceof Error
+
+ 
+
+ 
 
  
 
@@ -1846,7 +3700,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           : 'Não foi possível ler a planilha.',
+
+ 
+
+ 
 
  
 
@@ -1854,7 +3716,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     } finally {
+
+ 
+
+ 
 
  
 
@@ -1862,7 +3732,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       event.target.value = ''
+
+ 
+
+ 
 
  
 
@@ -1870,11 +3748,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   }
 
  
 
+ 
+
+ 
+
   /* ===================================================
+
+ 
+
+ 
 
  
 
@@ -1882,7 +3772,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   =================================================== */
+
+ 
+
+ 
 
  
 
@@ -1890,7 +3788,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     () =>
+
+ 
+
+ 
 
  
 
@@ -1898,7 +3804,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         (colaborador) =>
+
+ 
+
+ 
 
  
 
@@ -1906,7 +3820,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       ),
+
+ 
+
+ 
 
  
 
@@ -1914,7 +3836,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   )
+
+ 
+
+ 
 
  
 
@@ -1922,7 +3852,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     preVisualizacao.length -
+
+ 
+
+ 
 
  
 
@@ -1930,7 +3868,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   /* ===================================================
+
+ 
+
+ 
 
  
 
@@ -1938,7 +3884,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   =================================================== */
+
+ 
+
+ 
 
  
 
@@ -1946,7 +3900,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     if (preVisualizacao.length === 0) return
+
+ 
+
+ 
 
  
 
@@ -1954,7 +3916,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     setMensagem('')
+
+ 
+
+ 
 
  
 
@@ -1962,7 +3932,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       /*
+
+ 
+
+ 
 
  
 
@@ -1970,7 +3948,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
        * Os registros só são enviados ao banco
+
+ 
+
+ 
 
  
 
@@ -1978,7 +3964,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
        */
+
+ 
+
+ 
 
  
 
@@ -1986,11 +3980,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       let pagina = 1
 
  
 
+ 
+
+ 
+
       let totalPaginas = 1
+
+ 
+
+ 
 
  
 
@@ -2002,7 +4008,19 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       do {
+
+ 
+
+ 
 
  
 
@@ -2010,7 +4028,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           `${API_URL}/colaboradores?pagina=${pagina}&limite=${limite}`,
+
+ 
+
+ 
 
  
 
@@ -2018,7 +4044,19 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         )
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2030,7 +4068,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           throw new Error(
+
+ 
+
+ 
 
  
 
@@ -2038,11 +4084,27 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           )
 
  
 
+ 
+
+ 
+
         }
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2054,7 +4116,19 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         registrosExistentes.push(...extrairColaboradores(jsonLista))
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2066,7 +4140,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           jsonLista &&
+
+ 
+
+ 
 
  
 
@@ -2074,7 +4156,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           'paginacao' in jsonLista
+
+ 
+
+ 
 
  
 
@@ -2082,11 +4172,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           const paginacao = (jsonLista as {
 
  
 
+ 
+
+ 
+
             paginacao?: { totalPaginas?: number; total?: number }
+
+ 
+
+ 
 
  
 
@@ -2098,11 +4200,27 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
           if (
 
  
 
+ 
+
+ 
+
             paginacao &&
+
+ 
+
+ 
 
  
 
@@ -2110,11 +4228,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             Number(paginacao.totalPaginas) > 0
 
  
 
+ 
+
+ 
+
           ) {
+
+ 
+
+ 
 
  
 
@@ -2122,7 +4252,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           } else if (
+
+ 
+
+ 
 
  
 
@@ -2130,7 +4268,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             Number.isFinite(paginacao.total) &&
+
+ 
+
+ 
 
  
 
@@ -2138,7 +4284,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           ) {
+
+ 
+
+ 
 
  
 
@@ -2146,7 +4300,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               1,
+
+ 
+
+ 
 
  
 
@@ -2154,7 +4316,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             )
+
+ 
+
+ 
 
  
 
@@ -2162,7 +4332,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         } else if (pagina === 1 && registrosExistentes.length < limite) {
+
+ 
+
+ 
 
  
 
@@ -2170,7 +4348,19 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         }
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2182,7 +4372,19 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       } while (pagina <= totalPaginas)
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2194,7 +4396,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       const idsPorNome = new Map<string, number>()
+
+ 
+
+ 
 
  
 
@@ -2202,7 +4412,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         idsPorNome.set(
+
+ 
+
+ 
 
  
 
@@ -2210,7 +4428,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             colaborador.nome,
+
+ 
+
+ 
 
  
 
@@ -2218,7 +4444,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           colaborador.id,
+
+ 
+
+ 
 
  
 
@@ -2226,7 +4460,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       }
+
+ 
+
+ 
 
  
 
@@ -2234,11 +4476,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       const payload = preVisualizacao.map(
 
  
 
+ 
+
+ 
+
         (colaborador) => {
+
+ 
+
+ 
 
  
 
@@ -2246,7 +4500,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             normalizarCabecalho(
+
+ 
+
+ 
 
  
 
@@ -2254,7 +4516,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             )
+
+ 
+
+ 
 
  
 
@@ -2262,7 +4532,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             throw new Error(
+
+ 
+
+ 
 
  
 
@@ -2270,11 +4548,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             )
 
  
 
+ 
+
+ 
+
           }
+
+ 
+
+ 
 
  
 
@@ -2282,7 +4572,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           const nomeGestor = normalizarTexto(
+
+ 
+
+ 
 
  
 
@@ -2290,7 +4588,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           )
+
+ 
+
+ 
 
  
 
@@ -2298,7 +4604,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             nomeGestor
+
+ 
+
+ 
 
  
 
@@ -2306,7 +4620,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                   normalizarCabecalho(
+
+ 
+
+ 
 
  
 
@@ -2314,11 +4636,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                   ),
 
  
 
+ 
+
+ 
+
                 )
+
+ 
+
+ 
 
  
 
@@ -2326,7 +4660,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           if (
+
+ 
+
+ 
 
  
 
@@ -2334,7 +4676,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             gestorExistenteId === undefined
+
+ 
+
+ 
 
  
 
@@ -2342,7 +4692,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             throw new Error(
+
+ 
+
+ 
 
  
 
@@ -2350,11 +4708,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             )
 
  
 
+ 
+
+ 
+
           }
+
+ 
+
+ 
 
  
 
@@ -2362,7 +4732,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             nome: colaborador.nome,
+
+ 
+
+ 
 
  
 
@@ -2370,7 +4748,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             nivel:
+
+ 
+
+ 
 
  
 
@@ -2378,11 +4764,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               'Colaborador',
 
  
 
+ 
+
+ 
+
             email:
+
+ 
+
+ 
 
  
 
@@ -2390,7 +4788,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                 colaborador.email,
+
+ 
+
+ 
 
  
 
@@ -2398,7 +4804,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             setor:
+
+ 
+
+ 
 
  
 
@@ -2406,7 +4820,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               'Manutenção',
+
+ 
+
+ 
 
  
 
@@ -2414,7 +4836,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             unidade: 'Unidade Principal',
+
+ 
+
+ 
 
  
 
@@ -2422,7 +4852,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             gestorId:
+
+ 
+
+ 
 
  
 
@@ -2430,7 +4868,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           }
+
+ 
+
+ 
 
  
 
@@ -2438,7 +4884,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       )
+
+ 
+
+ 
 
  
 
@@ -2446,7 +4900,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         `${API_URL}/colaboradores/importar`,
+
+ 
+
+ 
 
  
 
@@ -2454,7 +4916,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           method: 'POST',
+
+ 
+
+ 
 
  
 
@@ -2462,7 +4932,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             'Content-Type': 'application/json',
+
+ 
+
+ 
 
  
 
@@ -2470,7 +4948,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           body: JSON.stringify({
+
+ 
+
+ 
 
  
 
@@ -2478,7 +4964,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           }),
+
+ 
+
+ 
 
  
 
@@ -2486,11 +4980,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       )
 
  
 
+ 
+
+ 
+
       const resultado: unknown =
+
+ 
+
+ 
 
  
 
@@ -2498,7 +5004,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       if (!respostaImportacao.ok) {
+
+ 
+
+ 
 
  
 
@@ -2506,7 +5020,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           mensagemDaAPI(resultado) ||
+
+ 
+
+ 
 
  
 
@@ -2514,11 +5036,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         )
 
  
 
+ 
+
+ 
+
       }
+
+ 
+
+ 
 
  
 
@@ -2526,7 +5060,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         resultado &&
+
+ 
+
+ 
 
  
 
@@ -2534,7 +5076,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           ? (resultado as RegistroAPI)
+
+ 
+
+ 
 
  
 
@@ -2542,7 +5092,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       const criados = Number(
+
+ 
+
+ 
 
  
 
@@ -2550,7 +5108,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       )
+
+ 
+
+ 
 
  
 
@@ -2558,11 +5124,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         dadosResultado.ignorados ?? 0,
 
  
 
+ 
+
+ 
+
       )
+
+ 
+
+ 
 
  
 
@@ -2570,11 +5148,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         dadosResultado.erros,
 
  
 
+ 
+
+ 
+
       )
+
+ 
+
+ 
 
  
 
@@ -2582,7 +5172,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             nome?: string
+
+ 
+
+ 
 
  
 
@@ -2590,7 +5188,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           }>
+
+ 
+
+ 
 
  
 
@@ -2598,7 +5204,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       await carregarColaboradores()
+
+ 
+
+ 
 
  
 
@@ -2606,7 +5220,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       setNomeArquivo('')
+
+ 
+
+ 
 
  
 
@@ -2614,7 +5236,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         const detalhes = erros
+
+ 
+
+ 
 
  
 
@@ -2622,7 +5252,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           .map(
+
+ 
+
+ 
 
  
 
@@ -2630,11 +5268,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               `${item.nome ?? 'Registro'}: ${item.mensagem ?? 'erro'}`,
 
  
 
+ 
+
+ 
+
           )
+
+ 
+
+ 
 
  
 
@@ -2642,7 +5292,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         setErroImportacao(
+
+ 
+
+ 
 
  
 
@@ -2650,7 +5308,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         )
+
+ 
+
+ 
 
  
 
@@ -2658,7 +5324,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         setMensagem(
+
+ 
+
+ 
 
  
 
@@ -2666,7 +5340,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         )
+
+ 
+
+ 
 
  
 
@@ -2674,11 +5356,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     } catch (erro) {
 
  
 
+ 
+
+ 
+
       console.error(
+
+ 
+
+ 
 
  
 
@@ -2686,11 +5380,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         erro,
 
  
 
+ 
+
+ 
+
       )
+
+ 
+
+ 
 
  
 
@@ -2698,11 +5404,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         erro instanceof Error
 
  
 
+ 
+
+ 
+
           ? erro.message
+
+ 
+
+ 
 
  
 
@@ -2710,7 +5428,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       )
+
+ 
+
+ 
 
  
 
@@ -2718,7 +5444,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -2726,7 +5460,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     setPreVisualizacao([])
+
+ 
+
+ 
 
  
 
@@ -2734,7 +5476,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     setErroImportacao('')
+
+ 
+
+ 
 
  
 
@@ -2742,7 +5492,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   /* ===================================================
+
+ 
+
+ 
 
  
 
@@ -2750,7 +5508,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   =================================================== */
+
+ 
+
+ 
 
  
 
@@ -2758,7 +5524,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     dados: DadosColaboradorForm,
+
+ 
+
+ 
 
  
 
@@ -2766,7 +5540,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     setMensagem('')
+
+ 
+
+ 
 
  
 
@@ -2774,11 +5556,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     try {
 
  
 
+ 
+
+ 
+
       const resposta = await fetch(
+
+ 
+
+ 
 
  
 
@@ -2786,7 +5580,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         {
+
+ 
+
+ 
 
  
 
@@ -2794,7 +5596,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           headers: {
+
+ 
+
+ 
 
  
 
@@ -2802,7 +5612,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           },
+
+ 
+
+ 
 
  
 
@@ -2810,11 +5628,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             nome: dados.nome.trim(),
 
  
 
+ 
+
+ 
+
             cargo: dados.cargo.trim(),
+
+ 
+
+ 
 
  
 
@@ -2822,7 +5652,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               dados.nivel || 'Colaborador',
+
+ 
+
+ 
 
  
 
@@ -2830,7 +5668,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               dados.email?.trim() || null,
+
+ 
+
+ 
 
  
 
@@ -2838,7 +5684,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               dados.setor || 'Manutenção',
+
+ 
+
+ 
 
  
 
@@ -2846,7 +5700,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             unidade: 'Unidade Principal',
+
+ 
+
+ 
 
  
 
@@ -2854,7 +5716,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           }),
+
+ 
+
+ 
 
  
 
@@ -2862,7 +5732,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       )
+
+ 
+
+ 
 
  
 
@@ -2870,7 +5748,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         await lerResposta(resposta)
+
+ 
+
+ 
 
  
 
@@ -2878,11 +5764,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         throw new Error(
 
  
 
+ 
+
+ 
+
           mensagemDaAPI(resultado) ||
+
+ 
+
+ 
 
  
 
@@ -2890,11 +5788,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         )
 
  
 
+ 
+
+ 
+
       }
+
+ 
+
+ 
 
  
 
@@ -2902,11 +5812,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       await carregarColaboradores()
 
  
 
+ 
+
+ 
+
       setMensagem(
+
+ 
+
+ 
 
  
 
@@ -2914,11 +5836,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       )
 
  
 
+ 
+
+ 
+
     } catch (erro) {
+
+ 
+
+ 
 
  
 
@@ -2926,7 +5860,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         'Erro ao cadastrar colaborador:',
+
+ 
+
+ 
 
  
 
@@ -2934,7 +5876,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       )
+
+ 
+
+ 
 
  
 
@@ -2942,11 +5892,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         erro instanceof Error
 
  
 
+ 
+
+ 
+
           ? erro.message
+
+ 
+
+ 
 
  
 
@@ -2954,7 +5916,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       )
+
+ 
+
+ 
 
  
 
@@ -2962,11 +5932,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   }
 
  
 
+ 
+
+ 
+
   /* ===================================================
+
+ 
+
+ 
 
  
 
@@ -2974,7 +5956,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   =================================================== */
+
+ 
+
+ 
 
  
 
@@ -2982,11 +5972,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     dados: DadosColaboradorForm,
 
  
 
+ 
+
+ 
+
   ) {
+
+ 
+
+ 
 
  
 
@@ -2994,7 +5996,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     setMensagem('')
+
+ 
+
+ 
 
  
 
@@ -3002,11 +6012,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     try {
 
  
 
+ 
+
+ 
+
       const resposta = await fetch(
+
+ 
+
+ 
 
  
 
@@ -3014,7 +6036,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         {
+
+ 
+
+ 
 
  
 
@@ -3022,7 +6052,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           headers: {
+
+ 
+
+ 
 
  
 
@@ -3030,7 +6068,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           },
+
+ 
+
+ 
 
  
 
@@ -3038,7 +6084,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             nome: dados.nome.trim(),
+
+ 
+
+ 
 
  
 
@@ -3046,7 +6100,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             nivel: dados.nivel || 'Colaborador',
+
+ 
+
+ 
 
  
 
@@ -3054,7 +6116,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             setor: dados.setor || 'Manutenção',
+
+ 
+
+ 
 
  
 
@@ -3062,7 +6132,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           }),
+
+ 
+
+ 
 
  
 
@@ -3070,7 +6148,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       )
+
+ 
+
+ 
 
  
 
@@ -3078,7 +6164,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       if (!resposta.ok) {
+
+ 
+
+ 
 
  
 
@@ -3086,7 +6180,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           mensagemDaAPI(resultado) ||
+
+ 
+
+ 
 
  
 
@@ -3094,11 +6196,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         )
 
  
 
+ 
+
+ 
+
       }
+
+ 
+
+ 
 
  
 
@@ -3106,7 +6220,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       await carregarColaboradores()
+
+ 
+
+ 
 
  
 
@@ -3114,7 +6236,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     } catch (erro) {
+
+ 
+
+ 
 
  
 
@@ -3122,7 +6252,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       setMensagem(
+
+ 
+
+ 
 
  
 
@@ -3130,7 +6268,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           ? erro.message
+
+ 
+
+ 
 
  
 
@@ -3138,7 +6284,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       )
+
+ 
+
+ 
 
  
 
@@ -3146,11 +6300,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   }
 
  
 
+ 
+
+ 
+
   /* ===================================================
+
+ 
+
+ 
 
  
 
@@ -3158,7 +6324,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   =================================================== */
+
+ 
+
+ 
 
  
 
@@ -3166,7 +6340,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     colaborador: Colaborador,
+
+ 
+
+ 
 
  
 
@@ -3174,7 +6356,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     const confirmou = window.confirm(
+
+ 
+
+ 
 
  
 
@@ -3182,7 +6372,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     )
+
+ 
+
+ 
 
  
 
@@ -3190,7 +6388,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     setMensagem('')
+
+ 
+
+ 
 
  
 
@@ -3198,7 +6404,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     try {
+
+ 
+
+ 
 
  
 
@@ -3206,7 +6420,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         `${API_URL}/colaboradores/${colaborador.id}`,
+
+ 
+
+ 
 
  
 
@@ -3214,7 +6436,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       )
+
+ 
+
+ 
 
  
 
@@ -3222,7 +6452,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       if (!resposta.ok) {
+
+ 
+
+ 
 
  
 
@@ -3230,7 +6468,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           mensagemDaAPI(resultado) ||
+
+ 
+
+ 
 
  
 
@@ -3238,7 +6484,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         )
+
+ 
+
+ 
 
  
 
@@ -3246,7 +6500,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       setAcoesAbertasId(null)
+
+ 
+
+ 
 
  
 
@@ -3254,7 +6516,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       setMensagem('Colaborador excluído com sucesso!')
+
+ 
+
+ 
 
  
 
@@ -3262,7 +6532,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       console.error('Erro ao excluir colaborador:', erro)
+
+ 
+
+ 
 
  
 
@@ -3270,7 +6548,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         erro instanceof Error
+
+ 
+
+ 
 
  
 
@@ -3278,11 +6564,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           : 'Não foi possível excluir o colaborador.',
 
  
 
+ 
+
+ 
+
       )
+
+ 
+
+ 
 
  
 
@@ -3290,11 +6588,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   }
 
  
 
+ 
+
+ 
+
   /* ===================================================
+
+ 
+
+ 
 
  
 
@@ -3302,7 +6612,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   =================================================== */
+
+ 
+
+ 
 
  
 
@@ -3310,7 +6628,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   // A tela de início contabiliza os 53 registros; excluir o nível
+
+ 
+
+ 
 
  
 
@@ -3318,7 +6644,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   const equipeSemAdmin = useMemo(
+
+ 
+
+ 
 
  
 
@@ -3326,11 +6660,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     [colaboradores],
 
  
 
+ 
+
+ 
+
   )
+
+ 
+
+ 
 
  
 
@@ -3338,7 +6684,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     () => {
+
+ 
+
+ 
 
  
 
@@ -3346,7 +6700,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         .trim()
+
+ 
+
+ 
 
  
 
@@ -3354,7 +6716,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       return equipeSemAdmin.filter(
+
+ 
+
+ 
 
  
 
@@ -3362,7 +6732,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           const correspondeBusca =
+
+ 
+
+ 
 
  
 
@@ -3370,7 +6748,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             colaborador.nome
+
+ 
+
+ 
 
  
 
@@ -3378,7 +6764,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               .includes(termo) ||
+
+ 
+
+ 
 
  
 
@@ -3386,11 +6780,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               .toLowerCase()
 
  
 
+ 
+
+ 
+
               .includes(termo) ||
+
+ 
+
+ 
 
  
 
@@ -3398,11 +6804,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               .toLowerCase()
 
  
 
+ 
+
+ 
+
               .includes(termo) ||
+
+ 
+
+ 
 
  
 
@@ -3410,7 +6828,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               .toLowerCase()
+
+ 
+
+ 
 
  
 
@@ -3418,7 +6844,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             colaborador.setor
+
+ 
+
+ 
 
  
 
@@ -3426,7 +6860,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               .includes(termo)
+
+ 
+
+ 
 
  
 
@@ -3434,7 +6876,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             filtroStatus === 'todos' ||
+
+ 
+
+ 
 
  
 
@@ -3442,7 +6892,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               filtroStatus
+
+ 
+
+ 
 
  
 
@@ -3450,7 +6908,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             correspondeBusca &&
+
+ 
+
+ 
 
  
 
@@ -3458,7 +6924,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           )
+
+ 
+
+ 
 
  
 
@@ -3466,7 +6940,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       )
+
+ 
+
+ 
 
  
 
@@ -3474,7 +6956,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     [
+
+ 
+
+ 
 
  
 
@@ -3482,7 +6972,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       busca,
+
+ 
+
+ 
 
  
 
@@ -3490,11 +6988,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     ],
 
  
 
+ 
+
+ 
+
   )
+
+ 
+
+ 
 
  
 
@@ -3502,7 +7012,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     equipeSemAdmin.filter(
+
+ 
+
+ 
 
  
 
@@ -3510,11 +7028,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         colaborador.status === 'Ativo',
 
  
 
+ 
+
+ 
+
     ).length
+
+ 
+
+ 
 
  
 
@@ -3522,7 +7052,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     equipeSemAdmin.filter(
+
+ 
+
+ 
 
  
 
@@ -3530,11 +7068,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         normalizarCabecalho(
 
  
 
+ 
+
+ 
+
           colaborador.nivel,
+
+ 
+
+ 
 
  
 
@@ -3542,11 +7092,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         colaborador.status === 'Ativo',
 
  
 
+ 
+
+ 
+
     ).length
+
+ 
+
+ 
 
  
 
@@ -3554,7 +7116,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     equipeSemAdmin.filter(
+
+ 
+
+ 
 
  
 
@@ -3562,7 +7132,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         normalizarCabecalho(
+
+ 
+
+ 
 
  
 
@@ -3570,7 +7148,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         ) === 'supervisor' &&
+
+ 
+
+ 
 
  
 
@@ -3578,7 +7164,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
     ).length
+
+ 
+
+ 
 
  
 
@@ -3586,7 +7180,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
      INTERFACE
+
+ 
+
+ 
 
  
 
@@ -3594,7 +7196,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   return (
+
+ 
+
+ 
 
  
 
@@ -3602,7 +7212,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       {/* CABEÇALHO */}
+
+ 
+
+ 
 
  
 
@@ -3610,7 +7228,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         <div className="colaboradores-title">
+
+ 
+
+ 
 
  
 
@@ -3618,11 +7244,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             EQUIPE DE MANUTENÇÃO
 
  
 
+ 
+
+ 
+
           </span>
+
+ 
+
+ 
 
  
 
@@ -3630,7 +7268,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           <p>
+
+ 
+
+ 
 
  
 
@@ -3638,7 +7284,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             colaboradores da equipe.
+
+ 
+
+ 
 
  
 
@@ -3646,7 +7300,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         </div>
+
+ 
+
+ 
 
  
 
@@ -3654,7 +7316,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           <input
+
+ 
+
+ 
 
  
 
@@ -3662,7 +7332,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             type="file"
+
+ 
+
+ 
 
  
 
@@ -3670,7 +7348,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             onChange={lerPlanilha}
+
+ 
+
+ 
 
  
 
@@ -3678,7 +7364,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           />
+
+ 
+
+ 
 
  
 
@@ -3686,11 +7380,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             className="import-button"
 
  
 
+ 
+
+ 
+
             type="button"
+
+ 
+
+ 
 
  
 
@@ -3698,7 +7404,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           >
+
+ 
+
+ 
 
  
 
@@ -3706,11 +7420,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           </button>
 
  
 
+ 
+
+ 
+
           <button
+
+ 
+
+ 
 
  
 
@@ -3718,11 +7444,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             type="button"
 
  
 
+ 
+
+ 
+
             onClick={() =>
+
+ 
+
+ 
 
  
 
@@ -3730,7 +7468,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             }
+
+ 
+
+ 
 
  
 
@@ -3738,7 +7484,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             <span
+
+ 
+
+ 
 
  
 
@@ -3746,11 +7500,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               aria-hidden="true"
 
  
 
+ 
+
+ 
+
             >
+
+ 
+
+ 
 
  
 
@@ -3758,7 +7524,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             </span>
+
+ 
+
+ 
 
  
 
@@ -3766,11 +7540,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           </button>
 
  
 
+ 
+
+ 
+
         </div>
+
+ 
+
+ 
 
  
 
@@ -3778,7 +7564,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       {/* ERRO DE CONEXÃO */}
+
+ 
+
+ 
 
  
 
@@ -3786,7 +7580,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         <div
+
+ 
+
+ 
 
  
 
@@ -3794,7 +7596,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           role="alert"
+
+ 
+
+ 
 
  
 
@@ -3802,7 +7612,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           <div>
+
+ 
+
+ 
 
  
 
@@ -3810,7 +7628,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               Não foi possível carregar os colaboradores
+
+ 
+
+ 
 
  
 
@@ -3818,7 +7644,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             <span>{erroApi}</span>
+
+ 
+
+ 
 
  
 
@@ -3826,11 +7660,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               type="button"
 
  
 
+ 
+
+ 
+
               onClick={() =>
+
+ 
+
+ 
 
  
 
@@ -3838,11 +7684,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               }
 
  
 
+ 
+
+ 
+
             >
+
+ 
+
+ 
 
  
 
@@ -3850,7 +7708,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             </button>
+
+ 
+
+ 
 
  
 
@@ -3858,11 +7724,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         </div>
 
  
 
+ 
+
+ 
+
       )}
+
+ 
+
+ 
 
  
 
@@ -3870,11 +7748,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       {mensagem && (
 
  
 
+ 
+
+ 
+
         <div
+
+ 
+
+ 
 
  
 
@@ -3882,11 +7772,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           role="status"
 
  
 
+ 
+
+ 
+
         >
+
+ 
+
+ 
 
  
 
@@ -3894,11 +7796,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         </div>
 
  
 
+ 
+
+ 
+
       )}
+
+ 
+
+ 
 
  
 
@@ -3906,7 +7820,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       {erroImportacao && (
+
+ 
+
+ 
 
  
 
@@ -3914,7 +7836,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           className="import-feedback import-error"
+
+ 
+
+ 
 
  
 
@@ -3922,11 +7852,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         >
 
  
 
+ 
+
+ 
+
           <div>
+
+ 
+
+ 
 
  
 
@@ -3934,7 +7876,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             <span>{erroImportacao}</span>
+
+ 
+
+ 
 
  
 
@@ -3942,11 +7892,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         </div>
 
  
 
+ 
+
+ 
+
       )}
+
+ 
+
+ 
 
  
 
@@ -3954,7 +7916,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       {preVisualizacao.length > 0 && (
+
+ 
+
+ 
 
  
 
@@ -3962,7 +7932,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           <div className="import-preview-header">
+
+ 
+
+ 
 
  
 
@@ -3970,7 +7948,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               <span className="import-preview-eyebrow">
+
+ 
+
+ 
 
  
 
@@ -3978,7 +7964,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               </span>
+
+ 
+
+ 
 
  
 
@@ -3986,11 +7980,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               <p>{nomeArquivo}</p>
 
  
 
+ 
+
+ 
+
             </div>
+
+ 
+
+ 
 
  
 
@@ -3998,7 +8004,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               {preVisualizacao.length} registros encontrados
+
+ 
+
+ 
 
  
 
@@ -4006,7 +8020,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           </div>
+
+ 
+
+ 
 
  
 
@@ -4014,7 +8036,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             <div className="import-stat">
+
+ 
+
+ 
 
  
 
@@ -4022,7 +8052,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               <strong>
+
+ 
+
+ 
 
  
 
@@ -4030,11 +8068,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               </strong>
 
  
 
+ 
+
+ 
+
             </div>
+
+ 
+
+ 
 
  
 
@@ -4042,7 +8092,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               <span>Dados completos</span>
+
+ 
+
+ 
 
  
 
@@ -4050,11 +8108,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             </div>
 
  
 
+ 
+
+ 
+
             <div
+
+ 
+
+ 
 
  
 
@@ -4062,7 +8132,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                 registrosPendentes.length > 0
+
+ 
+
+ 
 
  
 
@@ -4070,7 +8148,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                   : 'import-stat'
+
+ 
+
+ 
 
  
 
@@ -4078,7 +8164,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             >
+
+ 
+
+ 
 
  
 
@@ -4086,7 +8180,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               <strong>
+
+ 
+
+ 
 
  
 
@@ -4094,7 +8196,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               </strong>
+
+ 
+
+ 
 
  
 
@@ -4102,7 +8212,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           </div>
+
+ 
+
+ 
 
  
 
@@ -4110,7 +8228,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             <div className="import-warning">
+
+ 
+
+ 
 
  
 
@@ -4118,7 +8244,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                 Atenção antes de importar
+
+ 
+
+ 
 
  
 
@@ -4126,7 +8260,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               <p>
+
+ 
+
+ 
 
  
 
@@ -4134,7 +8276,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                 ou inválido.
+
+ 
+
+ 
 
  
 
@@ -4142,7 +8292,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               {registrosPendentes.map(
+
+ 
+
+ 
 
  
 
@@ -4150,7 +8308,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                   <span
+
+ 
+
+ 
 
  
 
@@ -4158,7 +8324,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                   >
+
+ 
+
+ 
 
  
 
@@ -4166,7 +8340,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                     {colaborador.email ||
+
+ 
+
+ 
 
  
 
@@ -4174,7 +8356,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                   </span>
+
+ 
+
+ 
 
  
 
@@ -4182,11 +8372,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               )}
 
  
 
+ 
+
+ 
+
             </div>
+
+ 
+
+ 
 
  
 
@@ -4194,7 +8396,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           <div className="preview-table-wrapper">
+
+ 
+
+ 
 
  
 
@@ -4202,11 +8412,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               <thead>
 
  
 
+ 
+
+ 
+
                 <tr>
+
+ 
+
+ 
 
  
 
@@ -4214,7 +8436,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                   <th>E-mail</th>
+
+ 
+
+ 
 
  
 
@@ -4222,7 +8452,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                   <th>Nível</th>
+
+ 
+
+ 
 
  
 
@@ -4230,7 +8468,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                 </tr>
+
+ 
+
+ 
 
  
 
@@ -4238,7 +8484,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               <tbody>
+
+ 
+
+ 
 
  
 
@@ -4246,7 +8500,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                   .slice(0, 6)
+
+ 
+
+ 
 
  
 
@@ -4254,7 +8516,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                     <tr key={colaborador.id}>
+
+ 
+
+ 
 
  
 
@@ -4262,7 +8532,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                         <strong>
+
+ 
+
+ 
 
  
 
@@ -4270,7 +8548,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                         </strong>
+
+ 
+
+ 
 
  
 
@@ -4278,7 +8564,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                       <td>
+
+ 
+
+ 
 
  
 
@@ -4286,7 +8580,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                           'Não informado'}
+
+ 
+
+ 
 
  
 
@@ -4294,7 +8596,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                       <td>
+
+ 
+
+ 
 
  
 
@@ -4302,11 +8612,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                       </td>
 
  
 
+ 
+
+ 
+
                       <td>
+
+ 
+
+ 
 
  
 
@@ -4314,7 +8636,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                       </td>
+
+ 
+
+ 
 
  
 
@@ -4322,7 +8652,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                         {colaborador.gestor || '—'}
+
+ 
+
+ 
 
  
 
@@ -4330,7 +8668,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                     </tr>
+
+ 
+
+ 
 
  
 
@@ -4338,7 +8684,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               </tbody>
+
+ 
+
+ 
 
  
 
@@ -4346,7 +8700,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           </div>
+
+ 
+
+ 
 
  
 
@@ -4354,7 +8716,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             <button
+
+ 
+
+ 
 
  
 
@@ -4362,7 +8732,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               type="button"
+
+ 
+
+ 
 
  
 
@@ -4370,7 +8748,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             >
+
+ 
+
+ 
 
  
 
@@ -4378,7 +8764,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             </button>
+
+ 
+
+ 
 
  
 
@@ -4386,7 +8780,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               className="confirm-import-button"
+
+ 
+
+ 
 
  
 
@@ -4394,7 +8796,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               onClick={() =>
+
+ 
+
+ 
 
  
 
@@ -4402,11 +8812,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               }
 
  
 
+ 
+
+ 
+
             >
+
+ 
+
+ 
 
  
 
@@ -4414,11 +8836,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             </button>
 
  
 
+ 
+
+ 
+
           </div>
+
+ 
+
+ 
 
  
 
@@ -4426,7 +8860,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       )}
+
+ 
+
+ 
 
  
 
@@ -4434,7 +8876,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       <section
+
+ 
+
+ 
 
  
 
@@ -4442,7 +8892,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         aria-label="Resumo da equipe de Manutenção"
+
+ 
+
+ 
 
  
 
@@ -4450,11 +8908,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         <article className="summary-card">
 
  
 
+ 
+
+ 
+
           <div className="summary-card-header">
+
+ 
+
+ 
 
  
 
@@ -4462,7 +8932,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             <div
+
+ 
+
+ 
 
  
 
@@ -4470,11 +8948,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               aria-hidden="true"
 
  
 
+ 
+
+ 
+
             >
+
+ 
+
+ 
 
  
 
@@ -4482,11 +8972,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             </div>
 
  
 
+ 
+
+ 
+
           </div>
+
+ 
+
+ 
 
  
 
@@ -4494,7 +8996,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           <small>Colaboradores ativos</small>
+
+ 
+
+ 
 
  
 
@@ -4502,11 +9012,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         <article className="summary-card">
 
  
 
+ 
+
+ 
+
           <div className="summary-card-header">
+
+ 
+
+ 
 
  
 
@@ -4514,7 +9036,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             <div className="summary-icon summary-icon-neutral">
+
+ 
+
+ 
 
  
 
@@ -4522,11 +9052,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             </div>
 
  
 
+ 
+
+ 
+
           </div>
+
+ 
+
+ 
 
  
 
@@ -4534,11 +9076,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           <small>Coordenadores ativos</small>
 
  
 
+ 
+
+ 
+
         </article>
+
+ 
+
+ 
 
  
 
@@ -4546,7 +9100,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           <div className="summary-card-header">
+
+ 
+
+ 
 
  
 
@@ -4554,7 +9116,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             <div className="summary-icon summary-icon-neutral">
+
+ 
+
+ 
 
  
 
@@ -4562,11 +9132,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             </div>
 
  
 
+ 
+
+ 
+
           </div>
+
+ 
+
+ 
 
  
 
@@ -4574,7 +9156,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           <small>Supervisores ativos</small>
+
+ 
+
+ 
 
  
 
@@ -4582,7 +9172,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       </section>
+
+ 
+
+ 
 
  
 
@@ -4590,7 +9188,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       <section className="colaboradores-container">
+
+ 
+
+ 
 
  
 
@@ -4598,7 +9204,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           <div>
+
+ 
+
+ 
 
  
 
@@ -4606,11 +9220,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               CADASTRO DA EQUIPE
 
  
 
+ 
+
+ 
+
             </span>
+
+ 
+
+ 
 
  
 
@@ -4618,7 +9244,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             <p>
+
+ 
+
+ 
 
  
 
@@ -4626,7 +9260,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               status dos colaboradores.
+
+ 
+
+ 
 
  
 
@@ -4634,7 +9276,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           </div>
+
+ 
+
+ 
 
  
 
@@ -4642,7 +9292,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             {equipeSemAdmin.length} colaboradores
+
+ 
+
+ 
 
  
 
@@ -4650,7 +9308,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         </div>
+
+ 
+
+ 
 
  
 
@@ -4658,7 +9324,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         <div className="colaboradores-toolbar">
+
+ 
+
+ 
 
  
 
@@ -4666,7 +9340,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             <span
+
+ 
+
+ 
 
  
 
@@ -4674,11 +9356,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               aria-hidden="true"
 
  
 
+ 
+
+ 
+
             >
+
+ 
+
+ 
 
  
 
@@ -4686,7 +9380,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             </span>
+
+ 
+
+ 
 
  
 
@@ -4694,7 +9396,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               type="search"
+
+ 
+
+ 
 
  
 
@@ -4702,7 +9412,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               onChange={(event) =>
+
+ 
+
+ 
 
  
 
@@ -4710,7 +9428,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               }
+
+ 
+
+ 
 
  
 
@@ -4718,7 +9444,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               aria-label="Buscar colaboradores"
+
+ 
+
+ 
 
  
 
@@ -4726,7 +9460,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           </div>
+
+ 
+
+ 
 
  
 
@@ -4734,7 +9476,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             <label
+
+ 
+
+ 
 
  
 
@@ -4742,11 +9492,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               htmlFor="status-colaborador"
 
  
 
+ 
+
+ 
+
             >
+
+ 
+
+ 
 
  
 
@@ -4754,7 +9516,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             </label>
+
+ 
+
+ 
 
  
 
@@ -4762,7 +9532,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               id="status-colaborador"
+
+ 
+
+ 
 
  
 
@@ -4770,7 +9548,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               value={filtroStatus}
+
+ 
+
+ 
 
  
 
@@ -4778,7 +9564,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                 setFiltroStatus(
+
+ 
+
+ 
 
  
 
@@ -4786,11 +9580,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                 )
 
  
 
+ 
+
+ 
+
               }
+
+ 
+
+ 
 
  
 
@@ -4798,7 +9604,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               <option value="todos">Todos</option>
+
+ 
+
+ 
 
  
 
@@ -4806,7 +9620,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               <option value="inativo">Inativos</option>
+
+ 
+
+ 
 
  
 
@@ -4814,7 +9636,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           </div>
+
+ 
+
+ 
 
  
 
@@ -4822,7 +9652,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             type="button"
+
+ 
+
+ 
 
  
 
@@ -4830,7 +9668,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             onClick={() =>
+
+ 
+
+ 
 
  
 
@@ -4838,7 +9684,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             }
+
+ 
+
+ 
 
  
 
@@ -4846,7 +9700,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           >
+
+ 
+
+ 
 
  
 
@@ -4854,7 +9716,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               ? 'Atualizando...'
+
+ 
+
+ 
 
  
 
@@ -4862,11 +9732,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           </button>
 
  
 
+ 
+
+ 
+
         </div>
+
+ 
+
+ 
 
  
 
@@ -4874,7 +9756,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         <div className="table-responsive">
+
+ 
+
+ 
 
  
 
@@ -4882,7 +9772,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             <thead>
+
+ 
+
+ 
 
  
 
@@ -4890,7 +9788,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                 <th>Nome completo</th>
+
+ 
+
+ 
 
  
 
@@ -4898,7 +9804,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                 <th>Cargo / Função</th>
+
+ 
+
+ 
 
  
 
@@ -4906,7 +9820,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                 <th>Status</th>
+
+ 
+
+ 
 
  
 
@@ -4914,7 +9836,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               </tr>
+
+ 
+
+ 
 
  
 
@@ -4922,7 +9852,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             <tbody>
+
+ 
+
+ 
 
  
 
@@ -4930,7 +9868,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                 <tr>
+
+ 
+
+ 
 
  
 
@@ -4938,7 +9884,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                     Carregando colaboradores...
+
+ 
+
+ 
 
  
 
@@ -4946,7 +9900,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                 </tr>
+
+ 
+
+ 
 
  
 
@@ -4954,7 +9916,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
               {!carregando &&
+
+ 
+
+ 
 
  
 
@@ -4962,7 +9932,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                 colaboradoresFiltrados.length ===
+
+ 
+
+ 
 
  
 
@@ -4970,7 +9948,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                   <tr>
+
+ 
+
+ 
 
  
 
@@ -4978,7 +9964,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                       <div className="empty-state">
+
+ 
+
+ 
 
  
 
@@ -4986,7 +9980,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                           Nenhum colaborador encontrado
+
+ 
+
+ 
 
  
 
@@ -4994,7 +9996,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                         <p>
+
+ 
+
+ 
 
  
 
@@ -5002,7 +10012,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                           pelo botão “Novo colaborador”
+
+ 
+
+ 
 
  
 
@@ -5010,7 +10028,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                         </p>
+
+ 
+
+ 
 
  
 
@@ -5018,7 +10044,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                     </td>
+
+ 
+
+ 
 
  
 
@@ -5026,7 +10060,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                 )}
+
+ 
+
+ 
 
  
 
@@ -5034,7 +10076,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                 colaboradoresFiltrados.map(
+
+ 
+
+ 
 
  
 
@@ -5042,7 +10092,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                     const emailPendente =
+
+ 
+
+ 
 
  
 
@@ -5050,7 +10108,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                         colaborador.email,
+
+ 
+
+ 
 
  
 
@@ -5058,7 +10124,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                     return (
+
+ 
+
+ 
 
  
 
@@ -5066,7 +10140,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                         <td>
+
+ 
+
+ 
 
  
 
@@ -5074,7 +10156,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                             {colaborador.nome}
+
+ 
+
+ 
 
  
 
@@ -5082,7 +10172,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                         </td>
+
+ 
+
+ 
 
  
 
@@ -5090,11 +10188,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                           <span
 
  
 
+ 
+
+ 
+
                             className={
+
+ 
+
+ 
 
  
 
@@ -5102,7 +10212,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                 ? 'colaborador-email email-pending'
+
+ 
+
+ 
 
  
 
@@ -5110,11 +10228,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                             }
 
  
 
+ 
+
+ 
+
                           >
+
+ 
+
+ 
 
  
 
@@ -5122,7 +10252,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                               'Não informado'}
+
+ 
+
+ 
 
  
 
@@ -5130,11 +10268,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                         </td>
 
  
 
+ 
+
+ 
+
                         <td>
+
+ 
+
+ 
 
  
 
@@ -5142,7 +10292,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                             {colaborador.cargo || '—'}
+
+ 
+
+ 
 
  
 
@@ -5150,11 +10308,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                         </td>
 
  
 
+ 
+
+ 
+
                         <td>
+
+ 
+
+ 
 
  
 
@@ -5162,7 +10332,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                             {colaborador.nivel ||
+
+ 
+
+ 
 
  
 
@@ -5170,7 +10348,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                           </span>
+
+ 
+
+ 
 
  
 
@@ -5178,7 +10364,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                         <td>
+
+ 
+
+ 
 
  
 
@@ -5186,7 +10380,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                             className={
+
+ 
+
+ 
 
  
 
@@ -5194,7 +10396,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                               'Ativo'
+
+ 
+
+ 
 
  
 
@@ -5202,7 +10412,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                 : 'status-badge-table status-inactive'
+
+ 
+
+ 
 
  
 
@@ -5210,7 +10428,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                           >
+
+ 
+
+ 
 
  
 
@@ -5218,11 +10444,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                           </span>
 
  
 
+ 
+
+ 
+
                         </td>
+
+ 
+
+ 
 
  
 
@@ -5230,7 +10468,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                           <div style={{ position: 'relative', display: 'inline-block' }}>
+
+ 
+
+ 
 
  
 
@@ -5238,7 +10484,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                               className="row-action-button"
+
+ 
+
+ 
 
  
 
@@ -5246,7 +10500,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                               title={`Opções de ${colaborador.nome}`}
+
+ 
+
+ 
 
  
 
@@ -5254,7 +10516,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                               aria-expanded={acoesAbertasId === colaborador.id}
+
+ 
+
+ 
 
  
 
@@ -5262,7 +10532,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                 setAcoesAbertasId(
+
+ 
+
+ 
 
  
 
@@ -5270,7 +10548,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                     ? null
+
+ 
+
+ 
 
  
 
@@ -5278,7 +10564,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                 )
+
+ 
+
+ 
 
  
 
@@ -5286,7 +10580,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                             >
+
+ 
+
+ 
 
  
 
@@ -5294,7 +10596,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                             </button>
+
+ 
+
+ 
 
  
 
@@ -5302,7 +10612,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                               <div
+
+ 
+
+ 
 
  
 
@@ -5310,7 +10628,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                   position: 'absolute',
+
+ 
+
+ 
 
  
 
@@ -5318,7 +10644,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                   top: 'calc(100% + 6px)',
+
+ 
+
+ 
 
  
 
@@ -5326,7 +10660,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                   minWidth: 140,
+
+ 
+
+ 
 
  
 
@@ -5334,7 +10676,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                   background: '#fff',
+
+ 
+
+ 
 
  
 
@@ -5342,7 +10692,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                   borderRadius: 8,
+
+ 
+
+ 
 
  
 
@@ -5350,7 +10708,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                 }}
+
+ 
+
+ 
 
  
 
@@ -5358,7 +10724,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                 <button
+
+ 
+
+ 
 
  
 
@@ -5366,7 +10740,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                   style={{
+
+ 
+
+ 
 
  
 
@@ -5374,7 +10756,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                     width: '100%',
+
+ 
+
+ 
 
  
 
@@ -5382,7 +10772,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                     background: 'transparent',
+
+ 
+
+ 
 
  
 
@@ -5390,7 +10788,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                     textAlign: 'left',
+
+ 
+
+ 
 
  
 
@@ -5398,11 +10804,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                     borderRadius: 5,
 
  
 
+ 
+
+ 
+
                                   }}
+
+ 
+
+ 
 
  
 
@@ -5410,7 +10828,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                     setColaboradorEmEdicao(colaborador)
+
+ 
+
+ 
 
  
 
@@ -5418,11 +10844,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                   }}
 
  
 
+ 
+
+ 
+
                                 >
+
+ 
+
+ 
 
  
 
@@ -5430,7 +10868,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                 </button>
+
+ 
+
+ 
 
  
 
@@ -5438,7 +10884,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                   type="button"
+
+ 
+
+ 
 
  
 
@@ -5446,7 +10900,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                     display: 'block',
+
+ 
+
+ 
 
  
 
@@ -5454,7 +10916,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                     border: 0,
+
+ 
+
+ 
 
  
 
@@ -5462,7 +10932,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                     color: '#dc2626',
+
+ 
+
+ 
 
  
 
@@ -5470,7 +10948,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                     textAlign: 'left',
+
+ 
+
+ 
 
  
 
@@ -5478,7 +10964,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                     borderRadius: 5,
+
+ 
+
+ 
 
  
 
@@ -5486,7 +10980,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                   onClick={() => void excluirColaborador(colaborador)}
+
+ 
+
+ 
 
  
 
@@ -5494,7 +10996,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                                   Excluir
+
+ 
+
+ 
 
  
 
@@ -5502,7 +11012,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                               </div>
+
+ 
+
+ 
 
  
 
@@ -5510,7 +11028,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                           </div>
+
+ 
+
+ 
 
  
 
@@ -5518,7 +11044,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                       </tr>
+
+ 
+
+ 
 
  
 
@@ -5526,7 +11060,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                   },
+
+ 
+
+ 
 
  
 
@@ -5534,7 +11076,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             </tbody>
+
+ 
+
+ 
 
  
 
@@ -5542,7 +11092,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         </div>
+
+ 
+
+ 
 
  
 
@@ -5550,11 +11108,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       {/* FORMULÁRIO DE CADASTRO */}
 
  
 
+ 
+
+ 
+
       <ColaboradorForm
+
+ 
+
+ 
 
  
 
@@ -5562,7 +11132,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         onClose={() => setFormularioAberto(false)}
+
+ 
+
+ 
 
  
 
@@ -5570,7 +11148,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       />
+
+ 
+
+ 
 
  
 
@@ -5578,7 +11164,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         aberto={colaboradorEmEdicao !== null}
+
+ 
+
+ 
 
  
 
@@ -5586,7 +11180,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
           colaboradorEmEdicao
+
+ 
+
+ 
 
  
 
@@ -5594,7 +11196,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                 nome: colaboradorEmEdicao.nome,
+
+ 
+
+ 
 
  
 
@@ -5602,7 +11212,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                 cargo: colaboradorEmEdicao.cargo,
+
+ 
+
+ 
 
  
 
@@ -5610,7 +11228,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                 nivel: colaboradorEmEdicao.nivel,
+
+ 
+
+ 
 
  
 
@@ -5618,7 +11244,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
                 cargoGestor: colaboradorEmEdicao.cargoGestor, 
+
+ 
+
+ 
 
  
 
@@ -5626,7 +11260,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
             : null
+
+ 
+
+ 
 
  
 
@@ -5634,7 +11276,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
         onClose={() => setColaboradorEmEdicao(null)}
+
+ 
+
+ 
 
  
 
@@ -5642,7 +11292,15 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
       />
+
+ 
+
+ 
 
  
 
@@ -5650,11 +11308,23 @@ function Colaboradores() {
 
  
 
+ 
+
+ 
+
   )
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 

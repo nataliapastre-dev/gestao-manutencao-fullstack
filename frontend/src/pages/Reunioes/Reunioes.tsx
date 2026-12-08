@@ -22,7 +22,7 @@ type TipoReuniao = 'Acompanhamento' | 'Feedback' | 'Desenvolvimento' | 'Alinhame
 
  
 
-type StatusAcao = 'Pendente' | 'Em andamento' | 'Concluída'
+type StatusAcao = 'Pendente' | 'Em andamento' | 'ConcluÃ­da'
 
  
 
@@ -130,11 +130,11 @@ type FormularioReuniao = Omit<Reuniao, 'id' | 'criadoEm'>
 
  
 
-// 2. CONSTANTES E CONFIGURAÇÕES
+// 2. CONSTANTES E CONFIGURAÃ‡Ã•ES
 
  
 
-const API_URL = 'http://localhost:3333'
+const API_URL = 'https://gestao-manutencao-fullstack.onrender.com'
 
  
 
@@ -146,23 +146,23 @@ const modelosPauta: Record<string, { pauta: string; assuntos: string }> = {
 
  
 
-  'Acompanhamento de rotina': { pauta: 'Acompanhamento de rotina e atividades', assuntos: 'Como está a rotina de trabalho?\nQuais atividades estão fluindo bem?\nExiste algum impedimento ou necessidade de apoio?' },
+  'Acompanhamento de rotina': { pauta: 'Acompanhamento de rotina e atividades', assuntos: 'Como estÃ¡ a rotina de trabalho?\nQuais atividades estÃ£o fluindo bem?\nExiste algum impedimento ou necessidade de apoio?' },
 
  
 
-  'Feedback': { pauta: 'Feedback e alinhamento de expectativas', assuntos: 'Pontos positivos observados\nOportunidades de melhoria\nExpectativas e próximos passos' },
+  'Feedback': { pauta: 'Feedback e alinhamento de expectativas', assuntos: 'Pontos positivos observados\nOportunidades de melhoria\nExpectativas e prÃ³ximos passos' },
 
  
 
-  'Desenvolvimento profissional': { pauta: 'Desenvolvimento profissional e carreira', assuntos: 'Interesses de carreira\nCompetências que deseja desenvolver\nTreinamentos ou experiências necessários' },
+  'Desenvolvimento profissional': { pauta: 'Desenvolvimento profissional e carreira', assuntos: 'Interesses de carreira\nCompetÃªncias que deseja desenvolver\nTreinamentos ou experiÃªncias necessÃ¡rios' },
 
  
 
-  'Bem-estar e clima': { pauta: 'Bem-estar, motivação e clima', assuntos: 'Como está se sentindo no trabalho?\nComo está a relação com a equipe?\nO que poderia melhorar no ambiente de trabalho?' },
+  'Bem-estar e clima': { pauta: 'Bem-estar, motivaÃ§Ã£o e clima', assuntos: 'Como estÃ¡ se sentindo no trabalho?\nComo estÃ¡ a relaÃ§Ã£o com a equipe?\nO que poderia melhorar no ambiente de trabalho?' },
 
  
 
-  'Metas e resultados': { pauta: 'Acompanhamento de metas e resultados', assuntos: 'Resultados alcançados\nDificuldades encontradas\nPrioridades até a próxima conversa' }
+  'Metas e resultados': { pauta: 'Acompanhamento de metas e resultados', assuntos: 'Resultados alcanÃ§ados\nDificuldades encontradas\nPrioridades atÃ© a prÃ³xima conversa' }
 
  
 
@@ -198,7 +198,7 @@ const formularioInicial: FormularioReuniao = {
 
  
 
-// 3. FUNÇÕES AUXILIARES
+// 3. FUNÃ‡Ã•ES AUXILIARES
 
  
 
@@ -222,7 +222,7 @@ function formatarData(data: string): string {
 
  
 
-  if (!data) return '—'
+  if (!data) return 'â€”'
 
  
 
@@ -522,7 +522,7 @@ function payloadReuniao(reuniao: FormularioReuniao) {
 
  
 
-    titulo: reuniao.pauta.trim() || `Reunião 1:1 - ${reuniao.colaborador.trim()}`,
+    titulo: reuniao.pauta.trim() || `ReuniÃ£o 1:1 - ${reuniao.colaborador.trim()}`,
 
  
 
@@ -678,7 +678,7 @@ function carregarMetas(): MetaDesenvolvimento[] {
 
  
 
-  } catch (error) { console.error('Não foi possível carregar as metas:', error); return [] }
+  } catch (error) { console.error('NÃ£o foi possÃ­vel carregar as metas:', error); return [] }
 
  
 
@@ -698,7 +698,7 @@ function escaparICS(valor: string): string {
 
  
 
-// 4. INTEGRAÇÃO COM CALENDÁRIO (.ICS)
+// 4. INTEGRAÃ‡ÃƒO COM CALENDÃRIO (.ICS)
 
  
 
@@ -730,7 +730,7 @@ function baixarEventoCalendario(reuniao: Reuniao) {
 
  
 
-    `Gestor: ${reuniao.gestor || 'Não informado'}`,
+    `Gestor: ${reuniao.gestor || 'NÃ£o informado'}`,
 
  
 
@@ -758,7 +758,7 @@ function baixarEventoCalendario(reuniao: Reuniao) {
 
  
 
-    ? `BEGIN:VALARM\r\nTRIGGER:-PT${reuniao.lembreteMinutos}M\r\nACTION:DISPLAY\r\nDESCRIPTION:Lembrete de reunião 1:1\r\nEND:VALARM\r\n`
+    ? `BEGIN:VALARM\r\nTRIGGER:-PT${reuniao.lembreteMinutos}M\r\nACTION:DISPLAY\r\nDESCRIPTION:Lembrete de reuniÃ£o 1:1\r\nEND:VALARM\r\n`
 
  
 
@@ -782,7 +782,7 @@ function baixarEventoCalendario(reuniao: Reuniao) {
 
  
 
-    `SUMMARY:${escaparICS(`Reunião 1:1 - ${reuniao.colaborador}`)}`,
+    `SUMMARY:${escaparICS(`ReuniÃ£o 1:1 - ${reuniao.colaborador}`)}`,
 
  
 
@@ -850,7 +850,7 @@ function Reunioes() {
 
  
 
-  // 5.1 Estados da tela e do formulário
+  // 5.1 Estados da tela e do formulÃ¡rio
 
  
 
@@ -964,7 +964,7 @@ function Reunioes() {
 
       } catch (erro) {
 
-        console.error('Falha ao carregar reuniões pela API:', erro)
+        console.error('Falha ao carregar reuniÃµes pela API:', erro)
 
         if (ativo) {
 
@@ -972,9 +972,9 @@ function Reunioes() {
 
           setAviso(erro instanceof Error
 
-            ? `Não foi possível carregar as reuniões do servidor: ${erro.message}`
+            ? `NÃ£o foi possÃ­vel carregar as reuniÃµes do servidor: ${erro.message}`
 
-            : `Não foi possível carregar as reuniões do servidor. Confira se o backend está ativo em ${API_URL}.`)
+            : `NÃ£o foi possÃ­vel carregar as reuniÃµes do servidor. Confira se o backend estÃ¡ ativo em ${API_URL}.`)
 
         }
 
@@ -1004,7 +1004,7 @@ function Reunioes() {
 
  
 
-    catch (error) { console.error('Não foi possível salvar as metas:', error); setAviso('Não foi possível salvar as metas no navegador.') }
+    catch (error) { console.error('NÃ£o foi possÃ­vel salvar as metas:', error); setAviso('NÃ£o foi possÃ­vel salvar as metas no navegador.') }
 
  
 
@@ -1088,11 +1088,11 @@ function Reunioes() {
 
  
 
-  const totalAcoesConcluidas = acoes.filter((item) => item.statusAcao === 'Concluída').length
+  const totalAcoesConcluidas = acoes.filter((item) => item.statusAcao === 'ConcluÃ­da').length
 
  
 
-  const acoesAtrasadas = acoes.filter((item) => item.statusAcao !== 'Concluída' && item.prazoAcao && item.prazoAcao < dataHoje())
+  const acoesAtrasadas = acoes.filter((item) => item.statusAcao !== 'ConcluÃ­da' && item.prazoAcao && item.prazoAcao < dataHoje())
 
  
 
@@ -1124,7 +1124,7 @@ function Reunioes() {
 
  
 
-  // 5.3 Abertura e edição do formulário
+  // 5.3 Abertura e ediÃ§Ã£o do formulÃ¡rio
 
  
 
@@ -1184,7 +1184,7 @@ function Reunioes() {
 
  
 
-  // 5.4 Cadastro, atualização, exclusão e status
+  // 5.4 Cadastro, atualizaÃ§Ã£o, exclusÃ£o e status
 
  
 
@@ -1208,7 +1208,7 @@ function Reunioes() {
 
  
 
-      setErro('Preencha colaborador, gestor, data, horário e objetivo da reunião.')
+      setErro('Preencha colaborador, gestor, data, horÃ¡rio e objetivo da reuniÃ£o.')
 
  
 
@@ -1224,7 +1224,7 @@ function Reunioes() {
 
  
 
-      setErro('O prazo do plano de ação não pode ser anterior à data da reunião.')
+      setErro('O prazo do plano de aÃ§Ã£o nÃ£o pode ser anterior Ã  data da reuniÃ£o.')
 
  
 
@@ -1240,7 +1240,7 @@ function Reunioes() {
 
  
 
-      setErro('A próxima reunião deve ser marcada para a mesma data ou uma data posterior.')
+      setErro('A prÃ³xima reuniÃ£o deve ser marcada para a mesma data ou uma data posterior.')
 
  
 
@@ -1264,7 +1264,7 @@ function Reunioes() {
 
  
 
-      setErro('Esse horário já passou. Se a conversa aconteceu, altere o status para Realizada.')
+      setErro('Esse horÃ¡rio jÃ¡ passou. Se a conversa aconteceu, altere o status para Realizada.')
 
  
 
@@ -1340,7 +1340,7 @@ function Reunioes() {
 
  
 
-      setAviso(editando ? 'Reunião atualizada com sucesso.' : 'Reunião cadastrada com sucesso.')
+      setAviso(editando ? 'ReuniÃ£o atualizada com sucesso.' : 'ReuniÃ£o cadastrada com sucesso.')
 
  
 
@@ -1348,11 +1348,11 @@ function Reunioes() {
 
  
 
-      console.error('Falha ao salvar reunião:', erro)
+      console.error('Falha ao salvar reuniÃ£o:', erro)
 
  
 
-      setErro(erro instanceof Error ? erro.message : 'Não foi possível salvar a reunião no servidor.')
+      setErro(erro instanceof Error ? erro.message : 'NÃ£o foi possÃ­vel salvar a reuniÃ£o no servidor.')
 
  
 
@@ -1368,7 +1368,7 @@ function Reunioes() {
 
  
 
-    const confirmar = window.confirm('Deseja realmente excluir esta reunião? Esta ação não poderá ser desfeita.')
+    const confirmar = window.confirm('Deseja realmente excluir esta reuniÃ£o? Esta aÃ§Ã£o nÃ£o poderÃ¡ ser desfeita.')
 
  
 
@@ -1388,7 +1388,7 @@ function Reunioes() {
 
  
 
-      setAviso('Reunião excluída com sucesso.')
+      setAviso('ReuniÃ£o excluÃ­da com sucesso.')
 
  
 
@@ -1396,11 +1396,11 @@ function Reunioes() {
 
  
 
-      console.error('Falha ao excluir reunião:', erro)
+      console.error('Falha ao excluir reuniÃ£o:', erro)
 
  
 
-      setAviso(erro instanceof Error ? erro.message : 'Não foi possível excluir a reunião no servidor.')
+      setAviso(erro instanceof Error ? erro.message : 'NÃ£o foi possÃ­vel excluir a reuniÃ£o no servidor.')
 
  
 
@@ -1456,7 +1456,7 @@ function Reunioes() {
 
  
 
-      setAviso('Reunião atualizada com sucesso.')
+      setAviso('ReuniÃ£o atualizada com sucesso.')
 
  
 
@@ -1464,11 +1464,11 @@ function Reunioes() {
 
  
 
-      console.error('Falha ao atualizar reunião:', erro)
+      console.error('Falha ao atualizar reuniÃ£o:', erro)
 
  
 
-      setAviso(erro instanceof Error ? erro.message : 'Não foi possível atualizar a reunião no servidor.')
+      setAviso(erro instanceof Error ? erro.message : 'NÃ£o foi possÃ­vel atualizar a reuniÃ£o no servidor.')
 
  
 
@@ -1544,7 +1544,7 @@ function Reunioes() {
 
  
 
-  // 5.5 Navegação e montagem do calendário
+  // 5.5 NavegaÃ§Ã£o e montagem do calendÃ¡rio
 
  
 
@@ -1580,7 +1580,7 @@ function Reunioes() {
 
  
 
-  // 6. RENDERIZAÇÃO DA PÁGINA
+  // 6. RENDERIZAÃ‡ÃƒO DA PÃGINA
 
  
 
@@ -1596,11 +1596,11 @@ function Reunioes() {
 
  
 
-        <div><span className="reunioes-eyebrow">DESENVOLVIMENTO DE PESSOAS</span><h1>Reuniões 1:1</h1><p>Organize conversas individuais, registre combinados e acompanhe os próximos passos.</p></div>
+        <div><span className="reunioes-eyebrow">DESENVOLVIMENTO DE PESSOAS</span><h1>ReuniÃµes 1:1</h1><p>Organize conversas individuais, registre combinados e acompanhe os prÃ³ximos passos.</p></div>
 
  
 
-        <button className="reunioes-primary-button" type="button" onClick={abrirNovaReuniao}>＋ Nova reunião</button>
+        <button className="reunioes-primary-button" type="button" onClick={abrirNovaReuniao}>ï¼‹ Nova reuniÃ£o</button>
 
  
 
@@ -1616,19 +1616,19 @@ function Reunioes() {
 
  
 
-        <article className="reunioes-metric-card"><span className="reunioes-metric-icon orange">▣</span><div><span>Agendadas</span><strong>{totalAgendadas}</strong></div></article>
+        <article className="reunioes-metric-card"><span className="reunioes-metric-icon orange">â–£</span><div><span>Agendadas</span><strong>{totalAgendadas}</strong></div></article>
 
  
 
-        <article className="reunioes-metric-card"><span className="reunioes-metric-icon green">✓</span><div><span>Realizadas</span><strong>{totalRealizadas}</strong></div></article>
+        <article className="reunioes-metric-card"><span className="reunioes-metric-icon green">âœ“</span><div><span>Realizadas</span><strong>{totalRealizadas}</strong></div></article>
 
  
 
-        <article className="reunioes-metric-card"><span className="reunioes-metric-icon gray">—</span><div><span>Canceladas</span><strong>{totalCanceladas}</strong></div></article>
+        <article className="reunioes-metric-card"><span className="reunioes-metric-icon gray">â€”</span><div><span>Canceladas</span><strong>{totalCanceladas}</strong></div></article>
 
  
 
-        <article className="reunioes-metric-card"><span className="reunioes-metric-icon purple">◎</span><div><span>Total de reuniões</span><strong>{reunioes.length}</strong></div></article><article className="reunioes-metric-card"><span className="reunioes-metric-icon green">✓</span><div><span>Ações concluídas</span><strong>{percentualAcoes}%</strong></div></article>
+        <article className="reunioes-metric-card"><span className="reunioes-metric-icon purple">â—Ž</span><div><span>Total de reuniÃµes</span><strong>{reunioes.length}</strong></div></article><article className="reunioes-metric-card"><span className="reunioes-metric-icon green">âœ“</span><div><span>AÃ§Ãµes concluÃ­das</span><strong>{percentualAcoes}%</strong></div></article>
 
  
 
@@ -1644,7 +1644,7 @@ function Reunioes() {
 
  
 
-        <div className="reunioes-tabs" role="tablist" aria-label="Visualização das reuniões">
+        <div className="reunioes-tabs" role="tablist" aria-label="VisualizaÃ§Ã£o das reuniÃµes">
 
  
 
@@ -1656,15 +1656,15 @@ function Reunioes() {
 
  
 
-          <button type="button" className={abaAtiva === 'historico' ? 'active' : ''} onClick={() => setAbaAtiva('historico')}>Histórico</button>
+          <button type="button" className={abaAtiva === 'historico' ? 'active' : ''} onClick={() => setAbaAtiva('historico')}>HistÃ³rico</button>
 
  
 
-          <button type="button" className={abaAtiva === 'calendario' ? 'active' : ''} onClick={() => setAbaAtiva('calendario')}>Calendário</button>
+          <button type="button" className={abaAtiva === 'calendario' ? 'active' : ''} onClick={() => setAbaAtiva('calendario')}>CalendÃ¡rio</button>
 
  
 
-          <button type="button" className={abaAtiva === 'planos' ? 'active' : ''} onClick={() => setAbaAtiva('planos')}>Planos de ação</button>
+          <button type="button" className={abaAtiva === 'planos' ? 'active' : ''} onClick={() => setAbaAtiva('planos')}>Planos de aÃ§Ã£o</button>
 
  
 
@@ -1680,7 +1680,7 @@ function Reunioes() {
 
  
 
-          <label className="reunioes-search"><span aria-hidden="true">⌕</span><input value={busca} onChange={(event) => setBusca(event.target.value)} placeholder="Buscar colaborador ou pauta..." /></label>
+          <label className="reunioes-search"><span aria-hidden="true">âŒ•</span><input value={busca} onChange={(event) => setBusca(event.target.value)} placeholder="Buscar colaborador ou pauta..." /></label>
 
  
 
@@ -1700,11 +1700,11 @@ function Reunioes() {
 
  
 
-      {carregandoReunioes && <p className="reunioes-form-hint">Carregando reuniões do servidor...</p>}
+      {carregandoReunioes && <p className="reunioes-form-hint">Carregando reuniÃµes do servidor...</p>}
 
  
 
-      {/* Conteúdo principal: calendário ou lista */}
+      {/* ConteÃºdo principal: calendÃ¡rio ou lista */}
 
  
 
@@ -1716,23 +1716,23 @@ function Reunioes() {
 
  
 
-          <div className="reunioes-extra-heading"><div><h2>Planos de ação</h2><p>Acompanhe os combinados definidos nas conversas individuais.</p></div><div className="reunioes-action-summary"><strong>{acoes.length}</strong><span>ações registradas</span><strong>{acoesAtrasadas.length}</strong><span>em atraso</span></div></div>
+          <div className="reunioes-extra-heading"><div><h2>Planos de aÃ§Ã£o</h2><p>Acompanhe os combinados definidos nas conversas individuais.</p></div><div className="reunioes-action-summary"><strong>{acoes.length}</strong><span>aÃ§Ãµes registradas</span><strong>{acoesAtrasadas.length}</strong><span>em atraso</span></div></div>
 
  
 
-          <div className="reunioes-progress-track"><span style={{ width: `${percentualAcoes}%` }} /></div><p className="reunioes-progress-label">{percentualAcoes}% das ações concluídas ({totalAcoesConcluidas} de {acoes.length})</p>
+          <div className="reunioes-progress-track"><span style={{ width: `${percentualAcoes}%` }} /></div><p className="reunioes-progress-label">{percentualAcoes}% das aÃ§Ãµes concluÃ­das ({totalAcoesConcluidas} de {acoes.length})</p>
 
  
 
-          {acoes.length === 0 ? <div className="reunioes-empty"><h2>Nenhum plano de ação registrado</h2><p>Inclua combinados no cadastro de uma reunião para acompanhá-los aqui.</p></div> : acoes.map((item) => <article className="reunioes-action-card" key={item.id}>
+          {acoes.length === 0 ? <div className="reunioes-empty"><h2>Nenhum plano de aÃ§Ã£o registrado</h2><p>Inclua combinados no cadastro de uma reuniÃ£o para acompanhÃ¡-los aqui.</p></div> : acoes.map((item) => <article className="reunioes-action-card" key={item.id}>
 
  
 
-            <div className="reunioes-action-card-main"><div><strong>{item.combinados}</strong><span>{item.colaborador} · Reunião de {formatarData(item.data)}</span><small>Responsável: {item.responsavelAcao || item.gestor || 'Não definido'} · Prazo: {formatarData(item.prazoAcao)}</small></div><span className={`reunioes-action-status ${item.statusAcao === 'Concluída' ? 'done' : item.statusAcao === 'Em andamento' ? 'progress' : 'pending'}`}>{item.prazoAcao && item.prazoAcao < dataHoje() && item.statusAcao !== 'Concluída' ? 'Atrasada' : item.statusAcao}</span></div>
+            <div className="reunioes-action-card-main"><div><strong>{item.combinados}</strong><span>{item.colaborador} Â· ReuniÃ£o de {formatarData(item.data)}</span><small>ResponsÃ¡vel: {item.responsavelAcao || item.gestor || 'NÃ£o definido'} Â· Prazo: {formatarData(item.prazoAcao)}</small></div><span className={`reunioes-action-status ${item.statusAcao === 'ConcluÃ­da' ? 'done' : item.statusAcao === 'Em andamento' ? 'progress' : 'pending'}`}>{item.prazoAcao && item.prazoAcao < dataHoje() && item.statusAcao !== 'ConcluÃ­da' ? 'Atrasada' : item.statusAcao}</span></div>
 
  
 
-            <div className="reunioes-action-controls"><select value={item.statusAcao || 'Pendente'} onChange={(e) => void atualizarReuniaoNoServidor(item, { statusAcao: e.target.value as StatusAcao })}><option>Pendente</option><option>Em andamento</option><option>Concluída</option></select><button type="button" className="reunioes-secondary-button" onClick={() => abrirEdicao(item)}>Editar reunião</button></div>
+            <div className="reunioes-action-controls"><select value={item.statusAcao || 'Pendente'} onChange={(e) => void atualizarReuniaoNoServidor(item, { statusAcao: e.target.value as StatusAcao })}><option>Pendente</option><option>Em andamento</option><option>ConcluÃ­da</option></select><button type="button" className="reunioes-secondary-button" onClick={() => abrirEdicao(item)}>Editar reuniÃ£o</button></div>
 
  
 
@@ -1764,11 +1764,11 @@ function Reunioes() {
 
  
 
-            <label>Competência<input value={metaCompetencia} onChange={(e) => setMetaCompetencia(e.target.value)} placeholder="Ex.: comunicação, liderança, técnica" /></label>
+            <label>CompetÃªncia<input value={metaCompetencia} onChange={(e) => setMetaCompetencia(e.target.value)} placeholder="Ex.: comunicaÃ§Ã£o, lideranÃ§a, tÃ©cnica" /></label>
 
  
 
-            <label className="reunioes-field-full">Objetivo / meta *<input value={metaTexto} onChange={(e) => setMetaTexto(e.target.value)} placeholder="Descreva o que deverá ser desenvolvido" required /></label>
+            <label className="reunioes-field-full">Objetivo / meta *<input value={metaTexto} onChange={(e) => setMetaTexto(e.target.value)} placeholder="Descreva o que deverÃ¡ ser desenvolvido" required /></label>
 
  
 
@@ -1776,15 +1776,15 @@ function Reunioes() {
 
  
 
-            <label className="reunioes-field-full">Observações<textarea rows={2} value={metaObservacoes} onChange={(e) => setMetaObservacoes(e.target.value)} placeholder="Ações de apoio, cursos ou recursos necessários..." /></label>
+            <label className="reunioes-field-full">ObservaÃ§Ãµes<textarea rows={2} value={metaObservacoes} onChange={(e) => setMetaObservacoes(e.target.value)} placeholder="AÃ§Ãµes de apoio, cursos ou recursos necessÃ¡rios..." /></label>
 
  
 
-          </div><button className="reunioes-primary-button" type="submit">＋ Adicionar meta</button></form>
+          </div><button className="reunioes-primary-button" type="submit">ï¼‹ Adicionar meta</button></form>
 
  
 
-          <div className="reunioes-goals-list">{metas.length === 0 ? <div className="reunioes-empty"><h2>Nenhuma meta cadastrada</h2><p>Cadastre a primeira meta para iniciar o acompanhamento.</p></div> : metas.map((meta) => <article className="reunioes-goal-card" key={meta.id}><div><strong>{meta.meta}</strong><span>{meta.colaborador} {meta.competencia ? `· ${meta.competencia}` : ''}</span><small>Prazo: {formatarData(meta.prazo)} {meta.observacoes ? `· ${meta.observacoes}` : ''}</small></div><div className="reunioes-action-controls"><select value={meta.status} onChange={(e) => atualizarStatusMeta(meta.id, e.target.value as StatusAcao)}><option>Pendente</option><option>Em andamento</option><option>Concluída</option></select><button type="button" className="reunioes-icon-delete" onClick={() => excluirMeta(meta.id)} aria-label="Excluir meta">Excluir</button></div></article>)}</div>
+          <div className="reunioes-goals-list">{metas.length === 0 ? <div className="reunioes-empty"><h2>Nenhuma meta cadastrada</h2><p>Cadastre a primeira meta para iniciar o acompanhamento.</p></div> : metas.map((meta) => <article className="reunioes-goal-card" key={meta.id}><div><strong>{meta.meta}</strong><span>{meta.colaborador} {meta.competencia ? `Â· ${meta.competencia}` : ''}</span><small>Prazo: {formatarData(meta.prazo)} {meta.observacoes ? `Â· ${meta.observacoes}` : ''}</small></div><div className="reunioes-action-controls"><select value={meta.status} onChange={(e) => atualizarStatusMeta(meta.id, e.target.value as StatusAcao)}><option>Pendente</option><option>Em andamento</option><option>ConcluÃ­da</option></select><button type="button" className="reunioes-icon-delete" onClick={() => excluirMeta(meta.id)} aria-label="Excluir meta">Excluir</button></div></article>)}</div>
 
  
 
@@ -1804,11 +1804,11 @@ function Reunioes() {
 
  
 
-            <div className="reunioes-calendar-header"><button type="button" onClick={() => mudarMes(-1)} aria-label="Mês anterior">‹</button><h2>{mesCalendario.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}</h2><button type="button" onClick={() => mudarMes(1)} aria-label="Próximo mês">›</button></div>
+            <div className="reunioes-calendar-header"><button type="button" onClick={() => mudarMes(-1)} aria-label="MÃªs anterior">â€¹</button><h2>{mesCalendario.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}</h2><button type="button" onClick={() => mudarMes(1)} aria-label="PrÃ³ximo mÃªs">â€º</button></div>
 
  
 
-            <div className="reunioes-calendar-grid">{['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'].map((dia) => <strong className="reunioes-calendar-weekday" key={dia}>{dia}</strong>)}{celulasCalendario.map((dia, indice) => {
+            <div className="reunioes-calendar-grid">{['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'SÃ¡b', 'Dom'].map((dia) => <strong className="reunioes-calendar-weekday" key={dia}>{dia}</strong>)}{celulasCalendario.map((dia, indice) => {
 
  
 
@@ -1836,11 +1836,11 @@ function Reunioes() {
 
  
 
-            <h3>Próximas reuniões</h3><p className="reunioes-muted">Seus próximos compromissos agendados</p>
+            <h3>PrÃ³ximas reuniÃµes</h3><p className="reunioes-muted">Seus prÃ³ximos compromissos agendados</p>
 
  
 
-            {proximasReunioes.length ? proximasReunioes.map((item) => <article className="reunioes-upcoming-item" key={item.id}><strong>{item.colaborador}</strong><span>{formatarData(item.data)} às {item.horario}</span><small>{item.gestor} · Lembrete: {item.lembreteMinutos ? `${item.lembreteMinutos} min antes` : 'desativado'}</small><button type="button" onClick={() => baixarEventoCalendario(item)}>Adicionar ao calendário ↗</button></article>) : <p className="reunioes-muted">Nenhuma reunião futura agendada.</p>}
+            {proximasReunioes.length ? proximasReunioes.map((item) => <article className="reunioes-upcoming-item" key={item.id}><strong>{item.colaborador}</strong><span>{formatarData(item.data)} Ã s {item.horario}</span><small>{item.gestor} Â· Lembrete: {item.lembreteMinutos ? `${item.lembreteMinutos} min antes` : 'desativado'}</small><button type="button" onClick={() => baixarEventoCalendario(item)}>Adicionar ao calendÃ¡rio â†—</button></article>) : <p className="reunioes-muted">Nenhuma reuniÃ£o futura agendada.</p>}
 
  
 
@@ -1860,7 +1860,7 @@ function Reunioes() {
 
  
 
-          {carregandoReunioes ? <div className="reunioes-empty"><h2>Carregando reuniões...</h2><p>Buscando os registros no banco de dados.</p></div> : reunioesFiltradas.length === 0 ? <div className="reunioes-empty"><span className="reunioes-empty-icon">▣</span><h2>Nenhuma reunião encontrada</h2><p>Cadastre uma reunião 1:1 para começar a organizar os acompanhamentos.</p><button className="reunioes-primary-button" type="button" onClick={abrirNovaReuniao}>Agendar primeira reunião</button></div> :
+          {carregandoReunioes ? <div className="reunioes-empty"><h2>Carregando reuniÃµes...</h2><p>Buscando os registros no banco de dados.</p></div> : reunioesFiltradas.length === 0 ? <div className="reunioes-empty"><span className="reunioes-empty-icon">â–£</span><h2>Nenhuma reuniÃ£o encontrada</h2><p>Cadastre uma reuniÃ£o 1:1 para comeÃ§ar a organizar os acompanhamentos.</p><button className="reunioes-primary-button" type="button" onClick={abrirNovaReuniao}>Agendar primeira reuniÃ£o</button></div> :
 
  
 
@@ -1876,11 +1876,11 @@ function Reunioes() {
 
  
 
-                <div className="reuniao-meta"><span>◷ {item.horario}</span><span>◉ {item.duracao}</span><span>Gestor: {item.gestor}</span><span>{item.tipo}</span>{item.local && <span>Local: {item.local}</span>}{item.combinados && <span>Ação: {item.statusAcao || 'Pendente'}</span>}{item.prazoAcao && <span>Prazo: {formatarData(item.prazoAcao)}</span>}</div>
+                <div className="reuniao-meta"><span>â—· {item.horario}</span><span>â—‰ {item.duracao}</span><span>Gestor: {item.gestor}</span><span>{item.tipo}</span>{item.local && <span>Local: {item.local}</span>}{item.combinados && <span>AÃ§Ã£o: {item.statusAcao || 'Pendente'}</span>}{item.prazoAcao && <span>Prazo: {formatarData(item.prazoAcao)}</span>}</div>
 
  
 
-                {item.combinados && <div className="reuniao-agreement"><strong>Próximo passo:</strong> {item.combinados}</div>}
+                {item.combinados && <div className="reuniao-agreement"><strong>PrÃ³ximo passo:</strong> {item.combinados}</div>}
 
  
 
@@ -1888,7 +1888,7 @@ function Reunioes() {
 
  
 
-              <div className="reuniao-actions"><button type="button" onClick={() => setColaboradorHistorico(item.colaborador)} title="Histórico do colaborador" aria-label="Histórico do colaborador">◷</button><button type="button" onClick={() => abrirEdicao(item)} title="Editar" aria-label="Editar reunião">✎</button><button type="button" onClick={() => baixarEventoCalendario(item)} title="Adicionar ao Google Agenda ou Outlook" aria-label="Adicionar ao calendário">▣</button>{item.status === 'Agendada' && <button type="button" onClick={() => alterarStatus(item, 'Realizada')} title="Marcar como realizada">✓</button>}<button type="button" onClick={() => excluirReuniao(item.id)} title="Excluir" aria-label="Excluir reunião">⌫</button></div>
+              <div className="reuniao-actions"><button type="button" onClick={() => setColaboradorHistorico(item.colaborador)} title="HistÃ³rico do colaborador" aria-label="HistÃ³rico do colaborador">â—·</button><button type="button" onClick={() => abrirEdicao(item)} title="Editar" aria-label="Editar reuniÃ£o">âœŽ</button><button type="button" onClick={() => baixarEventoCalendario(item)} title="Adicionar ao Google Agenda ou Outlook" aria-label="Adicionar ao calendÃ¡rio">â–£</button>{item.status === 'Agendada' && <button type="button" onClick={() => alterarStatus(item, 'Realizada')} title="Marcar como realizada">âœ“</button>}<button type="button" onClick={() => excluirReuniao(item.id)} title="Excluir" aria-label="Excluir reuniÃ£o">âŒ«</button></div>
 
  
 
@@ -1912,11 +1912,11 @@ function Reunioes() {
 
  
 
-          <div className="reunioes-modal-header"><div><span className="reunioes-eyebrow">ACOMPANHAMENTO INDIVIDUAL</span><h2 id="historico-title">Histórico de {colaboradorHistorico}</h2><p>Reuniões anteriores, feedbacks e combinados registrados.</p></div><button type="button" className="reunioes-modal-close" onClick={() => setColaboradorHistorico('')} aria-label="Fechar">×</button></div>
+          <div className="reunioes-modal-header"><div><span className="reunioes-eyebrow">ACOMPANHAMENTO INDIVIDUAL</span><h2 id="historico-title">HistÃ³rico de {colaboradorHistorico}</h2><p>ReuniÃµes anteriores, feedbacks e combinados registrados.</p></div><button type="button" className="reunioes-modal-close" onClick={() => setColaboradorHistorico('')} aria-label="Fechar">Ã—</button></div>
 
  
 
-          <div className="reunioes-history-list">{historicoColaborador.map((item) => <article className="reunioes-history-item" key={item.id}><div><strong>{formatarData(item.data)} · {item.horario}</strong><span>{item.tipo} · {item.status}</span><p>{item.pauta}</p>{item.anotacoes && <small>{item.anotacoes}</small>}{item.combinados && <small><b>Combinado:</b> {item.combinados} · {item.statusAcao || 'Pendente'}</small>}</div><button type="button" className="reunioes-secondary-button" onClick={() => { setColaboradorHistorico(''); abrirEdicao(item) }}>Abrir registro</button></article>)}</div>
+          <div className="reunioes-history-list">{historicoColaborador.map((item) => <article className="reunioes-history-item" key={item.id}><div><strong>{formatarData(item.data)} Â· {item.horario}</strong><span>{item.tipo} Â· {item.status}</span><p>{item.pauta}</p>{item.anotacoes && <small>{item.anotacoes}</small>}{item.combinados && <small><b>Combinado:</b> {item.combinados} Â· {item.statusAcao || 'Pendente'}</small>}</div><button type="button" className="reunioes-secondary-button" onClick={() => { setColaboradorHistorico(''); abrirEdicao(item) }}>Abrir registro</button></article>)}</div>
 
  
 
@@ -1928,7 +1928,7 @@ function Reunioes() {
 
  
 
-      {/* Modal de criação e edição */}
+      {/* Modal de criaÃ§Ã£o e ediÃ§Ã£o */}
 
  
 
@@ -1940,7 +1940,7 @@ function Reunioes() {
 
  
 
-          <div className="reunioes-modal-header"><div><span className="reunioes-eyebrow">ACOMPANHAMENTO INDIVIDUAL</span><h2 id="reunioes-modal-title">{reuniaoSelecionada ? 'Editar reunião' : 'Agendar reunião 1:1'}</h2><p>Planeje a conversa, configure o lembrete e registre os acompanhamentos.</p></div><button type="button" className="reunioes-modal-close" onClick={() => setModalAberto(false)} aria-label="Fechar">×</button></div>
+          <div className="reunioes-modal-header"><div><span className="reunioes-eyebrow">ACOMPANHAMENTO INDIVIDUAL</span><h2 id="reunioes-modal-title">{reuniaoSelecionada ? 'Editar reuniÃ£o' : 'Agendar reuniÃ£o 1:1'}</h2><p>Planeje a conversa, configure o lembrete e registre os acompanhamentos.</p></div><button type="button" className="reunioes-modal-close" onClick={() => setModalAberto(false)} aria-label="Fechar">Ã—</button></div>
 
  
 
@@ -1948,7 +1948,7 @@ function Reunioes() {
 
  
 
-            <div className="reunioes-form-section"><h3>1. Informações da reunião</h3><div className="reunioes-form-grid">
+            <div className="reunioes-form-section"><h3>1. InformaÃ§Ãµes da reuniÃ£o</h3><div className="reunioes-form-grid">
 
  
 
@@ -1956,11 +1956,11 @@ function Reunioes() {
 
  
 
-              <label>Gestor responsável *<input value={formulario.gestor} onChange={(e) => atualizarCampo('gestor', e.target.value)} placeholder="Nome do gestor" required /></label>
+              <label>Gestor responsÃ¡vel *<input value={formulario.gestor} onChange={(e) => atualizarCampo('gestor', e.target.value)} placeholder="Nome do gestor" required /></label>
 
  
 
-              <label>Modelo de pauta<select value={modeloSelecionado} onChange={(e) => aplicarModelo(e.target.value)}><option value="">Escolha um modelo (opcional)</option>{Object.keys(modelosPauta).map((nome) => <option key={nome}>{nome}</option>)}</select></label><label>Tipo de reunião<select value={formulario.tipo} onChange={(e) => atualizarCampo('tipo', e.target.value as TipoReuniao)}><option>Acompanhamento</option><option>Feedback</option><option>Desenvolvimento</option><option>Alinhamento</option><option>Outro</option></select></label>
+              <label>Modelo de pauta<select value={modeloSelecionado} onChange={(e) => aplicarModelo(e.target.value)}><option value="">Escolha um modelo (opcional)</option>{Object.keys(modelosPauta).map((nome) => <option key={nome}>{nome}</option>)}</select></label><label>Tipo de reuniÃ£o<select value={formulario.tipo} onChange={(e) => atualizarCampo('tipo', e.target.value as TipoReuniao)}><option>Acompanhamento</option><option>Feedback</option><option>Desenvolvimento</option><option>Alinhamento</option><option>Outro</option></select></label>
 
  
 
@@ -1972,15 +1972,15 @@ function Reunioes() {
 
  
 
-              <label>Horário *<input type="time" value={formulario.horario} onChange={(e) => atualizarCampo('horario', e.target.value)} required /></label>
+              <label>HorÃ¡rio *<input type="time" value={formulario.horario} onChange={(e) => atualizarCampo('horario', e.target.value)} required /></label>
 
  
 
-              <label>Duração<select value={formulario.duracao} onChange={(e) => atualizarCampo('duracao', e.target.value)}><option>15 minutos</option><option>30 minutos</option><option>45 minutos</option><option>60 minutos</option><option>90 minutos</option></select></label>
+              <label>DuraÃ§Ã£o<select value={formulario.duracao} onChange={(e) => atualizarCampo('duracao', e.target.value)}><option>15 minutos</option><option>30 minutos</option><option>45 minutos</option><option>60 minutos</option><option>90 minutos</option></select></label>
 
  
 
-              <label>Local ou link da reunião<input value={formulario.local} onChange={(e) => atualizarCampo('local', e.target.value)} placeholder="Sala, endereço ou link de videochamada" /></label>
+              <label>Local ou link da reuniÃ£o<input value={formulario.local} onChange={(e) => atualizarCampo('local', e.target.value)} placeholder="Sala, endereÃ§o ou link de videochamada" /></label>
 
  
 
@@ -1988,11 +1988,11 @@ function Reunioes() {
 
  
 
-              <label className="reunioes-field-full">Assuntos que precisam ser abordados<textarea rows={2} value={formulario.assuntos} onChange={(e) => atualizarCampo('assuntos', e.target.value)} placeholder="Liste os tópicos que o gestor e o colaborador devem conversar..." /></label>
+              <label className="reunioes-field-full">Assuntos que precisam ser abordados<textarea rows={2} value={formulario.assuntos} onChange={(e) => atualizarCampo('assuntos', e.target.value)} placeholder="Liste os tÃ³picos que o gestor e o colaborador devem conversar..." /></label>
 
  
 
-              <label className="reunioes-field-full">Preparação / observações prévias<textarea rows={2} value={formulario.preparacao} onChange={(e) => atualizarCampo('preparacao', e.target.value)} placeholder="Informações para o gestor revisar antes da reunião..." /></label>
+              <label className="reunioes-field-full">PreparaÃ§Ã£o / observaÃ§Ãµes prÃ©vias<textarea rows={2} value={formulario.preparacao} onChange={(e) => atualizarCampo('preparacao', e.target.value)} placeholder="InformaÃ§Ãµes para o gestor revisar antes da reuniÃ£o..." /></label>
 
  
 
@@ -2004,19 +2004,19 @@ function Reunioes() {
 
  
 
-              <label className="reunioes-field-full">Avisar com antecedência<select value={formulario.lembreteMinutos} onChange={(e) => atualizarCampo('lembreteMinutos', Number(e.target.value))}><option value={0}>Sem lembrete no calendário</option><option value={15}>15 minutos antes</option><option value={30}>30 minutos antes</option><option value={60}>1 hora antes</option><option value={1440}>1 dia antes</option></select></label>
+              <label className="reunioes-field-full">Avisar com antecedÃªncia<select value={formulario.lembreteMinutos} onChange={(e) => atualizarCampo('lembreteMinutos', Number(e.target.value))}><option value={0}>Sem lembrete no calendÃ¡rio</option><option value={15}>15 minutos antes</option><option value={30}>30 minutos antes</option><option value={60}>1 hora antes</option><option value={1440}>1 dia antes</option></select></label>
 
  
 
-            </div><p className="reunioes-form-hint">Ao salvar, use “Adicionar ao calendário” para baixar um convite compatível com Google Agenda e Outlook, com o alerta configurado. O aviso externo depende da importação do convite no calendário do gestor.</p></div>
+            </div><p className="reunioes-form-hint">Ao salvar, use â€œAdicionar ao calendÃ¡rioâ€ para baixar um convite compatÃ­vel com Google Agenda e Outlook, com o alerta configurado. O aviso externo depende da importaÃ§Ã£o do convite no calendÃ¡rio do gestor.</p></div>
 
  
 
-            <div className="reunioes-form-section"><h3>3. Registro e plano de ação</h3><div className="reunioes-form-grid">
+            <div className="reunioes-form-section"><h3>3. Registro e plano de aÃ§Ã£o</h3><div className="reunioes-form-grid">
 
  
 
-              <label className="reunioes-field-full">Anotações da conversa<textarea rows={3} value={formulario.anotacoes} onChange={(e) => atualizarCampo('anotacoes', e.target.value)} placeholder="Registre os principais pontos conversados..." /></label>
+              <label className="reunioes-field-full">AnotaÃ§Ãµes da conversa<textarea rows={3} value={formulario.anotacoes} onChange={(e) => atualizarCampo('anotacoes', e.target.value)} placeholder="Registre os principais pontos conversados..." /></label>
 
  
 
@@ -2028,11 +2028,11 @@ function Reunioes() {
 
  
 
-              <label className="reunioes-field-full">Combinados / plano de ação<textarea rows={3} value={formulario.combinados} onChange={(e) => atualizarCampo('combinados', e.target.value)} placeholder="Quais ações ficaram definidas?" /></label>
+              <label className="reunioes-field-full">Combinados / plano de aÃ§Ã£o<textarea rows={3} value={formulario.combinados} onChange={(e) => atualizarCampo('combinados', e.target.value)} placeholder="Quais aÃ§Ãµes ficaram definidas?" /></label>
 
  
 
-              <label>Status da ação<select value={formulario.statusAcao || 'Pendente'} onChange={(e) => atualizarCampo('statusAcao', e.target.value as StatusAcao)}><option>Pendente</option><option>Em andamento</option><option>Concluída</option></select></label><label>Responsável pela ação<input value={formulario.responsavelAcao} onChange={(e) => atualizarCampo('responsavelAcao', e.target.value)} placeholder="Quem ficará responsável?" /></label>
+              <label>Status da aÃ§Ã£o<select value={formulario.statusAcao || 'Pendente'} onChange={(e) => atualizarCampo('statusAcao', e.target.value as StatusAcao)}><option>Pendente</option><option>Em andamento</option><option>ConcluÃ­da</option></select></label><label>ResponsÃ¡vel pela aÃ§Ã£o<input value={formulario.responsavelAcao} onChange={(e) => atualizarCampo('responsavelAcao', e.target.value)} placeholder="Quem ficarÃ¡ responsÃ¡vel?" /></label>
 
  
 
@@ -2040,7 +2040,7 @@ function Reunioes() {
 
  
 
-              <label className="reunioes-field-full">Data sugerida para próxima reunião<input type="date" min={formulario.data || dataHoje()} value={formulario.proximaReuniao} onChange={(e) => atualizarCampo('proximaReuniao', e.target.value)} /></label>
+              <label className="reunioes-field-full">Data sugerida para prÃ³xima reuniÃ£o<input type="date" min={formulario.data || dataHoje()} value={formulario.proximaReuniao} onChange={(e) => atualizarCampo('proximaReuniao', e.target.value)} /></label>
 
  
 
@@ -2052,7 +2052,7 @@ function Reunioes() {
 
  
 
-            <div className="reunioes-modal-footer"><button type="button" className="reunioes-secondary-button" onClick={() => setModalAberto(false)}>Cancelar</button><button type="submit" className="reunioes-primary-button">{reuniaoSelecionada ? 'Salvar alterações' : 'Salvar reunião'}</button></div>
+            <div className="reunioes-modal-footer"><button type="button" className="reunioes-secondary-button" onClick={() => setModalAberto(false)}>Cancelar</button><button type="submit" className="reunioes-primary-button">{reuniaoSelecionada ? 'Salvar alteraÃ§Ãµes' : 'Salvar reuniÃ£o'}</button></div>
 
  
 

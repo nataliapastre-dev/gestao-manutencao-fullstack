@@ -242,23 +242,23 @@ type ParticipanteSelecionado = {
 
  
 
-const API_MODELOS = 'http://localhost:3333/modelos-avaliacao'
+const API_MODELOS = 'https://gestao-manutencao-fullstack.onrender.com/modelos-avaliacao'
 
  
 
-const API_COLABORADORES = 'http://localhost:3333/colaboradores'
+const API_COLABORADORES = 'https://gestao-manutencao-fullstack.onrender.com/colaboradores'
 
  
 
-// A rota ciclos.ts validada no backend está registrada em /ciclos.
+// A rota ciclos.ts validada no backend estÃ¡ registrada em /ciclos.
 
  
 
-const API_CICLOS = 'http://localhost:3333/ciclos'
+const API_CICLOS = 'https://gestao-manutencao-fullstack.onrender.com/ciclos'
 
  
 
-const API_EQUIPES = 'http://localhost:3333/equipes'
+const API_EQUIPES = 'https://gestao-manutencao-fullstack.onrender.com/equipes'
 
  
 
@@ -274,7 +274,7 @@ function extrairLista<T>(dados: unknown): T[] {
 
  
 
-    throw new Error('O backend retornou um formato de lista não reconhecido.')
+    throw new Error('O backend retornou um formato de lista nÃ£o reconhecido.')
 
  
 
@@ -298,7 +298,7 @@ function extrairLista<T>(dados: unknown): T[] {
 
  
 
-  throw new Error('O backend retornou um formato de lista não reconhecido.')
+  throw new Error('O backend retornou um formato de lista nÃ£o reconhecido.')
 
  
 
@@ -358,7 +358,7 @@ type RespostaPaginada<T> = {
 
  
 
-/** Carrega a lista completa, respeitando diferentes formatos de paginação do backend. */
+/** Carrega a lista completa, respeitando diferentes formatos de paginaÃ§Ã£o do backend. */
 
  
 
@@ -434,7 +434,7 @@ async function buscarTodosColaboradores(): Promise<Colaborador[]> {
 
  
 
-      throw new Error(mensagemDaApi(dados, 'Não foi possível carregar os colaboradores.'))
+      throw new Error(mensagemDaApi(dados, 'NÃ£o foi possÃ­vel carregar os colaboradores.'))
 
  
 
@@ -646,7 +646,7 @@ async function buscarTodosColaboradores(): Promise<Colaborador[]> {
 
  
 
-      // Continua até a API devolver uma página vazia ou repetida.
+      // Continua atÃ© a API devolver uma pÃ¡gina vazia ou repetida.
 
  
 
@@ -658,7 +658,7 @@ async function buscarTodosColaboradores(): Promise<Colaborador[]> {
 
  
 
-    // Evita loop se a API ignorar os parâmetros e repetir a mesma página.
+    // Evita loop se a API ignorar os parÃ¢metros e repetir a mesma pÃ¡gina.
 
  
 
@@ -750,7 +750,7 @@ function formatarData(data?: string | null): string {
 
  
 
-  if (!data) return '—'
+  if (!data) return 'â€”'
 
  
 
@@ -960,7 +960,7 @@ function CiclosAvaliacao() {
 
  
 
-            'Não foi possível carregar os modelos de avaliação.',
+            'NÃ£o foi possÃ­vel carregar os modelos de avaliaÃ§Ã£o.',
 
  
 
@@ -992,7 +992,7 @@ function CiclosAvaliacao() {
 
  
 
-            'Não foi possível carregar os ciclos de avaliação.',
+            'NÃ£o foi possÃ­vel carregar os ciclos de avaliaÃ§Ã£o.',
 
  
 
@@ -1024,7 +1024,7 @@ function CiclosAvaliacao() {
 
  
 
-            'Não foi possível carregar as equipes da Estrutura Organizacional.',
+            'NÃ£o foi possÃ­vel carregar as equipes da Estrutura Organizacional.',
 
  
 
@@ -1040,11 +1040,11 @@ function CiclosAvaliacao() {
 
  
 
-      // Mantém todos os modelos na lista. Assim, um ciclo que já esteja
+      // MantÃ©m todos os modelos na lista. Assim, um ciclo que jÃ¡ esteja
 
  
 
-      // vinculado a um modelo inativo também pode ser exibido/editado.
+      // vinculado a um modelo inativo tambÃ©m pode ser exibido/editado.
 
  
 
@@ -1080,7 +1080,7 @@ function CiclosAvaliacao() {
 
  
 
-          : 'Não foi possível carregar os dados da tela.',
+          : 'NÃ£o foi possÃ­vel carregar os dados da tela.',
 
  
 
@@ -1160,7 +1160,7 @@ function CiclosAvaliacao() {
 
  
 
-  // O vínculo é identificado pelo gestorId cadastrado na Estrutura Organizacional.
+  // O vÃ­nculo Ã© identificado pelo gestorId cadastrado na Estrutura Organizacional.
 
  
 
@@ -1248,11 +1248,11 @@ function CiclosAvaliacao() {
 
  
 
-    // Mantém somente participantes da equipe escolhida e define o supervisor
+    // MantÃ©m somente participantes da equipe escolhida e define o supervisor
 
  
 
-    // selecionado como avaliador responsável de todos eles.
+    // selecionado como avaliador responsÃ¡vel de todos eles.
 
  
 
@@ -1508,7 +1508,7 @@ function CiclosAvaliacao() {
 
  
 
-    // Recupera participantes e avaliadores das avaliações vinculadas ao ciclo.
+    // Recupera participantes e avaliadores das avaliaÃ§Ãµes vinculadas ao ciclo.
 
  
 
@@ -1632,7 +1632,7 @@ function CiclosAvaliacao() {
 
  
 
-      setErro('Selecione um modelo de avaliação.')
+      setErro('Selecione um modelo de avaliaÃ§Ã£o.')
 
  
 
@@ -1648,7 +1648,7 @@ function CiclosAvaliacao() {
 
  
 
-      setErro('Informe as datas de início e encerramento.')
+      setErro('Informe as datas de inÃ­cio e encerramento.')
 
  
 
@@ -1664,7 +1664,7 @@ function CiclosAvaliacao() {
 
  
 
-      setErro('A data de encerramento não pode ser anterior à data de início.')
+      setErro('A data de encerramento nÃ£o pode ser anterior Ã  data de inÃ­cio.')
 
  
 
@@ -1680,7 +1680,7 @@ function CiclosAvaliacao() {
 
  
 
-      setErro('Selecione o supervisor responsável pelos participantes.')
+      setErro('Selecione o supervisor responsÃ¡vel pelos participantes.')
 
  
 
@@ -1744,7 +1744,7 @@ function CiclosAvaliacao() {
 
  
 
-        'Há participantes que não pertencem à equipe do supervisor selecionado. Revise a seleção antes de salvar.',
+        'HÃ¡ participantes que nÃ£o pertencem Ã  equipe do supervisor selecionado. Revise a seleÃ§Ã£o antes de salvar.',
 
  
 
@@ -1800,7 +1800,7 @@ function CiclosAvaliacao() {
 
  
 
-      // O supervisor selecionado é sempre o avaliador responsável.
+      // O supervisor selecionado Ã© sempre o avaliador responsÃ¡vel.
 
  
 
@@ -1896,11 +1896,11 @@ function CiclosAvaliacao() {
 
  
 
-              ? 'Não foi possível atualizar o ciclo de avaliação.'
+              ? 'NÃ£o foi possÃ­vel atualizar o ciclo de avaliaÃ§Ã£o.'
 
  
 
-              : 'Não foi possível cadastrar o ciclo de avaliação.',
+              : 'NÃ£o foi possÃ­vel cadastrar o ciclo de avaliaÃ§Ã£o.',
 
  
 
@@ -1932,11 +1932,11 @@ function CiclosAvaliacao() {
 
  
 
-          ? 'Ciclo de avaliação atualizado com sucesso!'
+          ? 'Ciclo de avaliaÃ§Ã£o atualizado com sucesso!'
 
  
 
-          : 'Ciclo de avaliação cadastrado com sucesso!',
+          : 'Ciclo de avaliaÃ§Ã£o cadastrado com sucesso!',
 
  
 
@@ -1992,7 +1992,7 @@ function CiclosAvaliacao() {
 
     const confirmado = window.confirm(
 
-      `Tem certeza de que deseja excluir o ciclo "${ciclo.nome}"? Esta ação não poderá ser desfeita.`,
+      `Tem certeza de que deseja excluir o ciclo "${ciclo.nome}"? Esta aÃ§Ã£o nÃ£o poderÃ¡ ser desfeita.`,
 
     )
 
@@ -2030,7 +2030,7 @@ function CiclosAvaliacao() {
 
         throw new Error(
 
-          mensagemDaApi(dados, 'Não foi possível excluir o ciclo de avaliação.'),
+          mensagemDaApi(dados, 'NÃ£o foi possÃ­vel excluir o ciclo de avaliaÃ§Ã£o.'),
 
         )
 
@@ -2048,7 +2048,7 @@ function CiclosAvaliacao() {
 
  
 
-      setMensagem('Ciclo de avaliação excluído com sucesso!')
+      setMensagem('Ciclo de avaliaÃ§Ã£o excluÃ­do com sucesso!')
 
       await carregarDados()
 
@@ -2102,7 +2102,7 @@ function CiclosAvaliacao() {
 
  
 
-    (ciclo) => ciclo.status === 'Concluído',
+    (ciclo) => ciclo.status === 'ConcluÃ­do',
 
  
 
@@ -2130,7 +2130,7 @@ function CiclosAvaliacao() {
 
  
 
-          <h1>Ciclos de avaliação</h1>
+          <h1>Ciclos de avaliaÃ§Ã£o</h1>
 
  
 
@@ -2138,7 +2138,7 @@ function CiclosAvaliacao() {
 
  
 
-            Organize os períodos de avaliação, escolha o modelo e defina os
+            Organize os perÃ­odos de avaliaÃ§Ã£o, escolha o modelo e defina os
 
  
 
@@ -2182,7 +2182,7 @@ function CiclosAvaliacao() {
 
  
 
-            {carregando ? 'Atualizando...' : '↻ Atualizar'}
+            {carregando ? 'Atualizando...' : 'â†» Atualizar'}
 
  
 
@@ -2226,7 +2226,7 @@ function CiclosAvaliacao() {
 
  
 
-            {formularioAberto ? 'Fechar formulário' : '+ Novo ciclo'}
+            {formularioAberto ? 'Fechar formulÃ¡rio' : '+ Novo ciclo'}
 
  
 
@@ -2338,7 +2338,7 @@ function CiclosAvaliacao() {
 
  
 
-          <span>Concluídos</span>
+          <span>ConcluÃ­dos</span>
 
  
 
@@ -2378,11 +2378,11 @@ function CiclosAvaliacao() {
 
  
 
-                  ? 'Editar ciclo de avaliação'
+                  ? 'Editar ciclo de avaliaÃ§Ã£o'
 
  
 
-                  : 'Novo ciclo de avaliação'}
+                  : 'Novo ciclo de avaliaÃ§Ã£o'}
 
  
 
@@ -2394,7 +2394,7 @@ function CiclosAvaliacao() {
 
  
 
-                Defina o período e vincule o Modelo de Avaliação que será
+                Defina o perÃ­odo e vincule o Modelo de AvaliaÃ§Ã£o que serÃ¡
 
  
 
@@ -2446,7 +2446,7 @@ function CiclosAvaliacao() {
 
  
 
-                placeholder="Ex.: Avaliação de desempenho — 2º semestre"
+                placeholder="Ex.: AvaliaÃ§Ã£o de desempenho â€” 2Âº semestre"
 
  
 
@@ -2466,7 +2466,7 @@ function CiclosAvaliacao() {
 
  
 
-              Modelo de avaliação *
+              Modelo de avaliaÃ§Ã£o *
 
  
 
@@ -2514,7 +2514,7 @@ function CiclosAvaliacao() {
 
  
 
-                    {modelo.tipo ? ` — ${modelo.tipo}` : ''}
+                    {modelo.tipo ? ` â€” ${modelo.tipo}` : ''}
 
  
 
@@ -2566,7 +2566,7 @@ function CiclosAvaliacao() {
 
  
 
-              Data de início *
+              Data de inÃ­cio *
 
  
 
@@ -2658,7 +2658,7 @@ function CiclosAvaliacao() {
 
  
 
-              Descrição
+              DescriÃ§Ã£o
 
  
 
@@ -2718,7 +2718,7 @@ function CiclosAvaliacao() {
 
  
 
-                Escolha o supervisor responsável. A equipe será carregada
+                Escolha o supervisor responsÃ¡vel. A equipe serÃ¡ carregada
 
  
 
@@ -2726,7 +2726,7 @@ function CiclosAvaliacao() {
 
  
 
-                será automaticamente definido como avaliador de cada participante.
+                serÃ¡ automaticamente definido como avaliador de cada participante.
 
  
 
@@ -2738,7 +2738,7 @@ function CiclosAvaliacao() {
 
  
 
-                Supervisor responsável
+                Supervisor responsÃ¡vel
 
  
 
@@ -2782,7 +2782,7 @@ function CiclosAvaliacao() {
 
  
 
-                      {supervisor.cargo ? ` — ${supervisor.cargo}` : ''}
+                      {supervisor.cargo ? ` â€” ${supervisor.cargo}` : ''}
 
  
 
@@ -2830,7 +2830,7 @@ function CiclosAvaliacao() {
 
  
 
-                  Selecione todos os colaboradores que participarão deste ciclo.
+                  Selecione todos os colaboradores que participarÃ£o deste ciclo.
 
  
 
@@ -2866,7 +2866,7 @@ function CiclosAvaliacao() {
 
  
 
-                  Os colaboradores são filtrados de acordo com o gestorId
+                  Os colaboradores sÃ£o filtrados de acordo com o gestorId
 
  
 
@@ -2994,11 +2994,11 @@ function CiclosAvaliacao() {
 
  
 
-                            .join(' • ') ||
+                            .join(' â€¢ ') ||
 
  
 
-                            'Dados complementares não informados'}
+                            'Dados complementares nÃ£o informados'}
 
  
 
@@ -3062,11 +3062,11 @@ function CiclosAvaliacao() {
 
  
 
-                        ? 'Nenhum colaborador está vinculado a este supervisor na Estrutura Organizacional.'
+                        ? 'Nenhum colaborador estÃ¡ vinculado a este supervisor na Estrutura Organizacional.'
 
  
 
-                        : 'Nenhum colaborador da equipe corresponde à busca.'}
+                        : 'Nenhum colaborador da equipe corresponde Ã  busca.'}
 
  
 
@@ -3090,7 +3090,7 @@ function CiclosAvaliacao() {
 
  
 
-                    {equipeDoSupervisor.length} colaborador(es) disponíveis para seleção.
+                    {equipeDoSupervisor.length} colaborador(es) disponÃ­veis para seleÃ§Ã£o.
 
  
 
@@ -3198,7 +3198,7 @@ function CiclosAvaliacao() {
 
  
 
-                  ? 'Salvar alterações'
+                  ? 'Salvar alteraÃ§Ãµes'
 
  
 
@@ -3234,7 +3234,7 @@ function CiclosAvaliacao() {
 
  
 
-          <p>Acompanhe os períodos de avaliação criados.</p>
+          <p>Acompanhe os perÃ­odos de avaliaÃ§Ã£o criados.</p>
 
  
 
@@ -3274,7 +3274,7 @@ function CiclosAvaliacao() {
 
  
 
-          <span>▦</span>
+          <span>â–¦</span>
 
  
 
@@ -3286,7 +3286,7 @@ function CiclosAvaliacao() {
 
  
 
-            Crie um ciclo para vincular um modelo de avaliação aos colaboradores
+            Crie um ciclo para vincular um modelo de avaliaÃ§Ã£o aos colaboradores
 
  
 
@@ -3358,7 +3358,7 @@ function CiclosAvaliacao() {
 
  
 
-              'Modelo não informado'
+              'Modelo nÃ£o informado'
 
  
 
@@ -3382,7 +3382,7 @@ function CiclosAvaliacao() {
 
  
 
-                    <p>{ciclo.descricao || 'Sem descrição cadastrada.'}</p>
+                    <p>{ciclo.descricao || 'Sem descriÃ§Ã£o cadastrada.'}</p>
 
  
 
@@ -3398,7 +3398,7 @@ function CiclosAvaliacao() {
 
  
 
-                      ciclo.status === 'Concluído'
+                      ciclo.status === 'ConcluÃ­do'
 
  
 
@@ -3462,7 +3462,7 @@ function CiclosAvaliacao() {
 
  
 
-                    <small>INÍCIO</small>
+                    <small>INÃCIO</small>
 
  
 
@@ -3494,7 +3494,7 @@ function CiclosAvaliacao() {
 
  
 
-                    <small>AVALIAÇÕES</small>
+                    <small>AVALIAÃ‡Ã•ES</small>
 
  
 
