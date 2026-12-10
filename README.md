@@ -7,14 +7,13 @@
 [![Acessar aplicação](https://img.shields.io/badge/Acessar%20sistema-Online-orange?style=for-the-badge)](https://nataliapastre-dev.github.io/gestao-manutencao-fullstack/)
 [![GitHub](https://img.shields.io/badge/GitHub-Repositório-181717?style=for-the-badge&logo=github)](https://github.com/nataliapastre-dev/gestao-manutencao-fullstack)
 
-</div>
-<div align="center">
+<p align="center">
   <img
-    src="https://i.postimg.cc/RFwfLHhS/Gestao-da-Manutencao-em-Foco.png"
+    src="./Gestao-da-Manutencao-em-Foco.png"
     alt="Sistema Gestão da Manutenção"
     width="100%"
   />
-</div>
+</p>
 
 ---
 
