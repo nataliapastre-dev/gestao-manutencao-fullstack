@@ -1,3 +1,4 @@
+
 <div align="center">
 
 # Gestão da Manutenção
@@ -5,15 +6,12 @@
 ### Plataforma de gestão de pessoas e desempenho para o setor de Manutenção da Let’s Locadora de Veículos
 
 [![Acessar aplicação](https://img.shields.io/badge/Acessar%20sistema-Online-orange?style=for-the-badge)](https://nataliapastre-dev.github.io/gestao-manutencao-fullstack/)
+
 [![GitHub](https://img.shields.io/badge/GitHub-Repositório-181717?style=for-the-badge&logo=github)](https://github.com/nataliapastre-dev/gestao-manutencao-fullstack)
 
-<p align="center">
-  <img
-    src="./Gestao-da-Manutencao-em-Foco.png"
-    alt="Sistema Gestão da Manutenção"
-    width="100%"
-  />
-</p>
+<img src="./Gestao-da-Manutencao-em-Foco.png" alt="Sistema Gestão da Manutenção" width="100%" />
+
+</div>
 
 ---
 
@@ -77,7 +75,7 @@ https://github.com/nataliapastre-dev/gestao-manutencao-fullstack
 
 ## 📱 Responsividade
 
-A interface foi pensada para utilização em computadores e dispositivos móveis, permitindo consultar as principais funcionalidades do sistema em diferentes tamanhos de tela.
+A interface foi desenvolvida para utilização em computadores e dispositivos móveis, permitindo consultar as principais funcionalidades do sistema em diferentes tamanhos de tela.
 
 ## 🚀 Execução local
 
@@ -114,3 +112,4 @@ Este projeto também representa uma experiência de aplicação da tecnologia na
 **Desenvolvido com dedicação, aprendizado contínuo e foco em resolver problemas reais.** 🧡
 
 </div>
+
