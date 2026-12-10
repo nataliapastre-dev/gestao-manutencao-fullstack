@@ -8,10 +8,13 @@
 [![GitHub](https://img.shields.io/badge/GitHub-Repositório-181717?style=for-the-badge&logo=github)](https://github.com/nataliapastre-dev/gestao-manutencao-fullstack)
 
 </div>
-
-<p align="center">
-  <img src="https://i.postimg.cc/RFwfLHhS/Gestao-da-Manutencao-em-Foco.png" alt="Sistema Gestão da Manutenção" width="100%">
-</p>
+<div align="center">
+  <img
+    src="https://i.postimg.cc/RFwfLHhS/Gestao-da-Manutencao-em-Foco.png"
+    alt="Sistema Gestão da Manutenção"
+    width="100%"
+  />
+</div>
 
 ---
 
