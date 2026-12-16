@@ -9,9 +9,11 @@
 
 [![GitHub](https://img.shields.io/badge/GitHub-Repositório-181717?style=for-the-badge&logo=github)](https://github.com/nataliapastre-dev/gestao-manutencao-fullstack)
 
-<img src="https://electrical-fuchsia-fmbxxkcz.edgeone.dev/" 
-     alt="Sistema Gestão da Manutenção" 
-     width="100%" />
+<p align="center">
+  <img src="https://electrical-fuchsia-fmbxxkcz.edgeone.dev/Gestao-da-Manutencao-em-Foco.png"
+       alt="Gestão da Manutenção"
+       width="100%">
+</p>
 
 </div>
 
